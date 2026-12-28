@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #03261d;
+  --color-forest-900: #064e3b;
+  --color-forest-800: #0a5f49;
+  --color-emerald-accent: #10b981;
+  --color-emerald-bright: #34d399;
+  --color-canvas-warm: #f7f8f5;
+  --color-canvas-stone: #eeefe9;
+  --color-charcoal-950: #0b110e;
+  --color-charcoal-900: #101814;
+  --color-charcoal-800: #17231d;
+  --color-charcoal-700: #24332b;
+  --color-ink-primary: #101814;
+  --color-ink-secondary: #435048;
+  --color-ink-muted: #5d6a62;
+
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-canvas-warm);
+    color: var(--color-ink-primary);
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] h5,
+  html[dir="rtl"] h6 {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] h1 {
+    line-height: 1.28;
+  }
+
+  html[dir="rtl"] h2 {
+    line-height: 1.32;
+  }
+
+  html[dir="rtl"] h3 {
+    line-height: 1.4;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+  }
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-grid-bg {
+  background-image: linear-gradient(to right, rgba(6, 78, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 78, 59, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.dark-grid-bg {
+  background-image: linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

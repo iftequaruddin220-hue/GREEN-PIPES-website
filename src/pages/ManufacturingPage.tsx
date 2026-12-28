@@ -1,0 +1,210 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { COMPANY_INFO, MANUFACTURING_STEPS, PRESSURE_TEST_STAGES, t } from '../data/content';
+import { Language, RouteState } from '../types/site';
+import { buildHash } from '../utils/router';
+import { FinalCta } from '../components/FinalCta';
+import { Reveal } from '../components/Reveal';
+import { SafeImage } from '../components/SafeImage';
+
+interface ManufacturingPageProps {
+  lang: Language;
+  onNavigate: (route: RouteState) => void;
+}
+
+export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) {
+  const [activeStage, setActiveStage] = useState(1);
+  const isAr = lang === 'ar';
+  const selectedStage =
+    PRESSURE_TEST_STAGES.find((s) => s.stage === activeStage) ?? PRESSURE_TEST_STAGES[0];
+
+  return (
+    <div className="bg-[#101814] text-white">
+      {/* Dark Hero */}
+      <section className="relative min-h-[72vh] flex flex-col justify-end overflow-hidden">
+        <div className="absolute inset-0">
+          <SafeImage
+            imageKey="hero"
+            alt={
+              isAr
+                ? 'صالة الإنتاج وخطوط البثق الحديثة في مصنع الخرج'
+                : 'Automated thermoplastic pipe extrusion lines at Green Pipes Al-Kharj facility'
+            }
+            priority
+            containerClassName="w-full h-full"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101814] via-[#101814]/70 to-[#0B110E]/55" />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-16 lg:pb-24">
+          <Reveal className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-4">
+              {t(COMPANY_INFO.factory.label, lang)} · 20,000 m²
+            </p>
+            <h1 className="text-[clamp(2.3rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-white">
+              {isAr
+                ? 'دقة التصنيع في الخرج. جودة موثّقة في كل متر.'
+                : 'Precision Extrusion & Integrated Quality Control.'}
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
+              {isAr
+                ? 'منشأة صناعية متكاملة بمساحة 20,000 متر مربع تضم خطوط إنتاج حديثة ومختبرات اختبار فيزيائية وميكانيكية بإشراف مهندسين وفنيين متخصصين.'
+                : 'Inside our 20,000 m² Al-Kharj Industrial Area plant, modern extrusion lines operate alongside dedicated physical and mechanical testing laboratories.'}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4-Step Production Process */}
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-28 border-b border-white/10">
+        <Reveal className="max-w-2xl mb-14">
+          <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-3">
+            {isAr ? 'مراحل الإنتاج' : 'Production Workflow'}
+          </p>
+          <h2 className="text-[clamp(1.85rem,3.3vw,2.8rem)] font-bold text-white leading-snug">
+            {isAr ? 'انضباط هندسي من المواد الخام وحتى التسليم.' : 'From Raw Polymer to Verified Site Delivery.'}
+          </h2>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {MANUFACTURING_STEPS.map((step, idx) => (
+            <Reveal
+              key={step.code}
+              delay={idx * 0.06}
+              className="pt-6 border-t border-white/20 space-y-3"
+            >
+              <span className="text-sm font-mono text-[#34D399] font-tabular">{step.code}.</span>
+              <h3 className="text-lg font-semibold text-white">{t(step.title, lang)}</h3>
+              <p className="text-sm text-white/70 leading-relaxed">{t(step.description, lang)}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Interactive 3-Stage Pressure Testing Explorer */}
+      <section className="bg-[#F7F8F5] text-[#101814] py-20 lg:py-28">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <Reveal className="lg:col-span-5">
+              <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-3">
+                {isAr ? 'برنامج الفحص الميداني المجاني' : 'Complimentary Field Testing'}
+              </p>
+              <h2 className="text-[clamp(1.85rem,3.2vw,2.7rem)] font-bold leading-[1.1] tracking-tight text-[#101814]">
+                {isAr
+                  ? 'ثلاث مراحل اختبار ضغط لتفعيل الضمان الشامل.'
+                  : 'Three Supervised Pressure Tests Before Warranty Issuance.'}
+              </h2>
+              <p className="mt-4 text-[15px] text-[#435048] leading-relaxed">
+                {isAr
+                  ? 'لا يقتصر التزامنا على بوابة المصنع؛ بل يشرف فريقنا الفني ميدانياً على فحص شبكات المشروع في ثلاث محطات حاسمة لضمان خلوها التام من التسربات.'
+                  : 'Our accountability extends beyond the factory gate. Green Pipes technicians inspect your project across three critical milestones—free of charge—to safeguard long-term performance.'}
+              </p>
+
+              <div className="mt-8 flex flex-col gap-2" role="tablist" aria-label={isAr ? 'مراحل اختبار الضغط' : 'Pressure testing stages'}>
+                {PRESSURE_TEST_STAGES.map((stage) => {
+                  const isActive = stage.stage === activeStage;
+                  return (
+                    <button
+                      key={stage.stage}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveStage(stage.stage)}
+                      className={`w-full text-start px-5 py-4 border transition-colors flex items-center justify-between gap-4 ${
+                        isActive
+                          ? 'bg-[#064E3B] text-white border-[#064E3B]'
+                          : 'bg-[#EEEFE9]/65 text-[#101814] border-[#101814]/12 hover:border-[#064E3B]'
+                      }`}
+                    >
+                      <div>
+                        <span
+                          className={`text-xs font-mono font-tabular block ${
+                            isActive ? 'text-[#34D399]' : 'text-[#5D6A62]'
+                          }`}
+                        >
+                          {t(stage.label, lang)}
+                        </span>
+                        <span className="text-sm sm:text-base font-semibold mt-0.5 block">
+                          {t(stage.title, lang)}
+                        </span>
+                      </div>
+                      <ArrowRight
+                        className={`w-4 h-4 shrink-0 ${
+                          isActive ? 'text-[#34D399]' : 'opacity-40'
+                        } ${isAr ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
+
+            <div className="lg:col-span-7 space-y-8">
+              <div className="aspect-[16/9] overflow-hidden border border-[#101814]/10 bg-[#101814]">
+                <SafeImage
+                  imageKey="lab"
+                  alt={
+                    isAr
+                      ? 'اختبار الضغط الهيدروستاتيكي لأنابيب المياه في المختبر'
+                      : 'Hydrostatic pressure test manifold connected to green thermoplastic pipe specimens'
+                  }
+                  containerClassName="w-full h-full"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <motion.div
+                key={selectedStage.stage}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="p-7 sm:p-9 bg-[#EEEFE9] border border-[#101814]/12"
+              >
+                <div className="flex items-center gap-2 text-xs font-mono text-[#064E3B] font-tabular mb-2">
+                  <span>{t(selectedStage.label, lang)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{t(selectedStage.timing, lang)}</span>
+                </div>
+                <h3 className="text-2xl font-bold text-[#101814]">
+                  {t(selectedStage.title, lang)}
+                </h3>
+                <p className="mt-3 text-[15px] text-[#435048] leading-relaxed">
+                  {t(selectedStage.description, lang)}
+                </p>
+                <div className="mt-6 pt-5 border-t border-[#101814]/12 flex items-center gap-3 text-sm font-medium text-[#064E3B]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>{t(selectedStage.outcome, lang)}</span>
+                </div>
+              </motion.div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <div className="flex items-center gap-2.5 text-sm text-[#435048]">
+                  <ShieldCheck className="w-5 h-5 text-[#064E3B] shrink-0" />
+                  <span>
+                    {isAr
+                      ? 'تغطية ضمان شامل لمدة 15 عاماً عند اجتياز المراحل الثلاث.'
+                      : '15-year comprehensive warranty activated upon completing all 3 stages.'}
+                  </span>
+                </div>
+                <a
+                  href={buildHash({ page: 'quality' })}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ page: 'quality' });
+                  }}
+                  className="text-sm font-semibold text-[#064E3B] hover:text-[#10B981] whitespace-nowrap"
+                >
+                  {isAr ? 'مراجعة شروط الضمان' : 'Review Warranty Terms'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FinalCta lang={lang} onNavigate={onNavigate} />
+    </div>
+  );
+}

@@ -1,0 +1,137 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { ScrollProgress } from './components/ScrollProgress';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
+import { ManufacturingPage } from './pages/ManufacturingPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
+import { ProductsPage } from './pages/ProductsPage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { QualityPage } from './pages/QualityPage';
+import { Language, RouteState } from './types/site';
+import { buildHash, parseRoute } from './utils/router';
+
+export default function App() {
+  const [lang, setLang] = useState<Language>(() => {
+    try {
+      const saved = window.localStorage.getItem('gp_lang');
+      return saved === 'ar' ? 'ar' : 'en';
+    } catch {
+      return 'en';
+    }
+  });
+
+  const [route, setRoute] = useState<RouteState>(() => parseRoute(window.location.hash));
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title =
+      lang === 'ar'
+        ? 'الأنابيب الخضراء | أنظمة الأنابيب الحرارية — المملكة العربية السعودية'
+        : 'Green Pipes | Thermoplastic Piping Systems — Saudi Arabia';
+    try {
+      window.localStorage.setItem('gp_lang', lang);
+    } catch {
+      // ignore storage errors in restricted iframes
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(parseRoute(window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [route.page, route.productSlug]);
+
+  const navigate = (nextRoute: RouteState) => {
+    const nextHash = buildHash(nextRoute);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    setRoute(nextRoute);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const toggleLanguage = () => {
+    setLang((prev) => (prev === 'en' ? 'ar' : 'en'));
+  };
+
+  const routeKey = `${route.page}-${route.productSlug ?? ''}-${lang}`;
+
+  const renderPage = () => {
+    switch (route.page) {
+      case 'home':
+        return <HomePage lang={lang} onNavigate={navigate} />;
+      case 'about':
+        return <AboutPage lang={lang} onNavigate={navigate} />;
+      case 'products':
+        return <ProductsPage lang={lang} onNavigate={navigate} />;
+      case 'product-detail':
+        return (
+          <ProductDetailPage
+            slug={route.productSlug ?? 'pprc'}
+            lang={lang}
+            onNavigate={navigate}
+          />
+        );
+      case 'manufacturing':
+        return <ManufacturingPage lang={lang} onNavigate={navigate} />;
+      case 'quality':
+        return <QualityPage lang={lang} onNavigate={navigate} />;
+      case 'projects':
+        return <ProjectsPage lang={lang} onNavigate={navigate} />;
+      case 'contact':
+        return (
+          <ContactPage
+            lang={lang}
+            initialMode={route.inquiryMode ?? 'quote'}
+            preselectedProduct={route.preselectedProduct}
+          />
+        );
+    }
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#F7F8F5] text-[#101814]">
+        <ScrollProgress />
+        <Navbar
+          currentPage={route.page}
+          lang={lang}
+          onNavigate={navigate}
+          onToggleLang={toggleLanguage}
+        />
+
+        <main className="flex-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={routeKey}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {renderPage()}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        <Footer lang={lang} onNavigate={navigate} onToggleLang={toggleLanguage} />
+      </div>
+    </MotionConfig>
+  );
+}
