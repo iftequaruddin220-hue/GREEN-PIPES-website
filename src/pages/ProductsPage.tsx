@@ -115,14 +115,14 @@ export function ProductsPage({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="grid grid-cols-1 lg:grid-cols-12 border border-[#101814]/12 bg-[#EEEFE9]/45 overflow-hidden hover:border-[#064E3B]/45 transition-colors"
+            className="group grid grid-cols-1 lg:grid-cols-12 border border-[#101814]/12 bg-white overflow-hidden hover:border-[#064E3B]/45 hover:shadow-[0_20px_48px_-28px_rgba(6,78,59,0.22)] transition-all duration-300"
           >
             <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-white border-b lg:border-b-0 lg:border-e border-[#101814]/10 p-6 sm:p-8 flex items-center justify-center overflow-hidden">
               <SafeImage
                 imageKey={product.imageKey}
                 alt={t(product.name, lang)}
-                containerClassName="w-full h-full bg-white flex items-center justify-center"
-                className="w-full h-full max-h-[340px] object-contain"
+                containerClassName="w-full h-full bg-white flex items-center justify-center overflow-hidden"
+                className="w-full h-full max-h-[340px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             </div>
 

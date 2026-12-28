@@ -93,7 +93,7 @@ export function WarrantyGuaranteeBand({ lang, onNavigate }: WarrantyGuaranteeBan
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Official PDF-Inspired 15-Year Warranty & Credentials Showcase Panel */}
         <Reveal>
-          <div className="bg-white border border-[#101814]/12 border-t-4 border-t-[#008B47] overflow-hidden">
+          <div className="bg-white border border-[#101814]/12 border-t-2 border-t-[#064E3B] shadow-[0_20px_50px_-30px_rgba(16,24,20,0.16)] overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               {/* Left: Real Green Pipes Product Collage (Extracted from Official PDF p.1) */}
               <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex items-center justify-center bg-white">

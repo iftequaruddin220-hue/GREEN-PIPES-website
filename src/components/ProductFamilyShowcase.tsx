@@ -147,12 +147,12 @@ export function ProductFamilyShowcase({
                 </span>
               </div>
 
-              <div className="my-8 flex items-center justify-center">
+              <div className="my-8 flex items-center justify-center group">
                 <SafeImage
                   src={activeFamily.imageSrc}
                   alt={t(activeFamily.imageAlt, lang)}
-                  containerClassName="w-full max-w-[460px] aspect-[4/3] bg-white flex items-center justify-center"
-                  className="w-full h-full object-contain"
+                  containerClassName="w-full max-w-[460px] aspect-[4/3] bg-white flex items-center justify-center overflow-hidden"
+                  className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
@@ -196,7 +196,7 @@ export function ProductFamilyShowcase({
                           key={item.id}
                           type="button"
                           onClick={() => onInspectItem(item)}
-                          className="w-full py-3 px-1 flex items-center justify-between gap-4 text-start hover:bg-[#EEEFE9]/65 transition-colors group"
+                          className="w-full py-3 px-2.5 -mx-2.5 flex items-center justify-between gap-4 text-start hover:bg-[#EEEFE9]/80 transition-colors group"
                         >
                           <div className="min-w-0 flex items-center gap-3">
                             <span

@@ -47,7 +47,7 @@ export function Footer({ lang, onNavigate, onToggleLang }: FooterProps) {
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium border border-white/20 text-white/85 hover:text-white hover:border-[#10B981] transition-colors"
               >
                 <Globe className="w-3.5 h-3.5" />
-                <span>{isAr ? 'English Version' : 'النسخة العربية (RTL)'}</span>
+                <span>{isAr ? 'English' : 'العربية'}</span>
               </button>
             </div>
           </div>
@@ -95,8 +95,18 @@ export function Footer({ lang, onNavigate, onToggleLang }: FooterProps) {
               <p className="text-xs text-white/50 mb-1">
                 {isAr ? 'الاعتمادات الموثقة' : 'Verified Standards'}
               </p>
-              <p className="text-xs text-white/70 font-tabular">
-                ISO 9001 · ISO 14001 · ISO 45001 · SASO · WRAS · Saudi Made
+              <p className="text-xs text-white/70 font-tabular flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="whitespace-nowrap">ISO 9001</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span className="whitespace-nowrap">ISO 14001</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span className="whitespace-nowrap">ISO 45001</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span className="whitespace-nowrap">SASO</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span className="whitespace-nowrap">WRAS</span>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <span className="whitespace-nowrap">Saudi Made</span>
               </p>
             </div>
           </div>

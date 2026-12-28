@@ -69,7 +69,7 @@ export function DetailGallerySection({
                 <button
                   type="button"
                   onClick={handleOpen}
-                  className="group w-full h-full text-start bg-white border border-[#101814]/10 hover:border-[#064E3B]/50 transition-colors flex flex-col justify-between overflow-hidden"
+                  className="group w-full h-full text-start bg-white border border-[#101814]/10 hover:border-[#064E3B]/45 hover:shadow-[0_18px_40px_-24px_rgba(6,78,59,0.28)] transition-all duration-300 flex flex-col justify-between overflow-hidden"
                 >
                   <div>
                     <div className="aspect-[4/3] bg-white p-6 flex items-center justify-center border-b border-[#101814]/8 overflow-hidden">
@@ -77,7 +77,7 @@ export function DetailGallerySection({
                         src={entry.imageSrc}
                         alt={t(entry.title, lang)}
                         containerClassName="w-full h-full bg-white flex items-center justify-center"
-                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-108"
+                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                       />
                     </div>
                     <div className="p-5">

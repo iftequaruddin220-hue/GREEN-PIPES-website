@@ -198,42 +198,46 @@ export function HomePage({
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6 grid grid-cols-1 gap-5">
-              <div className="bg-white p-6 sm:p-8 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-xs text-[#5D6A62] font-mono mb-4">
+              <div className="bg-white border border-white/15 overflow-hidden shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] flex flex-col justify-between group">
+                <div className="flex items-center justify-between text-[11.5px] font-medium text-[#435048] bg-[#F7F8F5] border-b border-[#101814]/8 px-6 py-3">
                   <span>{isAr ? 'أنابيب PN-20 بطول 5.8 متر' : 'Pipes 5.8 MT (PN-20)'}</span>
-                  <span>20–110MM</span>
+                  <span className="font-mono font-tabular text-[#064E3B]">20–110MM</span>
                 </div>
-                <SafeImage
-                  src="/assets/catalogue/pipes-pn20.jpg"
-                  alt={
-                    isAr
-                      ? 'أنابيب بولي بروبلين الخضراء ضغط 20 بار'
-                      : 'Green Pipes PN-20 green PPR pipes'
-                  }
-                  containerClassName="w-full h-[180px] sm:h-[210px] bg-white flex items-center justify-center"
-                  className="w-full h-full object-contain"
-                />
+                <div className="p-6 sm:p-7">
+                  <SafeImage
+                    src="/assets/catalogue/pipes-pn20.jpg"
+                    alt={
+                      isAr
+                        ? 'أنابيب بولي بروبلين الخضراء ضغط 20 بار'
+                        : 'Green Pipes PN-20 green PPR pipes'
+                    }
+                    containerClassName="w-full h-[175px] sm:h-[205px] bg-white flex items-center justify-center overflow-hidden"
+                    className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 flex flex-col justify-between">
-                <div className="flex items-center justify-between text-xs text-[#5D6A62] font-mono mb-4">
+              <div className="bg-white border border-white/15 overflow-hidden shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] flex flex-col justify-between group">
+                <div className="flex items-center justify-between text-[11.5px] font-medium text-[#435048] bg-[#F7F8F5] border-b border-[#101814]/8 px-6 py-3">
                   <span>
                     {isAr
                       ? 'تجميعات شبكات التوزيع حسب الطلب'
                       : 'Custom Welded Manifolds'}
                   </span>
-                  <span>{isAr ? 'صفحة 7' : 'PDF p. 7'}</span>
+                  <span className="font-mono font-tabular text-[#064E3B]">{isAr ? 'صفحة 7' : 'PDF p. 7'}</span>
                 </div>
-                <SafeImage
-                  src="/assets/catalogue/manifolds-banner.jpg"
-                  alt={
-                    isAr
-                      ? 'تشكيلة بطاريات وشبكات التوزيع المصنعة حسب الطلب'
-                      : 'Authentic Green Pipes custom fabricated manifold assemblies'
-                  }
-                  containerClassName="w-full h-[130px] sm:h-[155px] bg-white flex items-center justify-center"
-                  className="w-full h-full object-contain"
-                />
+                <div className="p-6 sm:p-7">
+                  <SafeImage
+                    src="/assets/catalogue/manifolds-banner.jpg"
+                    alt={
+                      isAr
+                        ? 'تشكيلة بطاريات وشبكات التوزيع المصنعة حسب الطلب'
+                        : 'Authentic Green Pipes custom fabricated manifold assemblies'
+                    }
+                    containerClassName="w-full h-[125px] sm:h-[150px] bg-white flex items-center justify-center overflow-hidden"
+                    className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
             </Reveal>
           </div>

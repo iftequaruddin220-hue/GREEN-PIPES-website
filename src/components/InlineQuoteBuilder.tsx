@@ -109,7 +109,7 @@ export function InlineQuoteBuilder({
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Configurator Controls */}
           <div className="lg:col-span-7 bg-[#17231D] border border-white/12 p-6 sm:p-8 space-y-6">
             {/* Step 1: Category selector buttons */}
@@ -279,7 +279,7 @@ export function InlineQuoteBuilder({
           </div>
 
           {/* Right: Live Quotation Summary */}
-          <div className="lg:col-span-5 bg-[#F7F8F5] text-[#101814] border border-white/15 p-6 sm:p-8 flex flex-col justify-between min-h-[380px]">
+          <div className="lg:col-span-5 bg-[#F7F8F5] text-[#101814] border border-white/15 p-6 sm:p-8 flex flex-col justify-between h-full shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
             <div>
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#101814]/12">
                 <h3 className="text-base font-bold text-[#101814]">
