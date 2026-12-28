@@ -107,7 +107,16 @@ export default function App() {
   const renderPage = () => {
     switch (route.page) {
       case 'home':
-        return <HomePage lang={lang} onNavigate={navigate} />;
+        return (
+          <HomePage
+            lang={lang}
+            quoteItems={quoteItems}
+            onAddToQuote={handleAddToQuote}
+            onUpdateQuoteQty={handleUpdateQuoteQty}
+            onRemoveQuoteItem={handleRemoveQuoteItem}
+            onNavigate={navigate}
+          />
+        );
       case 'about':
         return <AboutPage lang={lang} onNavigate={navigate} />;
       case 'products':

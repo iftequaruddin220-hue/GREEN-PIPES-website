@@ -1,0 +1,553 @@
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { Language } from '../types/site';
+import {
+  AssemblyFinish,
+  CAMERA_PRESETS,
+  CameraPresetKey,
+  clampExplodeAmount,
+} from '../three/assemblyConfig';
+import { createPipeAssembly, PipeAssemblyHandle } from '../three/pipeAssembly';
+
+interface LivePipeHero3DProps {
+  lang: Language;
+}
+
+const _targetPos = new THREE.Vector3();
+const _targetLook = new THREE.Vector3();
+
+const PRESET_ORDER: CameraPresetKey[] = ['hero', 'valve', 'detail', 'top'];
+
+export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
+  const isAr = lang === 'ar';
+  const mountRef = useRef<HTMLDivElement | null>(null);
+
+  const [finish, setFinish] = useState<AssemblyFinish>('mixed');
+  const [explode, setExplode] = useState<number>(0);
+  const [valveOpen, setValveOpen] = useState<boolean>(true);
+  const [activePreset, setActivePreset] = useState<CameraPresetKey>('hero');
+  const [controlsOpen, setControlsOpen] = useState<boolean>(true);
+  const [webglError, setWebglError] = useState<boolean>(false);
+
+  const sceneApiRef = useRef<{
+    setFinish: (next: AssemblyFinish) => void;
+    setExplode: (next: number) => void;
+    setValveOpen: (open: boolean) => void;
+    goToPreset: (preset: CameraPresetKey) => void;
+  } | null>(null);
+
+  // Keyboard shortcut H to toggle Cinema Mode (collapse/expand dock)
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const tag = (event.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (event.key === 'h' || event.key === 'H') {
+        setControlsOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    // Detect software WebGL strictly from renderer string
+    const isSoftwareGl = (() => {
+      try {
+        const probe = document.createElement('canvas');
+        const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+        if (!gl) return true;
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+        const gpu = String(gl.getParameter(param) || '');
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return true;
+      }
+    })();
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setWebglError(true);
+      return;
+    }
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setClearColor(0x000000, 0);
+
+    const rect = container.getBoundingClientRect();
+    const width = Math.max(rect.width, 320);
+    const height = Math.max(rect.height, 260);
+    renderer.setSize(width, height, false);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.touchAction = 'none';
+    renderer.domElement.setAttribute(
+      'aria-label',
+      'Interactive 3D Green Pipes PPR Valve & Pipe Manifold Assembly'
+    );
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    // Mandatory studio environment map for crisp metallic reflections on chrome & brass
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envTarget.texture;
+    pmremGenerator.dispose();
+
+    const aspect = width / height;
+    const computeFov = (a: number) => (a < 0.95 ? 56 : a < 1.35 ? 48 : 34);
+    const camera = new THREE.PerspectiveCamera(computeFov(aspect), aspect, 0.1, 60);
+    const heroPreset = CAMERA_PRESETS.hero;
+    camera.position.set(...heroPreset.position);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(...heroPreset.target);
+    controls.enableDamping = !isSoftwareGl;
+    controls.dampingFactor = 0.07;
+    controls.enablePan = false;
+    controls.autoRotate = false;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 11.5;
+    controls.minPolarAngle = 0.18;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
+    controls.update();
+
+    // Balanced warm/cool studio lighting rig (identical intensities across GPU/software GL)
+    const hemiLight = new THREE.HemisphereLight(0xdff5ec, 0x06100b, 0.68);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff3dd, 2.55);
+    keyLight.position.set(5.5, 8.2, 6.2);
+    keyLight.castShadow = !isSoftwareGl;
+    if (!isSoftwareGl) {
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 22;
+      keyLight.shadow.camera.left = -5.5;
+      keyLight.shadow.camera.right = 5.5;
+      keyLight.shadow.camera.top = 5.5;
+      keyLight.shadow.camera.bottom = -5.5;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.025;
+    }
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x34d399, 1.55);
+    rimLight.position.set(-5.8, 3.6, -5.2);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xc2e2f2, 0.58);
+    fillLight.position.set(-4.5, 2.2, 4.5);
+    scene.add(fillLight);
+
+    // Optional studio softbox highlight panels skipped on software WebGL
+    let softboxLeft: THREE.RectAreaLight | null = null;
+    if (!isSoftwareGl) {
+      RectAreaLightUniformsLib.init();
+      softboxLeft = new THREE.RectAreaLight(0xffffff, 2.6, 5.5, 2.2);
+      softboxLeft.position.set(2.8, 4.5, 3.8);
+      softboxLeft.lookAt(0, 0.7, 0);
+      scene.add(softboxLeft);
+    }
+
+    // Shadow-catching floor plane invisible except for directional shadows on GPU
+    const shadowCatcherGeo = new THREE.PlaneGeometry(18, 18);
+    const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.28 });
+    const shadowCatcher = new THREE.Mesh(shadowCatcherGeo, shadowCatcherMat);
+    shadowCatcher.rotation.x = -Math.PI / 2;
+    shadowCatcher.position.y = 0;
+    shadowCatcher.receiveShadow = true;
+    scene.add(shadowCatcher);
+
+    // Composite procedural 3D hardware assembly
+    const assembly: PipeAssemblyHandle = createPipeAssembly(renderer);
+    scene.add(assembly.group);
+
+    if (!isSoftwareGl) {
+      renderer.compile(scene, camera);
+    }
+
+    // Camera transition state
+    let transitionActive = false;
+    let disposed = false;
+    let frameId = 0;
+    let renderBusy = false;
+    let renderDirty = false;
+    let lastTime = performance.now();
+
+    function afterDraw(cb: () => void) {
+      const gl = renderer.getContext() as WebGL2RenderingContext;
+      if (!gl || typeof gl.fenceSync !== 'function') {
+        frameId = window.setTimeout(cb, 80);
+        return;
+      }
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        if (disposed) {
+          if (sync) gl.deleteSync(sync);
+          return;
+        }
+        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+        if (state === gl.UNSIGNALED) {
+          frameId = window.setTimeout(poll, 5);
+        } else {
+          if (sync) gl.deleteSync(sync);
+          frameId = window.setTimeout(cb, 80);
+        }
+      };
+      frameId = window.setTimeout(poll, 5);
+    }
+
+    function requestRender() {
+      if (disposed) return;
+      if (renderBusy) {
+        renderDirty = true;
+        return;
+      }
+      renderBusy = true;
+      frameId = requestAnimationFrame(() => {
+        if (disposed) return;
+        renderDirty = false;
+        const now = performance.now();
+        const delta = Math.min(0.1, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        const assemblyMoving = assembly.update(delta);
+
+        let cameraMoving = false;
+        if (transitionActive) {
+          const factor = isSoftwareGl ? 1 : 1 - Math.exp(-7.5 * delta);
+          camera.position.lerp(_targetPos, factor);
+          controls.target.lerp(_targetLook, factor);
+          if (
+            camera.position.distanceTo(_targetPos) < 0.015 &&
+            controls.target.distanceTo(_targetLook) < 0.015
+          ) {
+            camera.position.copy(_targetPos);
+            controls.target.copy(_targetLook);
+            transitionActive = false;
+          } else {
+            cameraMoving = true;
+          }
+        }
+
+        const controlsMoving = controls.update();
+        renderer.render(scene, camera);
+
+        const done = () => {
+          renderBusy = false;
+          if (disposed) return;
+          if (renderDirty || assemblyMoving || cameraMoving || controlsMoving) {
+            requestRender();
+          }
+        };
+
+        if (isSoftwareGl) afterDraw(done);
+        else done();
+      });
+    }
+
+    // Cancel camera preset transitions immediately when user drags or zooms
+    controls.addEventListener('start', () => {
+      transitionActive = false;
+    });
+    controls.addEventListener('change', () => {
+      requestRender();
+    });
+
+    // Public control bridge for React dock
+    sceneApiRef.current = {
+      setFinish: (next) => {
+        assembly.setFinish(next);
+        requestRender();
+      },
+      setExplode: (next) => {
+        assembly.setExplodeTarget(clampExplodeAmount(next));
+        requestRender();
+      },
+      setValveOpen: (open) => {
+        assembly.setValveOpen(open);
+        requestRender();
+      },
+      goToPreset: (presetKey) => {
+        const preset = CAMERA_PRESETS[presetKey];
+        _targetPos.set(...preset.position);
+        _targetLook.set(...preset.target);
+        if (isSoftwareGl) {
+          camera.position.copy(_targetPos);
+          controls.target.copy(_targetLook);
+          controls.update();
+          transitionActive = false;
+        } else {
+          transitionActive = true;
+        }
+        requestRender();
+      },
+    };
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const w = Math.max(entry.contentRect.width, 300);
+      const h = Math.max(entry.contentRect.height, 240);
+      const nextAspect = w / h;
+      camera.aspect = nextAspect;
+      camera.fov = computeFov(nextAspect);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      requestRender();
+    });
+    resizeObserver.observe(container);
+
+    // Trigger initial render
+    requestRender();
+
+    return () => {
+      disposed = true;
+      sceneApiRef.current = null;
+      cancelAnimationFrame(frameId);
+      clearTimeout(frameId);
+      resizeObserver.disconnect();
+      controls.dispose();
+      assembly.dispose();
+      shadowCatcherGeo.dispose();
+      shadowCatcherMat.dispose();
+      envTarget.dispose();
+      if (softboxLeft) scene.remove(softboxLeft);
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  const handleFinishChange = (next: AssemblyFinish) => {
+    setFinish(next);
+    sceneApiRef.current?.setFinish(next);
+  };
+
+  const handleExplodeChange = (val: number) => {
+    const clamped = clampExplodeAmount(val);
+    setExplode(clamped);
+    sceneApiRef.current?.setExplode(clamped);
+  };
+
+  const handleValveToggle = () => {
+    const next = !valveOpen;
+    setValveOpen(next);
+    sceneApiRef.current?.setValveOpen(next);
+  };
+
+  const handlePreset = (preset: CameraPresetKey) => {
+    setActivePreset(preset);
+    sceneApiRef.current?.goToPreset(preset);
+  };
+
+  const handleReset = () => {
+    setFinish('mixed');
+    setExplode(0);
+    setValveOpen(true);
+    setActivePreset('hero');
+    sceneApiRef.current?.setFinish('mixed');
+    sceneApiRef.current?.setExplode(0);
+    sceneApiRef.current?.setValveOpen(true);
+    sceneApiRef.current?.goToPreset('hero');
+  };
+
+  const finishOptions: { id: AssemblyFinish; labelEn: string; labelAr: string; swatch: string }[] = [
+    { id: 'mixed', labelEn: 'Mixed', labelAr: 'مشترك', swatch: 'bg-[#0F8A52]' },
+    { id: 'standard', labelEn: 'PPR', labelAr: 'PPR قياسي', swatch: 'bg-[#10B981]' },
+    { id: 'uv', labelEn: 'UV', labelAr: 'مقاوم للأشعة', swatch: 'bg-[#252B30]' },
+  ];
+
+  return (
+    <div
+      className="relative w-full flex flex-col items-center select-none"
+      data-testid="live-3d-hero"
+    >
+      {/* Isolated WebGL canvas mount — seamless over dark emerald hero backdrop */}
+      <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[480px]">
+        <div
+          ref={mountRef}
+          className="w-full h-full cursor-grab active:cursor-grabbing"
+          data-testid="live-3d-canvas-mount"
+        />
+
+        {webglError && (
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-white/75 px-6 text-center">
+            {isAr
+              ? 'تعذّر تشغيل العرض ثلاثي الأبعاد على هذا المتصفح.'
+              : 'Interactive 3D view is unavailable in this browser environment.'}
+          </div>
+        )}
+
+        {/* Subtle centered orbit hint above assembly, zero occlusion */}
+        {!webglError && (
+          <div className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-white/50 tracking-wide">
+            <span>
+              {isAr ? 'اسحب للدوران · مرّر للتكبير' : 'Drag to orbit · Scroll to zoom'}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Unified Collapsible Bottom Control Dock (flows beneath canvas on mobile, pinned bottom-center on desktop) */}
+      {!webglError && (
+        <div
+          className="relative sm:absolute sm:bottom-2 sm:left-1/2 sm:-translate-x-1/2 mt-1 sm:mt-0 z-20 flex flex-col items-center max-w-[96vw]"
+          dir={isAr ? 'rtl' : 'ltr'}
+        >
+          <button
+            type="button"
+            onClick={() => setControlsOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-medium text-white/80 hover:text-white bg-[#0B1410]/92 border border-white/15 transition-colors mb-1.5"
+            data-testid="dock-toggle"
+            aria-expanded={controlsOpen}
+          >
+            {controlsOpen ? (
+              <>
+                <ChevronDown className="w-3.5 h-3.5" />
+                <span>{isAr ? 'إخفاء التحكم' : 'Hide Controls'}</span>
+              </>
+            ) : (
+              <>
+                <ChevronUp className="w-3.5 h-3.5" />
+                <span>{isAr ? 'إظهار التحكم' : 'Show Controls'}</span>
+              </>
+            )}
+          </button>
+
+          {controlsOpen && (
+            <div
+              className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-3.5 gap-y-2 px-3 sm:px-4 py-2 bg-[#0B1410]/92 border border-white/15 text-xs text-white/85 whitespace-nowrap"
+              data-testid="live-3d-dock"
+            >
+              {/* Material Finish */}
+              <div className="flex items-center gap-1" role="group" aria-label={isAr ? 'التشطيب' : 'Finish'}>
+                {finishOptions.map((opt) => {
+                  const active = finish === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleFinishChange(opt.id)}
+                      data-testid={`finish-${opt.id}`}
+                      aria-pressed={active}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border transition-colors ${
+                        active
+                          ? 'bg-[#10B981]/20 border-[#34D399] text-white'
+                          : 'bg-transparent border-white/12 text-white/65 hover:text-white hover:border-white/30'
+                      }`}
+                    >
+                      <span className={`w-2 h-2 ${opt.swatch} border border-white/30`} />
+                      <span>{isAr ? opt.labelAr : opt.labelEn}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
+
+              {/* Exploded View Slider */}
+              <label className="flex items-center gap-2 text-[11px] font-medium text-white/75 whitespace-nowrap">
+                <span>{isAr ? 'تفكيك' : 'Explode'}</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(explode * 100)}
+                  onChange={(e) => handleExplodeChange(Number(e.target.value) / 100)}
+                  className="w-20 sm:w-24 accent-[#10B981] cursor-pointer"
+                  data-testid="explode-slider"
+                />
+                <span className="w-8 text-end font-mono text-[10px] text-[#34D399]">
+                  {Math.round(explode * 100)}%
+                </span>
+              </label>
+
+              <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
+
+              {/* Interactive Valve Open/Close */}
+              <button
+                type="button"
+                onClick={handleValveToggle}
+                data-testid="valve-toggle"
+                aria-pressed={!valveOpen}
+                className={`px-2.5 py-1 text-[11px] font-medium border transition-colors whitespace-nowrap ${
+                  valveOpen
+                    ? 'bg-transparent border-white/20 text-white/85 hover:border-[#34D399]'
+                    : 'bg-[#D1262C]/25 border-[#EF4444] text-white'
+                }`}
+              >
+                {valveOpen
+                  ? isAr
+                    ? 'إغلاق المحبس'
+                    : 'Close Valve'
+                  : isAr
+                    ? 'فتح المحبس'
+                    : 'Open Valve'}
+              </button>
+
+              <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
+
+              {/* Camera Presets */}
+              <div className="flex items-center gap-1" role="group" aria-label={isAr ? 'زوايا العرض' : 'Camera views'}>
+                {PRESET_ORDER.map((key) => {
+                  const preset = CAMERA_PRESETS[key];
+                  const active = activePreset === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => handlePreset(key)}
+                      data-testid={`preset-${key}`}
+                      aria-pressed={active}
+                      className={`px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
+                        active
+                          ? 'text-[#34D399] underline underline-offset-4'
+                          : 'text-white/60 hover:text-white'
+                      }`}
+                    >
+                      {isAr ? preset.labelAr : preset.labelEn}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  title={isAr ? 'إعادة الضبط' : 'Reset view'}
+                  aria-label={isAr ? 'إعادة الضبط' : 'Reset view'}
+                  className="p-1 text-white/55 hover:text-white transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
