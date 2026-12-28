@@ -160,16 +160,16 @@ export function QualityPage({ lang, onNavigate }: QualityPageProps) {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6 space-y-6">
-              <div className="aspect-[16/10] overflow-hidden border border-white/10">
+              <div className="aspect-[16/10] bg-white p-6 overflow-hidden border border-white/15 flex items-center justify-center">
                 <SafeImage
                   imageKey="lab"
                   alt={
                     isAr
-                      ? 'فحص الجودة الهيدروستاتيكي لأنابيب الأنابيب الخضراء'
-                      : 'Laboratory pressure testing verification for Green Pipes systems'
+                      ? 'مكينة اختبار الضغط الهيدروستاتيكي من الأنابيب الخضراء'
+                      : 'Hydrostatic pressure test pump from the official Green Pipes catalogue'
                   }
-                  containerClassName="w-full h-full"
-                  className="w-full h-full object-cover"
+                  containerClassName="w-full h-full bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
                 />
               </div>
 

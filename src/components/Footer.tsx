@@ -134,6 +134,11 @@ export function Footer({ lang, onNavigate, onToggleLang }: FooterProps) {
                   {COMPANY_INFO.email}
                 </a>
               </div>
+              <p className="text-xs text-white/60 ps-6 font-tabular">
+                {isAr
+                  ? `ص.ب ${COMPANY_INFO.poBox.ar}`
+                  : `P.O. Box ${COMPANY_INFO.poBox.en}`}
+              </p>
             </div>
           </div>
         </div>

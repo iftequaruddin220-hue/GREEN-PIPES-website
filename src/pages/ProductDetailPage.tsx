@@ -89,13 +89,13 @@ export function ProductDetailPage({ slug, lang, onNavigate }: ProductDetailPageP
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6">
-            <div className="h-full min-h-[340px] lg:min-h-[480px] border border-[#101814]/10 overflow-hidden bg-[#101814]">
+            <div className="h-full min-h-[320px] lg:min-h-[460px] border border-[#101814]/10 overflow-hidden bg-white p-8 flex items-center justify-center">
               <SafeImage
                 imageKey={product.imageKey}
                 alt={t(product.name, lang)}
                 priority
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover"
+                containerClassName="w-full h-full bg-white flex items-center justify-center"
+                className="w-full h-full max-h-[400px] object-contain"
               />
             </div>
           </Reveal>

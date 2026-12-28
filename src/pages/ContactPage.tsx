@@ -1,8 +1,32 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, CheckCircle2, Copy, Factory, Info, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  Factory,
+  Info,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  Trash2,
+} from 'lucide-react';
 import { COMPANY_INFO, PRODUCT_SYSTEMS, t } from '../data/content';
-import { InquiryFormData, InquiryFormErrors, InquiryMode, Language } from '../types/site';
+import {
+  CATALOGUE_ITEMS,
+  CATALOGUE_PRICING_NOTICE,
+  getCatalogueCategoryMeta,
+} from '../data/productCatalogue';
+import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
+import { InquiryFormData, InquiryFormErrors, InquiryMode, Language, RouteState } from '../types/site';
+import {
+  buildMailtoHref,
+  buildQuoteSummaryText,
+  formatCataloguePrice,
+} from '../utils/catalogue';
+import { buildHash } from '../utils/router';
 import {
   generateReferenceId,
   hasFormErrors,
@@ -14,14 +38,40 @@ interface ContactPageProps {
   lang: Language;
   initialMode?: InquiryMode;
   preselectedProduct?: string;
+  quoteItems: QuoteCartEntry[];
+  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
+  onUpdateQuoteQty: (itemId: string, quantity: number) => void;
+  onRemoveQuoteItem: (itemId: string) => void;
+  onClearQuoteCart: () => void;
+  onNavigate: (route: RouteState) => void;
 }
 
 export function ContactPage({
   lang,
   initialMode = 'quote',
   preselectedProduct,
+  quoteItems,
+  onAddToQuote,
+  onUpdateQuoteQty,
+  onRemoveQuoteItem,
+  onClearQuoteCart,
+  onNavigate,
 }: ContactPageProps) {
   const isAr = lang === 'ar';
+
+  const resolveInitialSystem = (value?: string): string => {
+    if (!value) return quoteItems.length > 0 ? 'catalogue-rfq' : 'pprc';
+    if (value === 'custom-manifolds' || value === 'catalogue-rfq' || value === 'multiple') {
+      return value;
+    }
+    if (PRODUCT_SYSTEMS.some((p) => p.slug === value)) {
+      return value;
+    }
+    if (CATALOGUE_ITEMS.some((item) => item.code.toLowerCase() === value.toLowerCase())) {
+      return 'catalogue-rfq';
+    }
+    return quoteItems.length > 0 ? 'catalogue-rfq' : 'pprc';
+  };
 
   const [formData, setFormData] = useState<InquiryFormData>({
     mode: initialMode,
@@ -30,14 +80,25 @@ export function ContactPage({
     email: '',
     phone: '',
     city: '',
-    productSystem: preselectedProduct ?? 'pprc',
+    productSystem: resolveInitialSystem(preselectedProduct),
     projectType: isAr ? 'مبنى سكني / تجاري' : 'Residential / Commercial Building',
-    message: '',
+    message:
+      preselectedProduct === 'custom-manifolds'
+        ? isAr
+          ? 'طلب تصميم وتصنيع شبكة (بطارية) مخصصة وفق المواصفات التالية:'
+          : 'Requesting custom manifold design and fabrication based on the following requirements:'
+        : preselectedProduct === 'warranty-info'
+        ? isAr
+          ? 'أرغب في الحصول على معلومات حول شروط الضمان الشامل لمدة 15 عاماً واختبارات الضغط الثلاثة.'
+          : 'Requesting details on the 15-year comprehensive warranty terms and three-stage pressure testing.'
+        : '',
   });
   const [errors, setErrors] = useState<InquiryFormErrors>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [preparedSummary, setPreparedSummary] = useState<string>('');
   const [formErrorBanner, setFormErrorBanner] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [quickAddCode, setQuickAddCode] = useState<string>('');
 
   const handleCopy = async (value: string, key: string) => {
     try {
@@ -50,14 +111,34 @@ export function ContactPage({
   };
 
   useEffect(() => {
+    if (preselectedProduct) {
+      const matchedSku = CATALOGUE_ITEMS.find(
+        (item) => item.code.toLowerCase() === preselectedProduct.toLowerCase()
+      );
+      if (matchedSku && !quoteItems.some((entry) => entry.item.id === matchedSku.id)) {
+        onAddToQuote(matchedSku, 1);
+      }
+    }
     setFormData((prev) => ({
       ...prev,
       mode: initialMode,
-      productSystem: preselectedProduct ?? prev.productSystem,
+      productSystem: preselectedProduct ? resolveInitialSystem(preselectedProduct) : prev.productSystem,
+      message:
+        !prev.message.trim() && preselectedProduct === 'custom-manifolds'
+          ? isAr
+            ? 'طلب تصميم وتصنيع شبكة (بطارية) مخصصة وفق المواصفات التالية:'
+            : 'Requesting custom manifold design and fabrication based on the following requirements:'
+          : !prev.message.trim() && preselectedProduct === 'warranty-info'
+          ? isAr
+            ? 'أرغب في الحصول على معلومات حول شروط الضمان الشامل لمدة 15 عاماً واختبارات الضغط الثلاثة.'
+            : 'Requesting details on the 15-year comprehensive warranty terms and three-stage pressure testing.'
+          : prev.message,
     }));
     setSubmittedRef(null);
+    setPreparedSummary('');
     setErrors({});
     setFormErrorBanner(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialMode, preselectedProduct]);
 
   const handleModeSwitch = (mode: InquiryMode) => {
@@ -89,13 +170,25 @@ export function ContactPage({
     }
 
     const refId = generateReferenceId(formData.mode);
+    const summary = buildQuoteSummaryText(refId, formData, quoteItems, lang);
+    setPreparedSummary(summary);
     setSubmittedRef(refId);
     setErrors({});
     setFormErrorBanner(null);
   };
 
+  const handleQuickAddItem = () => {
+    const found = CATALOGUE_ITEMS.find((item) => item.code === quickAddCode);
+    if (found) {
+      onAddToQuote(found, 1);
+      setQuickAddCode('');
+      setFormData((prev) => ({ ...prev, productSystem: 'catalogue-rfq' }));
+    }
+  };
+
   const handleReset = () => {
     setSubmittedRef(null);
+    setPreparedSummary('');
     setFormData({
       mode: formData.mode,
       fullName: '',
@@ -103,7 +196,7 @@ export function ContactPage({
       email: '',
       phone: '',
       city: '',
-      productSystem: 'pprc',
+      productSystem: quoteItems.length > 0 ? 'catalogue-rfq' : 'pprc',
       projectType: isAr ? 'مبنى سكني / تجاري' : 'Residential / Commercial Building',
       message: '',
     });
@@ -166,41 +259,80 @@ export function ContactPage({
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="py-10 space-y-5"
+                className="py-6 space-y-6"
                 role="status"
                 aria-live="polite"
               >
-                <CheckCircle2 className="w-10 h-10 text-[#064E3B]" />
-                <div>
-                  <p className="text-xs font-mono text-[#064E3B] font-tabular mb-2">
-                    {isAr ? 'رقم مرجع العرض التجريبي:' : 'Demo Reference ID:'} {submittedRef}
-                  </p>
-                  <h2 className="text-2xl font-bold text-[#101814]">
-                    {isAr
-                      ? 'تم التحقق من بيانات الطلب بنجاح.'
-                      : 'Your Request Has Been Validated.'}
-                  </h2>
-                  <p className="mt-3 text-sm text-[#435048] leading-relaxed max-w-xl">
-                    {isAr
-                      ? `شكراً لك ${formData.fullName}. هذا النموذج يعمل حالياً كعرض واجهة أمامية (Frontend Demo) جاهز للربط ببريد المبيعات (${COMPANY_INFO.email}) أو نظام إدارة علاقات العملاء عند الإطلاق.`
-                      : `Thank you, ${formData.fullName}. This redesign preview validates your submission on the frontend only—before going live, connect this form endpoint to ${COMPANY_INFO.email} or your preferred CRM/email service.`}
-                  </p>
+                <div className="flex items-start gap-3.5">
+                  <CheckCircle2 className="w-8 h-8 text-[#064E3B] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs font-mono text-[#064E3B] font-tabular mb-1.5">
+                      {isAr ? 'الرقم المرجعي:' : 'Prepared Reference ID:'} {submittedRef}
+                    </p>
+                    <h2 className="text-2xl font-bold text-[#101814]">
+                      {isAr
+                        ? 'طلبك جاهز للإرسال عبر البريد الرسمي.'
+                        : 'Your Request Summary Is Ready to Send.'}
+                    </h2>
+                    <p className="mt-2 text-sm text-[#435048] leading-relaxed max-w-xl">
+                      {isAr
+                        ? `تم التحقق من بياناتك وتجهيز ملخص الطلب. يرجى الضغط على "إرسال عبر تطبيق البريد" أو نسخ الملخص وإرساله إلى ${COMPANY_INFO.email}؛ حيث لا يتصل هذا الموقع بخادم بريد آلي لإرسال الطلب تلقائياً.`
+                        : `Your details have been validated and formatted into a complete summary. Use "Open in Email App" below or copy the summary and email it to ${COMPANY_INFO.email}—this frontend does not transmit emails automatically via a server.`}
+                    </p>
+                  </div>
                 </div>
-                <div className="pt-4 flex flex-wrap items-center gap-4">
+
+                <div className="p-4 bg-[#F7F8F5] border border-[#101814]/15">
+                  <pre
+                    dir={isAr ? 'rtl' : 'ltr'}
+                    className="whitespace-pre-wrap text-xs text-[#101814] font-sans leading-relaxed max-h-64 overflow-y-auto"
+                  >
+                    {preparedSummary}
+                  </pre>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildMailtoHref(
+                      COMPANY_INFO.email,
+                      isAr
+                        ? `طلب تسعير / استفسار الأنابيب الخضراء (${submittedRef})`
+                        : `Green Pipes ${formData.mode === 'quote' ? 'RFQ' : 'Inquiry'} (${submittedRef})`,
+                      preparedSummary
+                    )}
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>{isAr ? 'فتح في تطبيق البريد' : 'Open in Email App'}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(preparedSummary, 'rfq-summary')}
+                    className="inline-flex items-center gap-2 px-5 py-3 border border-[#101814]/20 bg-[#F7F8F5] text-[#101814] text-sm font-semibold hover:border-[#064E3B] transition-colors"
+                  >
+                    {copiedKey === 'rfq-summary' ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#064E3B]" />
+                        <span className="text-[#064E3B]">
+                          {isAr ? 'تم نسخ الملخص' : 'Summary Copied'}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>{isAr ? 'نسخ نص الطلب' : 'Copy RFQ Summary'}</span>
+                      </>
+                    )}
+                  </button>
+
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors"
+                    className="px-4 py-3 text-xs font-semibold text-[#5D6A62] hover:text-[#101814]"
                   >
-                    {isAr ? 'إرسال طلب جديد' : 'Submit Another Request'}
+                    {isAr ? 'تعديل أو طلب جديد' : 'Start Another Request'}
                   </button>
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="text-sm font-semibold text-[#064E3B] hover:underline"
-                    dir="ltr"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
                 </div>
               </motion.div>
             ) : (
@@ -314,51 +446,204 @@ export function ContactPage({
                 </div>
 
                 {formData.mode === 'quote' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="productSystem"
-                        className="block text-xs font-semibold text-[#101814] mb-1.5"
-                      >
-                        {isAr ? 'نظام الأنابيب المطلوب *' : 'Piping System *'}
-                      </label>
-                      <select
-                        id="productSystem"
-                        name="productSystem"
-                        value={formData.productSystem}
-                        onChange={(e) => handleFieldChange('productSystem', e.target.value)}
-                        className="w-full px-3.5 py-3 bg-[#F7F8F5] border border-[#101814]/20 text-sm text-[#101814]"
-                      >
-                        {PRODUCT_SYSTEMS.map((product) => (
-                          <option key={product.slug} value={product.slug}>
-                            {t(product.shortName, lang)}
+                  <div className="space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="productSystem"
+                          className="block text-xs font-semibold text-[#101814] mb-1.5"
+                        >
+                          {isAr ? 'نظام الأنابيب / الفئة المطلوبة *' : 'Piping System / Category *'}
+                        </label>
+                        <select
+                          id="productSystem"
+                          name="productSystem"
+                          value={formData.productSystem}
+                          onChange={(e) => handleFieldChange('productSystem', e.target.value)}
+                          className="w-full px-3.5 py-3 bg-[#F7F8F5] border border-[#101814]/20 text-sm text-[#101814]"
+                        >
+                          <option value="catalogue-rfq">
+                            {isAr
+                              ? 'أصناف محددة من الكتالوج الرقمي'
+                              : 'Selected Catalogue Items (Multi-SKU)'}
                           </option>
-                        ))}
-                        <option value="multiple">
-                          {isAr ? 'أكثر من نظام / جدول كميات كامل' : 'Multiple Systems / Full BOQ'}
-                        </option>
-                      </select>
-                      {errors.productSystem && (
-                        <p className="mt-1.5 text-xs text-[#B91C1C]">{errors.productSystem}</p>
-                      )}
+                          <option value="custom-manifolds">
+                            {isAr
+                              ? 'تصميم وتصنيع شبكة مخصصة (Manifolds)'
+                              : 'Custom Manifolds Design & Fabrication'}
+                          </option>
+                          {PRODUCT_SYSTEMS.map((product) => (
+                            <option key={product.slug} value={product.slug}>
+                              {t(product.shortName, lang)}
+                            </option>
+                          ))}
+                          <option value="multiple">
+                            {isAr ? 'أكثر من نظام / جدول كميات كامل' : 'Multiple Systems / Full BOQ'}
+                          </option>
+                        </select>
+                        {errors.productSystem && (
+                          <p className="mt-1.5 text-xs text-[#B91C1C]">{errors.productSystem}</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="city"
+                          className="block text-xs font-semibold text-[#101814] mb-1.5"
+                        >
+                          {isAr ? 'مدينة المشروع' : 'Project City / Region'}
+                        </label>
+                        <input
+                          id="city"
+                          name="city"
+                          type="text"
+                          value={formData.city}
+                          onChange={(e) => handleFieldChange('city', e.target.value)}
+                          placeholder={isAr ? 'الرياض، جدة، الدمام...' : 'e.g. Riyadh, Jeddah, Dammam'}
+                          className="w-full px-3.5 py-3 bg-[#F7F8F5] border border-[#101814]/20 text-sm text-[#101814] placeholder:text-[#5D6A62]/70"
+                        />
+                      </div>
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="city"
-                        className="block text-xs font-semibold text-[#101814] mb-1.5"
-                      >
-                        {isAr ? 'مدينة المشروع' : 'Project City / Region'}
-                      </label>
-                      <input
-                        id="city"
-                        name="city"
-                        type="text"
-                        value={formData.city}
-                        onChange={(e) => handleFieldChange('city', e.target.value)}
-                        placeholder={isAr ? 'الرياض، جدة، الدمام...' : 'e.g. Riyadh, Jeddah, Dammam'}
-                        className="w-full px-3.5 py-3 bg-[#F7F8F5] border border-[#101814]/20 text-sm text-[#101814] placeholder:text-[#5D6A62]/70"
-                      />
+                    {/* Multi-item Catalogue Quote Selection */}
+                    <div className="p-4 sm:p-5 bg-[#F7F8F5] border border-[#101814]/15 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h3 className="text-xs font-bold text-[#101814]">
+                            {isAr
+                              ? `المنتجات المختارة من الكتالوج (${quoteItems.length})`
+                              : `Selected Catalogue Items (${quoteItems.length})`}
+                          </h3>
+                          <p className="text-[11px] text-[#5D6A62]">
+                            {isAr
+                              ? 'يمكنك إضافة أكثر من صنف وتعديل الكمية قبل تجهيز طلب التسعير.'
+                              : 'Add multiple products and adjust quantities before preparing your quotation request.'}
+                          </p>
+                        </div>
+                        <a
+                          href={buildHash({ page: 'products' })}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate({ page: 'products' });
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#064E3B] hover:underline whitespace-nowrap"
+                        >
+                          <span>{isAr ? 'تصفح الكتالوج' : 'Browse Catalogue'}</span>
+                          <ArrowRight className={`w-3.5 h-3.5 ${isAr ? 'rotate-180' : ''}`} />
+                        </a>
+                      </div>
+
+                      {quoteItems.length > 0 && (
+                        <div className="border-t border-[#101814]/10 divide-y divide-[#101814]/10">
+                          {quoteItems.map(({ item, quantity }) => {
+                            const catMeta = getCatalogueCategoryMeta(item.categoryId);
+                            return (
+                              <div
+                                key={item.id}
+                                className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                              >
+                                <div className="min-w-0">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span
+                                      dir="ltr"
+                                      className="font-mono font-bold text-[#064E3B] inline-block"
+                                    >
+                                      {item.code}
+                                    </span>
+                                    <span className="font-semibold text-[#101814]">
+                                      {t(item.name, lang)}
+                                    </span>
+                                  </div>
+                                  <p className="mt-0.5 text-[#5D6A62]">
+                                    <span dir="ltr" className="inline-block font-medium">
+                                      {item.size === '-' ? '—' : item.size}
+                                    </span>
+                                    {' · '}
+                                    {t(catMeta.shortLabel, lang)}
+                                    {' · '}
+                                    <span
+                                      dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
+                                      className="inline-block font-tabular font-semibold"
+                                    >
+                                      {formatCataloguePrice(item.price, item.priceUnit, lang)}
+                                    </span>
+                                  </p>
+                                </div>
+
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <label htmlFor={`qty-${item.id}`} className="sr-only">
+                                    {isAr ? `الكمية لـ ${item.code}` : `Quantity for ${item.code}`}
+                                  </label>
+                                  <input
+                                    id={`qty-${item.id}`}
+                                    type="number"
+                                    min={1}
+                                    value={quantity}
+                                    onChange={(e) =>
+                                      onUpdateQuoteQty(
+                                        item.id,
+                                        Math.max(1, parseInt(e.target.value, 10) || 1)
+                                      )
+                                    }
+                                    className="w-16 h-8 px-2 text-center border border-[#101814]/20 bg-white font-tabular font-semibold"
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => onRemoveQuoteItem(item.id)}
+                                    aria-label={isAr ? `حذف ${item.code}` : `Remove ${item.code}`}
+                                    className="w-8 h-8 flex items-center justify-center border border-[#101814]/15 text-[#5D6A62] hover:text-[#B91C1C] hover:border-[#B91C1C]"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                          <div className="pt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#5D6A62]">
+                            <span>{t(CATALOGUE_PRICING_NOTICE, lang)}</span>
+                            <button
+                              type="button"
+                              onClick={onClearQuoteCart}
+                              className="text-[#B91C1C] font-semibold hover:underline whitespace-nowrap shrink-0"
+                            >
+                              {isAr ? 'مسح القائمة' : 'Clear all'}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Quick-add SKU directly inside RFQ */}
+                      <div className="pt-2 flex flex-col sm:flex-row gap-2">
+                        <label htmlFor="quick-add-sku" className="sr-only">
+                          {isAr ? 'إضافة صنف بالرمز' : 'Quick add product by SKU'}
+                        </label>
+                        <select
+                          id="quick-add-sku"
+                          value={quickAddCode}
+                          onChange={(e) => setQuickAddCode(e.target.value)}
+                          className="flex-1 h-9 px-2.5 bg-white border border-[#101814]/20 text-xs text-[#101814]"
+                        >
+                          <option value="">
+                            {isAr
+                              ? '+ أضف صنفاً مباشرة من الكتالوج (313 صنف)...'
+                              : '+ Quick-add a catalogue SKU (313 items)...'}
+                          </option>
+                          {CATALOGUE_ITEMS.map((item) => (
+                            <option key={item.id} value={item.code}>
+                              [{item.code}] {item.name[lang]} — {item.size}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          onClick={handleQuickAddItem}
+                          disabled={!quickAddCode}
+                          className="h-9 px-4 bg-[#101814] text-white text-xs font-semibold inline-flex items-center justify-center gap-1 hover:bg-[#064E3B] disabled:opacity-40 transition-colors whitespace-nowrap"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>{isAr ? 'إضافة' : 'Add'}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -409,18 +694,18 @@ export function ContactPage({
                   >
                     {formData.mode === 'quote'
                       ? isAr
-                        ? 'إرسال طلب عرض السعر'
-                        : 'Submit Quotation Request'
+                        ? 'تجهيز طلب عرض السعر'
+                        : 'Prepare Quotation Request'
                       : isAr
-                      ? 'إرسال الاستفسار'
-                      : 'Send Message'}
+                      ? 'تجهيز الاستفسار للإرسال'
+                      : 'Prepare Inquiry Message'}
                   </button>
                   <span className="text-xs text-[#5D6A62] flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5 shrink-0" />
                     <span>
                       {isAr
-                        ? 'عرض واجهة أمامية (يتطلب ربط البريد للتشغيل الفعلي)'
-                        : 'Frontend demo form — backend integration pending'}
+                        ? `يفتح عبر البريد الرسمي ${COMPANY_INFO.email} أو للنسخ المباشر`
+                        : `Prepares email to ${COMPANY_INFO.email} or copyable summary`}
                     </span>
                   </span>
                 </div>
@@ -439,6 +724,11 @@ export function ContactPage({
                   </h2>
                   <p className="mt-1 text-sm text-[#435048] leading-relaxed">
                     {t(COMPANY_INFO.headOffice.address, lang)}
+                  </p>
+                  <p className="mt-1 text-xs text-[#5D6A62] font-tabular">
+                    {isAr
+                      ? `ص.ب: ${COMPANY_INFO.poBox.ar}`
+                      : `P.O. Box: ${COMPANY_INFO.poBox.en}`}
                   </p>
                 </div>
               </div>

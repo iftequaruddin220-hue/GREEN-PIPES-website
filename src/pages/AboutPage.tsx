@@ -39,17 +39,17 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
         </div>
 
         <Reveal delay={0.12} className="mt-12 lg:mt-16">
-          <div className="aspect-[16/9] max-h-[540px] w-full overflow-hidden border border-[#101814]/10">
+          <div className="aspect-[16/9] max-h-[500px] w-full overflow-hidden border border-[#101814]/10 bg-white p-6 sm:p-10 flex items-center justify-center">
             <SafeImage
               imageKey="factory"
               alt={
                 isAr
-                  ? 'مصنع الأنابيب الخضراء في المنطقة الصناعية بالخرج'
-                  : 'Green Pipes 20,000 square meter manufacturing facility in Al-Kharj Industrial Area'
+                  ? 'منتجات الأنابيب الخضراء الأصلية المصنّعة في المملكة'
+                  : 'Authentic Green Pipes manufactured piping, valve, and fitting product range'
               }
               priority
-              containerClassName="w-full h-full"
-              className="w-full h-full object-cover"
+              containerClassName="w-full h-full bg-white flex items-center justify-center"
+              className="w-full h-full object-contain"
             />
           </div>
         </Reveal>

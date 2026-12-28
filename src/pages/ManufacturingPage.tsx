@@ -22,24 +22,9 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
   return (
     <div className="bg-[#101814] text-white">
       {/* Dark Hero */}
-      <section className="relative min-h-[72vh] flex flex-col justify-end overflow-hidden">
-        <div className="absolute inset-0">
-          <SafeImage
-            imageKey="hero"
-            alt={
-              isAr
-                ? 'صالة الإنتاج وخطوط البثق الحديثة في مصنع الخرج'
-                : 'Automated thermoplastic pipe extrusion lines at Green Pipes Al-Kharj facility'
-            }
-            priority
-            containerClassName="w-full h-full"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101814] via-[#101814]/70 to-[#0B110E]/55" />
-        </div>
-
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-16 lg:pb-24">
-          <Reveal className="max-w-3xl">
+      <section className="relative min-h-[72vh] flex flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.2),_transparent_60%),linear-gradient(135deg,#0B110E_0%,#064E3B_65%,#101814_100%)]">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <Reveal className="lg:col-span-7 max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-4">
               {t(COMPANY_INFO.factory.label, lang)} · 20,000 m²
             </p>
@@ -53,6 +38,21 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
                 ? 'منشأة صناعية متكاملة بمساحة 20,000 متر مربع تضم خطوط إنتاج حديثة ومختبرات اختبار فيزيائية وميكانيكية بإشراف مهندسين وفنيين متخصصين.'
                 : 'Inside our 20,000 m² Al-Kharj Industrial Area plant, modern extrusion lines operate alongside dedicated physical and mechanical testing laboratories.'}
             </p>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="bg-white p-5 sm:p-6 border border-white/20 shadow-2xl">
+              <SafeImage
+                imageKey="hero"
+                alt={
+                  isAr
+                    ? 'تشكيلة منتجات الأنابيب الخضراء المصنّعة في مصنع الخرج'
+                    : 'Authentic Green Pipes PPR and UV-resistant piping, valves, and brass fittings'
+                }
+                priority
+                containerClassName="w-full aspect-[4/3] bg-white flex items-center justify-center"
+                className="w-full h-full object-contain"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -142,16 +142,16 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
             </Reveal>
 
             <div className="lg:col-span-7 space-y-8">
-              <div className="aspect-[16/9] overflow-hidden border border-[#101814]/10 bg-[#101814]">
+              <div className="aspect-[16/9] overflow-hidden border border-[#101814]/12 bg-white p-6 sm:p-8 flex items-center justify-center">
                 <SafeImage
                   imageKey="lab"
                   alt={
                     isAr
-                      ? 'اختبار الضغط الهيدروستاتيكي لأنابيب المياه في المختبر'
-                      : 'Hydrostatic pressure test manifold connected to green thermoplastic pipe specimens'
+                      ? 'مكينة اختبار الضغط الهيدروستاتيكي من الأنابيب الخضراء'
+                      : 'Green Pipes hydrostatic pressure test machine from the official catalogue'
                   }
-                  containerClassName="w-full h-full"
-                  className="w-full h-full object-cover"
+                  containerClassName="w-full h-full bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
                 />
               </div>
 

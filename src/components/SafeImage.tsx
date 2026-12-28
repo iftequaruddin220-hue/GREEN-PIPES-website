@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SITE_IMAGES, SiteImageKey } from '../data/assets';
 
 interface SafeImageProps {
-  imageKey: SiteImageKey;
+  imageKey?: SiteImageKey;
+  src?: string;
   alt: string;
   className?: string;
   containerClassName?: string;
@@ -11,18 +12,24 @@ interface SafeImageProps {
 
 export function SafeImage({
   imageKey,
+  src,
   alt,
-  className = 'w-full h-full object-cover',
-  containerClassName = 'relative overflow-hidden bg-[#101814]',
+  className = 'w-full h-full object-contain',
+  containerClassName = 'relative overflow-hidden bg-white',
   priority = false,
 }: SafeImageProps) {
+  const resolvedSrc = src ?? (imageKey ? SITE_IMAGES[imageKey] : '');
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
 
   return (
     <div className={containerClassName}>
-      {!failed ? (
+      {resolvedSrc && !failed ? (
         <img
-          src={SITE_IMAGES[imageKey]}
+          src={resolvedSrc}
           alt={alt}
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
@@ -33,7 +40,7 @@ export function SafeImage({
         <div
           role="img"
           aria-label={alt}
-          className="w-full h-full min-h-[200px] flex flex-col items-center justify-center bg-gradient-to-br from-[#064E3B] via-[#101814] to-[#0B110E] text-white/75 p-6 text-center"
+          className="w-full h-full min-h-[160px] flex flex-col items-center justify-center bg-gradient-to-br from-[#F7F8F5] via-[#EEEFE9] to-[#E2E6DF] text-[#064E3B] p-6 text-center"
         >
           <svg
             viewBox="0 0 48 48"

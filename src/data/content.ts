@@ -49,6 +49,11 @@ export const COMPANY_INFO = {
     areaSqm: '20,000',
   },
   phones: ['+966 11 249 4654', '+966 11 249 6100'],
+  poBox: {
+    en: '102116, Riyadh 11675',
+    ar: '102116، الرياض 11675',
+  },
+  establishedYear: '1994',
   email: 'sales@greenpipes.com.sa',
   website: 'https://greenpipes.com.sa',
 };

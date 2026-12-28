@@ -16,7 +16,16 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { QualityPage } from './pages/QualityPage';
+import { CATALOGUE_ITEMS } from './data/productCatalogue';
+import { CatalogueItem, QuoteCartEntry } from './types/catalogue';
 import { Language, RouteState } from './types/site';
+import {
+  loadQuoteCart,
+  removeQuoteItem,
+  saveQuoteCart,
+  setQuoteItemQuantity,
+  upsertQuoteItem,
+} from './utils/catalogue';
 import { buildHash, parseRoute } from './utils/router';
 
 export default function App() {
@@ -30,6 +39,29 @@ export default function App() {
   });
 
   const [route, setRoute] = useState<RouteState>(() => parseRoute(window.location.hash));
+  const [quoteItems, setQuoteItems] = useState<QuoteCartEntry[]>(() =>
+    loadQuoteCart(CATALOGUE_ITEMS)
+  );
+
+  useEffect(() => {
+    saveQuoteCart(quoteItems);
+  }, [quoteItems]);
+
+  const handleAddToQuote = (item: CatalogueItem, quantity = 1) => {
+    setQuoteItems((prev) => upsertQuoteItem(prev, item, quantity));
+  };
+
+  const handleUpdateQuoteQty = (itemId: string, quantity: number) => {
+    setQuoteItems((prev) => setQuoteItemQuantity(prev, itemId, quantity));
+  };
+
+  const handleRemoveQuoteItem = (itemId: string) => {
+    setQuoteItems((prev) => removeQuoteItem(prev, itemId));
+  };
+
+  const handleClearQuoteCart = () => {
+    setQuoteItems([]);
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -79,7 +111,15 @@ export default function App() {
       case 'about':
         return <AboutPage lang={lang} onNavigate={navigate} />;
       case 'products':
-        return <ProductsPage lang={lang} onNavigate={navigate} />;
+        return (
+          <ProductsPage
+            lang={lang}
+            quoteItems={quoteItems}
+            onAddToQuote={handleAddToQuote}
+            onClearQuoteCart={handleClearQuoteCart}
+            onNavigate={navigate}
+          />
+        );
       case 'product-detail':
         return (
           <ProductDetailPage
@@ -100,6 +140,12 @@ export default function App() {
             lang={lang}
             initialMode={route.inquiryMode ?? 'quote'}
             preselectedProduct={route.preselectedProduct}
+            quoteItems={quoteItems}
+            onAddToQuote={handleAddToQuote}
+            onUpdateQuoteQty={handleUpdateQuoteQty}
+            onRemoveQuoteItem={handleRemoveQuoteItem}
+            onClearQuoteCart={handleClearQuoteCart}
+            onNavigate={navigate}
           />
         );
     }

@@ -90,12 +90,12 @@ export function ProjectsPage({ lang, onNavigate }: ProjectsPageProps) {
             transition={{ duration: 0.35 }}
             className="lg:col-span-7 bg-[#EEEFE9]/55 border border-[#101814]/12 overflow-hidden"
           >
-            <div className="aspect-[16/10] bg-[#101814] overflow-hidden">
+            <div className="aspect-[16/10] bg-white border-b border-[#101814]/10 p-6 sm:p-8 overflow-hidden flex items-center justify-center">
               <SafeImage
                 imageKey={activeSector.imageKey}
                 alt={t(activeSector.title, lang)}
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover"
+                containerClassName="w-full h-full bg-white flex items-center justify-center"
+                className="w-full h-full object-contain"
               />
             </div>
 

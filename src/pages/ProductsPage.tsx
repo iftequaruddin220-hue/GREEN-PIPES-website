@@ -1,22 +1,37 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Eye, FileText } from 'lucide-react';
+import { ArrowDown, ArrowRight, Eye, FileText } from 'lucide-react';
 import { PRODUCT_SYSTEMS, t } from '../data/content';
+import { CATALOGUE_ITEMS } from '../data/productCatalogue';
+import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
 import { Language, ProductSystem, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
+import { CatalogueCredentialsStrip } from '../components/CatalogueCredentialsStrip';
+import { CatalogueWarrantySection } from '../components/CatalogueWarrantySection';
 import { FinalCta } from '../components/FinalCta';
+import { ProductCatalogue } from '../components/ProductCatalogue';
 import { ProductQuickDrawer } from '../components/ProductQuickDrawer';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
+import { TestingSupervisionSection } from '../components/TestingSupervisionSection';
 
 interface ProductsPageProps {
   lang: Language;
+  quoteItems: QuoteCartEntry[];
+  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
+  onClearQuoteCart: () => void;
   onNavigate: (route: RouteState) => void;
 }
 
 type FilterKey = 'all' | 'pprc' | 'hdpe' | 'components';
 
-export function ProductsPage({ lang, onNavigate }: ProductsPageProps) {
+export function ProductsPage({
+  lang,
+  quoteItems,
+  onAddToQuote,
+  onClearQuoteCart,
+  onNavigate,
+}: ProductsPageProps) {
   const [filter, setFilter] = useState<FilterKey>('all');
   const [quickProduct, setQuickProduct] = useState<ProductSystem | null>(null);
   const isAr = lang === 'ar';
@@ -52,24 +67,43 @@ export function ProductsPage({ lang, onNavigate }: ProductsPageProps) {
           </p>
         </Reveal>
 
-        <div className="mt-10 flex flex-wrap items-center gap-2">
-          {filters.map((item) => {
-            const active = filter === item.key;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => setFilter(item.key)}
-                className={`px-4 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap border ${
-                  active
-                    ? 'bg-[#064E3B] text-white border-[#064E3B]'
-                    : 'bg-transparent text-[#435048] border-[#101814]/15 hover:border-[#064E3B] hover:text-[#101814]'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {filters.map((item) => {
+              const active = filter === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => setFilter(item.key)}
+                  className={`px-4 py-2.5 text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap border ${
+                    active
+                      ? 'bg-[#064E3B] text-white border-[#064E3B]'
+                      : 'bg-transparent text-[#435048] border-[#101814]/15 hover:border-[#064E3B] hover:text-[#101814]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              document
+                .getElementById('complete-catalogue')
+                ?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#101814] text-white text-xs sm:text-[13px] font-semibold hover:bg-[#064E3B] transition-colors whitespace-nowrap"
+          >
+            <span>
+              {isAr
+                ? `تصفح الكتالوج الكامل (${CATALOGUE_ITEMS.length} صنف)`
+                : `Browse Complete SKU Catalogue (${CATALOGUE_ITEMS.length})`}
+            </span>
+            <ArrowDown className="w-3.5 h-3.5 shrink-0" />
+          </button>
         </div>
       </section>
 
@@ -83,12 +117,12 @@ export function ProductsPage({ lang, onNavigate }: ProductsPageProps) {
             transition={{ duration: 0.4, delay: index * 0.05 }}
             className="grid grid-cols-1 lg:grid-cols-12 border border-[#101814]/12 bg-[#EEEFE9]/45 overflow-hidden hover:border-[#064E3B]/45 transition-colors"
           >
-            <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-[#101814] overflow-hidden">
+            <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto bg-white border-b lg:border-b-0 lg:border-e border-[#101814]/10 p-6 sm:p-8 flex items-center justify-center overflow-hidden">
               <SafeImage
                 imageKey={product.imageKey}
                 alt={t(product.name, lang)}
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover"
+                containerClassName="w-full h-full bg-white flex items-center justify-center"
+                className="w-full h-full max-h-[340px] object-contain"
               />
             </div>
 
@@ -166,13 +200,13 @@ export function ProductsPage({ lang, onNavigate }: ProductsPageProps) {
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">
               {isAr
-                ? 'جداول الأقطار والنشرات الفنية المعتمدة'
-                : 'Verified Diameter Tables & Technical Submittals'}
+                ? 'جداول الأقطار التفصيلية والكتالوج الرسمي للأسعار'
+                : 'Technical Submittals & Official Catalogue Price List'}
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
               {isAr
-                ? 'حرصاً على عدم نشر أبعاد غير محدثة أو تقديرية، يتم تزويد الاستشاريين والمقاولين بجداول الأقطار الدقيقة والكتالوج الرسمي مباشرة عند تقديم طلب التسعير.'
-                : 'To avoid publishing unverified or outdated dimensions, exact diameter schedules, wall thicknesses, and official product datasheets are issued directly by our engineering team with every project inquiry.'}
+                ? 'يمكنك تصفح كافة أصناف الكتالوج الرسمي ورموزها ومقاساتها وأسعارها الأساسية أدناه. كما يتم تزويد الاستشاريين والمقاولين بسماكات الجدار ومخططات الاعتماد الفني مباشرة عند تقديم طلب التسعير.'
+                : 'Browse every SKU, size, and base list price from the official Green Pipes catalogue below. Project-specific wall-thickness schedules, SDR data, and formal engineering submittals are supplied directly with each quotation.'}
             </p>
           </div>
           <a
@@ -188,6 +222,20 @@ export function ProductsPage({ lang, onNavigate }: ProductsPageProps) {
           </a>
         </div>
       </section>
+
+      <ProductCatalogue
+        lang={lang}
+        quoteItems={quoteItems}
+        onAddToQuote={onAddToQuote}
+        onClearQuoteCart={onClearQuoteCart}
+        onNavigate={onNavigate}
+      />
+
+      <TestingSupervisionSection lang={lang} />
+
+      <CatalogueWarrantySection lang={lang} onNavigate={onNavigate} />
+
+      <CatalogueCredentialsStrip lang={lang} />
 
       <FinalCta lang={lang} onNavigate={onNavigate} />
       <ProductQuickDrawer

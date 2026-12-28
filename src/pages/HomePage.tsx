@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Eye, ShieldCheck } from 'lucide-react';
+import { CATALOGUE_BADGES } from '../data/assets';
 import {
   CERTIFICATIONS,
   COMPANY_INFO,
@@ -47,69 +48,105 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
 
   return (
     <div>
-      {/* SECTION 2: CINEMATIC FULL-SCREEN HERO WITH PARALLAX */}
+      {/* SECTION 2: ARCHITECTURAL HERO WITH AUTHENTIC PRODUCT COLLAGE */}
       <section
         ref={heroRef}
         className="relative min-h-[100svh] flex flex-col justify-end bg-[#0B110E] text-white overflow-hidden"
       >
         <motion.div
           style={{ y: heroBgY, scale: heroBgScale }}
-          className="absolute inset-0 will-change-transform"
-        >
-          <SafeImage
-            imageKey="hero"
-            alt={
-              isAr
-                ? 'خطوط إنتاج أنابيب البولي بروبلين الخضراء داخل مصنع حديث'
-                : 'Precision green polypropylene extrusion lines inside the modern thermoplastic pipe facility'
-            }
-            priority
-            containerClassName="w-full h-full"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B110E] via-[#064E3B]/55 to-[#0B110E]/60" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B110E]/80 via-transparent to-[#0B110E]/30" />
-        </motion.div>
+          className="absolute inset-0 will-change-transform bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.22),_transparent_58%),linear-gradient(135deg,#0B110E_0%,#064E3B_58%,#0B110E_100%)]"
+        />
 
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-14 lg:pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl"
-          >
-            <p className="text-xs sm:text-[13px] font-medium tracking-wider text-[#34D399] mb-5">
-              {isAr
-                ? 'صناعة سعودية · الرياض والمنطقة الصناعية بالخرج'
-                : 'Saudi Made · Al-Kharj Industrial Area & Riyadh HQ'}
-            </p>
-            <h1 className="text-[clamp(2.4rem,5.4vw,4.5rem)] font-bold leading-[1.04] tracking-tight text-white">
-              {isAr ? 'نهندس تدفّق المستقبل.' : 'Engineering the Flow of Tomorrow.'}
-            </h1>
-            <p className="mt-6 text-base sm:text-lg lg:text-xl text-white/85 leading-relaxed max-w-2xl">
-              {isAr
-                ? 'أنظمة أنابيب حرارية متقدمة مصممة للموثوقية والأداء العالي ومستقبل مستدام في مشاريع البناء والبنية التحتية.'
-                : 'Advanced piping solutions engineered for reliability, performance, and a sustainable future across Saudi Arabia’s residential, commercial, and infrastructure projects.'}
-            </p>
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-28 sm:pt-32 pb-14 lg:pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-7 max-w-2xl"
+            >
+              <p className="text-xs sm:text-[13px] font-medium tracking-wider text-[#34D399] mb-5">
+                {isAr
+                  ? 'صناعة سعودية · الرياض والمنطقة الصناعية بالخرج'
+                  : 'Saudi Made · Al-Kharj Industrial Area & Riyadh HQ'}
+              </p>
+              <h1 className="text-[clamp(2.4rem,5vw,4.35rem)] font-bold leading-[1.04] tracking-tight text-white">
+                {isAr ? 'نهندس تدفّق المستقبل.' : 'Engineering the Flow of Tomorrow.'}
+              </h1>
+              <p className="mt-6 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+                {isAr
+                  ? 'أنظمة أنابيب حرارية متقدمة مصممة للموثوقية والأداء العالي ومستقبل مستدام في مشاريع البناء والبنية التحتية.'
+                  : 'Advanced piping solutions engineered for reliability, performance, and a sustainable future across Saudi Arabia’s residential, commercial, and infrastructure projects.'}
+              </p>
 
-            <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a
-                href={buildHash({ page: 'products' })}
-                onClick={(e) => go(e, { page: 'products' })}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#10B981] text-[#0B110E] text-sm font-semibold hover:bg-[#34D399] transition-colors whitespace-nowrap"
-              >
-                <span>{isAr ? 'استكشف حلولنا' : 'Explore Our Solutions'}</span>
-                <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-              </a>
-              <a
-                href={buildHash({ page: 'manufacturing' })}
-                onClick={(e) => go(e, { page: 'manufacturing' })}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 border border-white/30 bg-white/5 backdrop-blur-xs text-white text-sm font-medium hover:bg-white/15 transition-colors whitespace-nowrap"
-              >
-                <span>{isAr ? 'تعرّف على قدرات التصنيع' : 'Discover Our Manufacturing'}</span>
-              </a>
-            </div>
-          </motion.div>
+              <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <a
+                  href={buildHash({ page: 'products' })}
+                  onClick={(e) => go(e, { page: 'products' })}
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#10B981] text-[#0B110E] text-sm font-semibold hover:bg-[#34D399] transition-colors whitespace-nowrap"
+                >
+                  <span>{isAr ? 'استكشف حلولنا' : 'Explore Our Solutions'}</span>
+                  <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
+                </a>
+                <a
+                  href={buildHash({ page: 'manufacturing' })}
+                  onClick={(e) => go(e, { page: 'manufacturing' })}
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 border border-white/30 bg-white/5 backdrop-blur-xs text-white text-sm font-medium hover:bg-white/15 transition-colors whitespace-nowrap"
+                >
+                  <span>{isAr ? 'تعرّف على قدرات التصنيع' : 'Discover Our Manufacturing'}</span>
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Right Crisp Studio Showcase — Official PDF Product Collage + Warranty Mark */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-5"
+            >
+              <div className="bg-white border border-white/20 p-5 sm:p-7 shadow-2xl">
+                <SafeImage
+                  imageKey="hero"
+                  alt={
+                    isAr
+                      ? 'تشكيلة منتجات الأنابيب الخضراء من المواسير والمحابس والوصلات النحاسية'
+                      : 'Green Pipes PPR pipes, UV-resistant black pipes, valves, and brass fittings'
+                  }
+                  priority
+                  containerClassName="w-full aspect-[4/3] bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
+                />
+                <div
+                  dir="ltr"
+                  className="mt-5 pt-4 border-t border-[#101814]/10 grid grid-cols-3 gap-4 items-center"
+                >
+                  <SafeImage
+                    src={CATALOGUE_BADGES.saso}
+                    alt="SASO Quality Mark"
+                    containerClassName="w-full h-16 sm:h-[72px] bg-white flex items-center justify-center"
+                    className="w-full h-full object-contain"
+                    priority
+                  />
+                  <SafeImage
+                    src={CATALOGUE_BADGES.warranty15}
+                    alt="15-Year Comprehensive Warranty"
+                    containerClassName="w-full h-[72px] sm:h-20 bg-white flex items-center justify-center"
+                    className="w-full h-full object-contain"
+                    priority
+                  />
+                  <SafeImage
+                    src={CATALOGUE_BADGES.wras}
+                    alt="WRAS Approved Product"
+                    containerClassName="w-full h-12 sm:h-14 bg-white flex items-center justify-center"
+                    className="w-full h-full object-contain"
+                    priority
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -214,16 +251,16 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-6">
-              <div className="h-full min-h-[340px] lg:min-h-[480px] group overflow-hidden">
+              <div className="h-full min-h-[340px] lg:min-h-[460px] group overflow-hidden bg-white border border-[#101814]/10 p-6 sm:p-8 flex items-center justify-center">
                 <SafeImage
                   imageKey="factory"
                   alt={
                     isAr
-                      ? 'المنشأة الصناعية الحديثة للأنابيب الخضراء في المنطقة الصناعية بالخرج'
-                      : 'Modern Green Pipes industrial manufacturing facility in Al-Kharj Industrial Area'
+                      ? 'تشكيلة منتجات الأنابيب الخضراء المصنّعة في المملكة'
+                      : 'Authentic Green Pipes manufactured piping, valve, and fitting product range'
                   }
-                  containerClassName="w-full h-full overflow-hidden bg-[#101814]"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  containerClassName="w-full h-full flex items-center justify-center bg-white"
+                  className="w-full h-full max-h-[420px] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
             </Reveal>
@@ -272,14 +309,14 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 >
                   <div
                     className={`${
-                      isPrimary ? 'aspect-[4/3] w-full' : 'aspect-[4/3] lg:aspect-auto lg:w-[44%]'
-                    } overflow-hidden bg-[#101814]`}
+                      isPrimary ? 'aspect-[4/3] w-full' : 'aspect-[16/9] lg:aspect-auto lg:w-[44%]'
+                    } overflow-hidden bg-white border-b lg:border-b-0 border-[#101814]/8 p-6 sm:p-8 flex items-center justify-center`}
                   >
                     <SafeImage
                       imageKey={product.imageKey}
                       alt={t(product.name, lang)}
-                      containerClassName="w-full h-full"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      containerClassName="w-full h-full bg-white flex items-center justify-center"
+                      className="w-full h-full max-h-[340px] object-contain transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
                   <div
@@ -385,17 +422,34 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
           </div>
 
           <Reveal className="mb-12">
-            <div className="aspect-[16/9] max-h-[520px] w-full overflow-hidden border border-white/10">
-              <SafeImage
-                imageKey="lab"
-                alt={
-                  isAr
-                    ? 'مختبر ضبط الجودة واختبار الضغط الهيدروستاتيكي لأنابيب البولي بروبلين'
-                    : 'Polymer quality-control laboratory performing hydrostatic pressure testing on green pipes'
-                }
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover"
-              />
+            <div className="bg-white border border-white/15 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-5 flex items-center justify-center">
+                <SafeImage
+                  imageKey="lab"
+                  alt={
+                    isAr
+                      ? 'مكينة اختبار الضغط الهيدروستاتيكي من الأنابيب الخضراء'
+                      : 'Green Pipes hydrostatic pressure test machine from the official catalogue'
+                  }
+                  containerClassName="w-full max-w-[360px] h-[240px] sm:h-[280px] bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="md:col-span-7 text-[#101814] space-y-3 border-t md:border-t-0 md:border-s border-[#101814]/10 pt-6 md:pt-0 md:ps-8">
+                <p className="text-xs font-mono font-semibold text-[#064E3B]">
+                  {isAr ? 'رمز الأداة: 12722 · الكتالوج الرسمي صفحة 5' : 'Equipment SKU 12722 · Official Catalogue p. 5'}
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-bold leading-snug">
+                  {isAr
+                    ? 'اختبارات ضغط مجانية في ثلاث مراحل معتمدة.'
+                    : 'Complimentary Three-Stage Field Pressure Testing.'}
+                </h3>
+                <p className="text-sm sm:text-[15px] text-[#435048] leading-relaxed">
+                  {isAr
+                    ? 'يشرف فريق الأنابيب الخضراء الفني على فحص الشبكة في ثلاث مراحل متتالية باستخدام أجهزة اختبار الضغط المعتمدة لضمان خلو النظام من التسرب قبل التسليم وإصدار شهادة الضمان.'
+                    : 'Green Pipes technicians supervise pressure verification across three construction milestones using certified hydrostatic test pumps before handover and warranty issuance.'}
+                </p>
+              </div>
             </div>
           </Reveal>
 

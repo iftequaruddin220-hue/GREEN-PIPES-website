@@ -129,12 +129,12 @@ export function SystemSelector({ lang, onNavigate }: SystemSelectorProps) {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="bg-[#F7F8F5] border border-[#101814]/15 overflow-hidden"
             >
-              <div className="aspect-[16/9] bg-[#101814] overflow-hidden">
+              <div className="aspect-[16/9] bg-white border-b border-[#101814]/10 p-6 overflow-hidden flex items-center justify-center">
                 <SafeImage
                   imageKey={primaryProduct.imageKey}
                   alt={t(primaryProduct.name, lang)}
-                  containerClassName="w-full h-full"
-                  className="w-full h-full object-cover"
+                  containerClassName="w-full h-full bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
                 />
               </div>
 

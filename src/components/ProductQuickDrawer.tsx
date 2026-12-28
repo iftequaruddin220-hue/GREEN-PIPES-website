@@ -81,12 +81,12 @@ export function ProductQuickDrawer({
             </div>
 
             <div className="flex-1 overflow-y-auto">
-              <div className="aspect-[16/9] bg-[#101814] overflow-hidden">
+              <div className="aspect-[16/10] bg-white border-b border-[#101814]/10 p-6 overflow-hidden flex items-center justify-center">
                 <SafeImage
                   imageKey={product.imageKey}
                   alt={t(product.name, lang)}
-                  containerClassName="w-full h-full"
-                  className="w-full h-full object-cover"
+                  containerClassName="w-full h-full bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
                 />
               </div>
 
