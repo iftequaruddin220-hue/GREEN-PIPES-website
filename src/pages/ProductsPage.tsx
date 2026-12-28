@@ -53,7 +53,7 @@ export function ProductsPage({
       <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-12 lg:pt-20 lg:pb-16 border-b border-[#101814]/10">
         <Reveal className="max-w-3xl">
           <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-4">
-            {isAr ? 'الكتالوج الفني والمنتجات' : 'Technical Product Portfolio'}
+            {isAr ? 'المنتجات والأنظمة الفنية' : 'Technical Product Portfolio'}
           </p>
           <h1 className="text-[clamp(2.2rem,4.4vw,3.8rem)] font-bold leading-[1.06] tracking-tight text-[#101814]">
             {isAr
@@ -99,8 +99,8 @@ export function ProductsPage({
           >
             <span>
               {isAr
-                ? `تصفح الكتالوج الكامل (${CATALOGUE_ITEMS.length} صنف)`
-                : `Browse Complete SKU Catalogue (${CATALOGUE_ITEMS.length})`}
+                ? `تصفح جميع المنتجات (${CATALOGUE_ITEMS.length} صنف)`
+                : `Browse All Products (${CATALOGUE_ITEMS.length})`}
             </span>
             <ArrowDown className="w-3.5 h-3.5 shrink-0" />
           </button>
@@ -200,13 +200,13 @@ export function ProductsPage({
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">
               {isAr
-                ? 'جداول الأقطار التفصيلية والكتالوج الرسمي للأسعار'
-                : 'Technical Submittals & Official Catalogue Price List'}
+                ? 'جداول الأقطار التفصيلية وقائمة الأسعار الأساسية'
+                : 'Technical Submittals & Base Price List'}
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
               {isAr
-                ? 'يمكنك تصفح كافة أصناف الكتالوج الرسمي ورموزها ومقاساتها وأسعارها الأساسية أدناه. كما يتم تزويد الاستشاريين والمقاولين بسماكات الجدار ومخططات الاعتماد الفني مباشرة عند تقديم طلب التسعير.'
-                : 'Browse every SKU, size, and base list price from the official Green Pipes catalogue below. Project-specific wall-thickness schedules, SDR data, and formal engineering submittals are supplied directly with each quotation.'}
+                ? 'يمكنك تصفح كافة أصنافنا ورموزها ومقاساتها وأسعارها الأساسية أدناه. كما يتم تزويد الاستشاريين والمقاولين بسماكات الجدار ومخططات الاعتماد الفني مباشرة عند تقديم طلب التسعير.'
+                : 'Browse every product code, size, and base list price below. Project-specific wall-thickness schedules, SDR data, and formal engineering submittals are supplied directly with each quotation.'}
             </p>
           </div>
           <a

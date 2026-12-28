@@ -135,8 +135,8 @@ export const CATALOGUE_CREDENTIALS: CatalogueCredentialItem[] = [
     code: 'WRAS',
     label: { en: 'WRAS Approved Product', ar: 'منتج معتمد WRAS' },
     description: {
-      en: 'Listed in the official product catalogue as WRAS approved.',
-      ar: 'معتمد وفق ما ورد في كتالوج المنتجات الرسمي.',
+      en: 'Water Regulations Advisory Scheme approved product.',
+      ar: 'منتج معتمد من هيئة WRAS لمطابقة معايير أنظمة المياه.',
     },
   },
   {
@@ -171,8 +171,8 @@ export const CATALOGUE_CREDENTIALS: CatalogueCredentialItem[] = [
     code: 'DE TECH',
     label: { en: 'German Technology', ar: 'بتقنية ألمانية' },
     description: {
-      en: 'Produced using German technology as stated in the official catalogue.',
-      ar: 'مصنّعة بتقنية ألمانية وفق ما ورد في الكتالوج الرسمي.',
+      en: 'Produced using German technology at our Al-Kharj facility.',
+      ar: 'مصنّعة بتقنية ألمانية في مصنع الأنابيب الخضراء بالخرج.',
     },
   },
   {
@@ -259,13 +259,13 @@ function buildItemsFromFamilies(families: readonly FamilyDefinition[]): Catalogu
 }
 
 const FOUR_MT_NOTE: LocalizedText = {
-  en: 'Source code suffix (4MT) indicates a 4-metre pipe entry listed inside the Black UV Pipes 5.8 MT table.',
-  ar: 'لاحقة الرمز (4MT) تشير إلى أنبوب بطول 4 متر مدرج ضمن جدول أنابيب UV بطول 5.8 متر.',
+  en: 'The (4MT) suffix indicates a 4-metre pipe length.',
+  ar: 'لاحقة الرمز (4MT) تشير إلى أنبوب بطول 4 متر.',
 };
 
 const UV_MALE_ADAPTER_NOTE: LocalizedText = {
-  en: 'Listed exactly as "50 - 1\\"" on PDF page 6; confirm thread size with the sales team before ordering.',
-  ar: 'مدرج في الكتالوج الرسمي (صفحة 6) بمقاس "50 - 1\\""؛ يرجى تأكيد مقاس السن مع فريق المبيعات قبل الطلب.',
+  en: 'Listed with size "50 - 1\\""; please confirm thread size with our sales team before ordering.',
+  ar: 'مدرج بمقاس "50 - 1\\""؛ يرجى تأكيد مقاس السن مع فريق المبيعات قبل الطلب.',
 };
 
 const CATALOGUE_FAMILIES: readonly FamilyDefinition[] = [

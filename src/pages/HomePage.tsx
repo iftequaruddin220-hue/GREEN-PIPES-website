@@ -173,8 +173,8 @@ export function HomePage({
                   </p>
                   <p>
                     {isAr
-                      ? `نقدّم كتالوجاً رقمياً يضم ${CATALOGUE_ITEMS.length} صنفاً موثقاً من أنابيب ووصلات PPR القياسية والمقاومة للأشعة فوق البنفسجية والصمامات وأدوات اللحام، مدعومة بفحص ضغط مجاني من ثلاث مراحل وضمان شامل لمدة 15 عاماً.`
-                      : `Our official range spans ${CATALOGUE_ITEMS.length} verified catalogue SKUs across PN-20 PPR piping, brass-threaded fittings, valves, welding tools, and UV-resistant black outdoor systems — backed by three complimentary site pressure tests and a 15-year comprehensive warranty.`}
+                      ? `نقدّم مجموعة متكاملة تضم ${CATALOGUE_ITEMS.length} صنفاً معتمداً من أنابيب ووصلات PPR القياسية والمقاومة للأشعة فوق البنفسجية والصمامات وأدوات اللحام، مدعومة بفحص ضغط مجاني من ثلاث مراحل وضمان شامل لمدة 15 عاماً.`
+                      : `Our range spans ${CATALOGUE_ITEMS.length} verified products across PN-20 PPR piping, brass-threaded fittings, valves, welding tools, and UV-resistant black outdoor systems — backed by three complimentary site pressure tests and a 15-year comprehensive warranty.`}
                   </p>
                 </div>
               </div>
@@ -224,7 +224,7 @@ export function HomePage({
                       ? 'تجميعات شبكات التوزيع حسب الطلب'
                       : 'Custom Welded Manifolds'}
                   </span>
-                  <span className="font-mono font-tabular text-[#064E3B]">{isAr ? 'صفحة 7' : 'PDF p. 7'}</span>
+                  <span className="font-mono font-tabular text-[#064E3B]">{isAr ? 'حسب الطلب' : 'Made to Order'}</span>
                 </div>
                 <div className="p-6 sm:p-7">
                   <SafeImage

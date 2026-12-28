@@ -351,10 +351,10 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
         value: { en: 'Bill-of-quantities (BOQ) takeoff & project coordination', ar: 'توريد حسب جداول الكميات (BOQ) ومواصفات المشروع' },
       },
       {
-        label: { en: 'Component Catalog', ar: 'الكتالوج الفني' },
+        label: { en: 'Technical Documentation', ar: 'الوثائق الفنية' },
         value: {
           en: 'Issued upon request with BOQ specification',
-          ar: 'يتم تزويد العميل بالكتالوج الرسمي عند إرسال جدول الكميات',
+          ar: 'تُزوَّد للعميل مباشرة عند إرسال جدول الكميات',
         },
       },
     ],

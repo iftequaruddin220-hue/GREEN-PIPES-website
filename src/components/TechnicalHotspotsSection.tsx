@@ -84,7 +84,7 @@ export function TechnicalHotspotsSection({
           <Reveal delay={0.08} className="max-w-sm text-sm text-[#435048] leading-relaxed">
             {isAr
               ? 'اضغط على أي رقم فوق صورة المنتجات الحقيقية لاستعراض رمز الصنف والمقاسات المتاحة وإضافته مباشرة لقائمة التسعير.'
-              : 'Select any numbered pin on the real Green Pipes hardware assembly to inspect exact catalogue SKUs, sizes, and listed base prices.'}
+              : 'Select any numbered pin on the real Green Pipes hardware assembly to inspect exact SKUs, sizes, and base list prices.'}
           </Reveal>
         </div>
 
@@ -202,7 +202,7 @@ export function TechnicalHotspotsSection({
                     <dd dir="ltr" className="font-semibold text-[#101814] font-tabular">
                       {activeItem.size === '-'
                         ? isAr
-                          ? 'غير محدد بالمصدر'
+                          ? 'غير محدد'
                           : 'Not specified'
                         : activeItem.size}
                     </dd>
@@ -222,14 +222,6 @@ export function TechnicalHotspotsSection({
                     <dt className="text-[#5D6A62]">{isAr ? 'العملة' : 'Currency'}</dt>
                     <dd className="text-xs text-[#5D6A62]">
                       {t(CATALOGUE_CURRENCY_CONFIG.label, lang)}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">{isAr ? 'مرجع الكتالوج' : 'Source PDF Page'}</dt>
-                    <dd className="font-mono text-xs text-[#435048] font-tabular">
-                      {isAr
-                        ? `صفحة ${activeItem.sourcePage} من 8`
-                        : `Page ${activeItem.sourcePage} of 8`}
                     </dd>
                   </div>
                 </dl>

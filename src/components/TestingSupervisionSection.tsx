@@ -69,8 +69,8 @@ export function TestingSupervisionSection({ lang }: TestingSupervisionSectionPro
           </div>
           <p className="text-sm sm:text-[15px] text-[#435048] leading-relaxed max-w-md">
             {isAr
-              ? 'وفق الكتالوج الرسمي، تقدم الأنابيب الخضراء خدمة اختبار ضغط وإشراف مجاني على التنفيذ عبر ثلاث مراحل متتابعة، وبعد إكمال المراحل الثلاثة يُمنح العميل الضمان الشامل.'
-              : 'As described in the official catalogue, Green Pipes provides complimentary supervision and testing across all three stages. Once all three stages are successfully passed, the customer qualifies for the comprehensive warranty.'}
+              ? 'تقدم الأنابيب الخضراء خدمة اختبار ضغط وإشراف مجاني على التنفيذ عبر ثلاث مراحل متتابعة، وبعد إكمال المراحل الثلاثة يُمنح العميل الضمان الشامل.'
+              : 'Green Pipes provides complimentary on-site supervision and pressure testing across all three stages. Once all three stages are successfully passed, the project qualifies for the comprehensive warranty.'}
           </p>
         </Reveal>
 
@@ -115,9 +115,6 @@ export function TestingSupervisionSection({ lang }: TestingSupervisionSectionPro
             {isAr
               ? 'بعد إكمال المراحل الثلاثة بنجاح يُمنح العميل الضمان الشامل لمدة 15 عاماً.'
               : 'Upon successful completion of all three pressure test stages, the project qualifies for the 15-year comprehensive warranty.'}
-          </span>
-          <span className="text-xs text-[#34D399] font-mono whitespace-nowrap">
-            {isAr ? 'مرجع الكتالوج: صفحة 5' : 'PDF ref: p. 5'}
           </span>
         </div>
       </div>

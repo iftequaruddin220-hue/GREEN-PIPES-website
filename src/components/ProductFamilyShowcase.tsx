@@ -70,8 +70,8 @@ export function ProductFamilyShowcase({
             >
               <span>
                 {isAr
-                  ? `تصفّح الكتالوج الكامل (${CATALOGUE_ITEMS.length} صنفاً)`
-                  : `Browse Full Catalogue (${CATALOGUE_ITEMS.length} SKUs)`}
+                  ? `تصفّح جميع المنتجات (${CATALOGUE_ITEMS.length} صنفاً)`
+                  : `Explore All Products (${CATALOGUE_ITEMS.length})`}
               </span>
               <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
             </a>
@@ -135,8 +135,8 @@ export function ProductFamilyShowcase({
               <div className="flex items-center justify-between text-xs text-[#5D6A62] font-tabular">
                 <span className="font-mono">
                   {isAr
-                    ? `مرجع الكتالوج: صفحة ${activeFamily.sourcePages.join('، ')}`
-                    : `Catalogue PDF p. ${activeFamily.sourcePages.join(', ')}`}
+                    ? `الفئة ${activeFamily.code}`
+                    : `Family ${activeFamily.code}`}
                 </span>
                 <span>
                   {activeFamily.isMadeToOrder
@@ -187,8 +187,8 @@ export function ProductFamilyShowcase({
                   <div className="mt-8 pt-6 border-t border-[#101814]/12">
                     <p className="text-xs font-medium text-[#5D6A62] mb-3">
                       {isAr
-                        ? 'نماذج موثقة من هذا القسم (اضغط للتفاصيل والتسعير)'
-                        : 'Representative catalogue SKUs (select to inspect)'}
+                        ? 'نماذج مختارة من هذا القسم (اضغط للتفاصيل والتسعير)'
+                        : 'Featured products (select to inspect)'}
                     </p>
                     <div className="divide-y divide-[#101814]/10 border-y border-[#101814]/10">
                       {featuredItems.map((item) => (
@@ -257,7 +257,7 @@ export function ProductFamilyShowcase({
                     className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
                   >
                     <span>
-                      {isAr ? 'استعراض القسم في الكتالوج' : 'Open Digital Catalogue'}
+                      {isAr ? 'استعراض جميع المنتجات' : 'View All Products'}
                     </span>
                     <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
                   </a>

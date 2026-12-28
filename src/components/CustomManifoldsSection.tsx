@@ -38,7 +38,7 @@ export function CustomManifoldsSection({ lang, onNavigate }: CustomManifoldsSect
               {isAr ? 'الفئة F · تصنيع خاص' : 'Section F · Made to Order'}
             </span>
             <span className="text-[#5D6A62]">
-              {isAr ? 'صور حقيقية من الكتالوج' : 'Official Catalogue Photos'}
+              {isAr ? 'نماذج منفذة فعلياً' : 'Actual Fabrications'}
             </span>
           </div>
 
@@ -127,8 +127,8 @@ export function CustomManifoldsSection({ lang, onNavigate }: CustomManifoldsSect
             </a>
             <span className="text-xs text-white/55 font-mono">
               {isAr
-                ? `التسعير حسب المواصفات · مرجع الكتالوج: صفحة ${CUSTOM_MANIFOLDS_INFO.sourcePage}`
-                : `Quoted per specification · PDF ref: p. ${CUSTOM_MANIFOLDS_INFO.sourcePage}`}
+                ? 'التسعير حسب المواصفات'
+                : 'Quoted per specification'}
             </span>
           </div>
         </div>

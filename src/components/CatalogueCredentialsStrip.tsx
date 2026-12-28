@@ -31,14 +31,14 @@ export function CatalogueCredentialsStrip({ lang }: CatalogueCredentialsStripPro
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#101814] leading-snug">
               {isAr
-                ? 'شهادات الجودة والاعتماد المدرجة في الكتالوج الرسمي.'
-                : 'Credentials Published in the Official Catalogue.'}
+                ? 'شهادات الجودة ومعايير التصنيع المعتمدة.'
+                : 'Certified Quality & Manufacturing Standards.'}
             </h2>
           </div>
           <p className="text-xs text-[#5D6A62] max-w-sm">
             {isAr
-              ? 'تُعرض العلامات كما وردت في الكتالوج الرسمي دون إضافة أرقام شهادات أو تواريخ صلاحية غير موثقة.'
-              : 'Displayed strictly as stated in the official Green Pipes catalogue, with no fabricated certificate numbers or validity dates.'}
+              ? 'اعتمادات الجودة والسلامة والصناعة الوطنية الداعمة للمشاريع السكنية والتجارية والحكومية.'
+              : 'Recognized quality, safety, and origin certifications supporting residential, commercial, and government projects.'}
           </p>
         </Reveal>
 

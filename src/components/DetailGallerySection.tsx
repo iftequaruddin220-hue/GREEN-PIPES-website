@@ -41,8 +41,8 @@ export function DetailGallerySection({
           </Reveal>
           <Reveal delay={0.08} className="max-w-sm text-sm text-[#435048] leading-relaxed">
             {isAr
-              ? 'صور أصلية من كتالوج الأنابيب الخضراء الرسمي تبرز تفاصيل السن النحاسي والمحابس وأجهزة الاختبار.'
-              : 'Authentic macro photography from the official catalogue showing threaded brass inserts, valves, UV fittings, and commissioning tools.'}
+              ? 'صور حقيقية تبرز دقة تفاصيل السن النحاسي والمحابس والوصلات المقاومة للأشعة وأجهزة الاختبار.'
+              : 'Macro photography highlighting threaded brass inserts, valves, UV-stabilized fittings, and commissioning tools.'}
           </Reveal>
         </div>
 
@@ -85,7 +85,7 @@ export function DetailGallerySection({
                         <span>{t(entry.categoryLabel, lang)}</span>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono">
-                          {entry.skuCode ? entry.skuCode : `p. ${entry.sourcePage}`}
+                          {entry.skuCode ? entry.skuCode : isAr ? 'حسب الطلب' : 'Custom'}
                         </span>
                       </div>
                       <h3 className="text-[15.5px] font-bold text-[#101814] group-hover:text-[#064E3B] transition-colors leading-snug">

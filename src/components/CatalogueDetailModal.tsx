@@ -137,7 +137,7 @@ export function CatalogueDetailModal({
                   <div className="py-3 flex items-center justify-between gap-4">
                     <dt className="text-[#5D6A62]">{isAr ? 'المقاس' : 'Size'}</dt>
                     <dd dir="ltr" className="font-semibold text-[#101814] font-tabular">
-                      {item.size === '-' ? (isAr ? 'غير محدد بالكتالوج' : 'Not specified in source') : item.size}
+                      {item.size === '-' ? (isAr ? 'غير محدد' : 'Not specified') : item.size}
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
@@ -157,8 +157,8 @@ export function CatalogueDetailModal({
                           ? 'لكل متر (MT)'
                           : 'Per metre (MT)'
                         : isAr
-                        ? 'غير محددة في المصدر'
-                        : 'Not specified in source'}
+                        ? 'تُحدد عند التسعير'
+                        : 'Confirmed on quote'}
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
@@ -179,12 +179,6 @@ export function CatalogueDetailModal({
                         : isAr
                         ? 'قياسي'
                         : 'Standard'}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">{isAr ? 'مرجع الكتالوج' : 'Source PDF Reference'}</dt>
-                    <dd className="font-mono text-xs text-[#435048] font-tabular">
-                      {isAr ? `صفحة ${item.sourcePage} من 8` : `Page ${item.sourcePage} of 8`}
                     </dd>
                   </div>
                 </dl>

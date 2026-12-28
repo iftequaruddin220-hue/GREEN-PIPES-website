@@ -237,7 +237,7 @@ export function buildQuoteSummaryText(
 
   if (formData.mode === 'quote' && quoteItems.length > 0) {
     lines.push('');
-    lines.push(isAr ? 'المنتجات المختارة من الكتالوج:' : 'Selected Catalogue Items:');
+    lines.push(isAr ? 'المنتجات المختارة:' : 'Selected Products:');
     quoteItems.forEach(({ item, quantity }, idx) => {
       const catMeta = getCatalogueCategoryMeta(item.categoryId);
       const priceStr = formatCataloguePrice(item.price, item.priceUnit, lang);

@@ -141,8 +141,8 @@ export function ProductCatalogue({
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-3">
               {isAr
-                ? `الكتالوج الرقمي الشامل · ${CATALOGUE_ITEMS.length} صنفاً`
-                : `Digital Product Catalogue · ${CATALOGUE_ITEMS.length} Listed SKUs`}
+                ? `مجموعة المنتجات الكاملة · ${CATALOGUE_ITEMS.length} صنفاً`
+                : `Complete Product Range · ${CATALOGUE_ITEMS.length} Products`}
             </p>
             <h2 className="text-[clamp(1.95rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-tight text-[#101814]">
               {isAr
@@ -186,8 +186,8 @@ export function ProductCatalogue({
             <p className="font-medium text-[#101814]">{t(CATALOGUE_PRICING_NOTICE, lang)}</p>
             <p className="text-[11.5px] text-[#5D6A62]">
               {isAr
-                ? 'ملاحظة: لا يحدد الكتالوج الأصلي رمز العملة بشكل صريح؛ تُعرض الأرقام العشرية تماماً كما وردت في المصدر حتى تأكيد العملة رسمياً من الشركة. كما يُوضَّح خيار (متر / MT) فقط عند ذكره صراحةً.'
-                : 'Note: The source PDF does not explicitly state a currency code or symbol. Exact decimal values are shown pending official confirmation by Green Pipes. Per-metre (MT) pricing is indicated only where explicitly stated.'}
+                ? 'الأسعار المعروضة هي قيم أساسية قبل الخصم؛ يرجى تأكيد العملة والخصومات النهائية مباشرة مع فريق المبيعات. كما يُوضَّح خيار (متر / MT) للأصناف المسعّرة بالمتر.'
+                : 'Prices shown are base list values prior to project discounts; currency and final pricing are confirmed directly by our sales team. Per-metre (MT) pricing is marked where applicable.'}
             </p>
           </div>
         </div>
@@ -205,13 +205,8 @@ export function ProductCatalogue({
 
         {/* Category Context Summary */}
         {selectedCategoryMeta && !isCustomOnly && (
-          <div className="mb-6 px-5 py-3.5 bg-[#F7F8F5] border-s-2 border-[#064E3B] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-[13px]">
+          <div className="mb-6 px-5 py-3.5 bg-[#F7F8F5] border-s-2 border-[#064E3B] text-xs sm:text-[13px]">
             <p className="text-[#435048]">{t(selectedCategoryMeta.description, lang)}</p>
-            <span className="font-mono text-[11px] text-[#5D6A62] whitespace-nowrap shrink-0">
-              {isAr
-                ? `مرجع الكتالوج: صفحة ${selectedCategoryMeta.sourcePages.join('، ')}`
-                : `PDF ref: p. ${selectedCategoryMeta.sourcePages.join(', ')}`}
-            </span>
           </div>
         )}
 

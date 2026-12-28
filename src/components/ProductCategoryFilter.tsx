@@ -26,7 +26,7 @@ export function ProductCategoryFilter({
   return (
     <div
       role="tablist"
-      aria-label={isAr ? 'أقسام الكتالوج' : 'Catalogue Categories'}
+      aria-label={isAr ? 'أقسام المنتجات' : 'Product Categories'}
       className="flex flex-wrap items-center gap-2"
     >
       <button

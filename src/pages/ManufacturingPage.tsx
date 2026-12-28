@@ -148,7 +148,7 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
                   alt={
                     isAr
                       ? 'مكينة اختبار الضغط الهيدروستاتيكي من الأنابيب الخضراء'
-                      : 'Green Pipes hydrostatic pressure test machine from the official catalogue'
+                      : 'Green Pipes hydrostatic pressure test machine'
                   }
                   containerClassName="w-full h-full bg-white flex items-center justify-center"
                   className="w-full h-full object-contain"

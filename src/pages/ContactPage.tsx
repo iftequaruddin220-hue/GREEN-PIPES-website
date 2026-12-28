@@ -464,8 +464,8 @@ export function ContactPage({
                         >
                           <option value="catalogue-rfq">
                             {isAr
-                              ? 'أصناف محددة من الكتالوج الرقمي'
-                              : 'Selected Catalogue Items (Multi-SKU)'}
+                              ? 'أصناف محددة من المنتجات'
+                              : 'Selected Products (Multi-SKU)'}
                           </option>
                           <option value="custom-manifolds">
                             {isAr
@@ -511,8 +511,8 @@ export function ContactPage({
                         <div>
                           <h3 className="text-xs font-bold text-[#101814]">
                             {isAr
-                              ? `المنتجات المختارة من الكتالوج (${quoteItems.length})`
-                              : `Selected Catalogue Items (${quoteItems.length})`}
+                              ? `المنتجات المختارة (${quoteItems.length})`
+                              : `Selected Products (${quoteItems.length})`}
                           </h3>
                           <p className="text-[11px] text-[#5D6A62]">
                             {isAr
@@ -528,7 +528,7 @@ export function ContactPage({
                           }}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#064E3B] hover:underline whitespace-nowrap"
                         >
-                          <span>{isAr ? 'تصفح الكتالوج' : 'Browse Catalogue'}</span>
+                          <span>{isAr ? 'تصفح المنتجات' : 'Browse Products'}</span>
                           <ArrowRight className={`w-3.5 h-3.5 ${isAr ? 'rotate-180' : ''}`} />
                         </a>
                       </div>
@@ -625,8 +625,8 @@ export function ContactPage({
                         >
                           <option value="">
                             {isAr
-                              ? '+ أضف صنفاً مباشرة من الكتالوج (313 صنف)...'
-                              : '+ Quick-add a catalogue SKU (313 items)...'}
+                              ? '+ أضف صنفاً مباشرة بالرمز (313 صنف)...'
+                              : '+ Quick-add a product SKU (313 items)...'}
                           </option>
                           {CATALOGUE_ITEMS.map((item) => (
                             <option key={item.id} value={item.code}>

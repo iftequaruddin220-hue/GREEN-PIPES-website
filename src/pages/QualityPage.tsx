@@ -166,7 +166,7 @@ export function QualityPage({ lang, onNavigate }: QualityPageProps) {
                   alt={
                     isAr
                       ? 'مكينة اختبار الضغط الهيدروستاتيكي من الأنابيب الخضراء'
-                      : 'Hydrostatic pressure test pump from the official Green Pipes catalogue'
+                      : 'Hydrostatic pressure test pump'
                   }
                   containerClassName="w-full h-full bg-white flex items-center justify-center"
                   className="w-full h-full object-contain"

@@ -55,7 +55,7 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
           <Reveal className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#34D399]">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>{isAr ? 'ضمان شامل لمدة 15 عاماً' : 'Official Catalogue Warranty Terms'}</span>
+              <span>{isAr ? 'ضمان شامل لمدة 15 عاماً' : 'Written Warranty Coverage'}</span>
             </div>
 
             <div className="bg-white p-5 sm:p-6 inline-flex items-center justify-center border border-white/20 max-w-[260px]">
@@ -110,9 +110,6 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
                 <span>{isAr ? 'طلب معلومات الضمان' : 'Request Warranty Information'}</span>
                 <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
               </a>
-              <span className="text-xs text-white/50 font-mono">
-                {isAr ? 'مرجع الكتالوج: صفحة 7' : 'PDF ref: p. 7'}
-              </span>
             </div>
           </Reveal>
 
