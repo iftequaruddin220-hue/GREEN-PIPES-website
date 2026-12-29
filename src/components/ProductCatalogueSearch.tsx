@@ -54,8 +54,8 @@ export function ProductCatalogueSearch({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={
             isAr
-              ? 'ابحث بالاسم، رمز الصنف (SKU)، أو المقاس...'
-              : 'Search by name, Arabic name, code / SKU, or size...'
+              ? 'ابحث باسم المجموعة، الاسم العربي، رمز المنتج، المقاس أو القسم...'
+              : 'Search family, Arabic name, product code, size, or category...'
           }
           className={`w-full h-11 bg-[#F7F8F5] border border-[#101814]/20 text-sm text-[#101814] placeholder:text-[#5D6A62]/75 focus:border-[#064E3B] ${
             isAr ? 'pr-10 pl-9' : 'pl-10 pr-9'
@@ -122,7 +122,7 @@ export function ProductCatalogueSearch({
           <button
             type="button"
             onClick={() => onViewModeChange('cards')}
-            aria-label={isAr ? 'عرض البطاقات' : 'Card view'}
+            aria-label={isAr ? 'عرض بطاقات المجموعات' : 'Family card view'}
             aria-pressed={viewMode === 'cards'}
             className={`w-11 h-full flex items-center justify-center transition-colors ${
               viewMode === 'cards'
@@ -135,7 +135,7 @@ export function ProductCatalogueSearch({
           <button
             type="button"
             onClick={() => onViewModeChange('table')}
-            aria-label={isAr ? 'عرض الجدول' : 'Table view'}
+            aria-label={isAr ? 'عرض جدول المجموعات' : 'Family table view'}
             aria-pressed={viewMode === 'table'}
             className={`w-11 h-full flex items-center justify-center border-s border-[#101814]/15 transition-colors ${
               viewMode === 'table'

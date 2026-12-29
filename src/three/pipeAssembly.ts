@@ -3,7 +3,10 @@ import {
   AssemblyFinish,
   ModelId,
   clampExplodeAmount,
+  computeFlowState,
   getAssemblyPalette,
+  getCutawayPlaneZ,
+  getModelOption,
 } from './assemblyConfig';
 import {
   makeHandwheelGeometry,
@@ -25,6 +28,7 @@ import {
   createModelContainer,
 } from './pipeModels';
 import { createPipeTextures, ProceduralTextureSet } from './pipeTextures';
+import { ModelFlowRig, buildModelWaterFlow } from './waterFlow';
 
 export interface PipeAssemblyHandle {
   group: THREE.Group;
@@ -33,6 +37,8 @@ export interface PipeAssemblyHandle {
   setExplodeTarget: (value: number) => void;
   setShowGuides: (show: boolean) => void;
   setValveOpen: (open: boolean) => void;
+  setCutaway: (active: boolean) => void;
+  setFlowEnabled: (enabled: boolean) => void;
   update: (delta: number) => boolean;
   dispose: () => void;
 }
@@ -87,9 +93,9 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
     const body = c.enableShadows(new THREE.Mesh(saddleGeo, rig.clampMat));
     body.rotation.y = Math.PI / 2;
     sg.add(body);
-    const b1 = c.enableShadows(new THREE.Mesh(boltGeo, rig.chromeMat));
+    const b1 = c.enableShadows(new THREE.Mesh(boltGeo, rig.clampBoltMat));
     b1.position.set(0, 0.125, PIPE_OUTER_R + 0.115);
-    const b2 = c.enableShadows(new THREE.Mesh(boltGeo, rig.chromeMat));
+    const b2 = c.enableShadows(new THREE.Mesh(boltGeo, rig.clampBoltMat));
     b2.position.set(0, 0.125, -(PIPE_OUTER_R + 0.115));
     sg.add(b1, b2);
     c.group.add(sg);
@@ -503,6 +509,8 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
 
   const initialPalette = getAssemblyPalette('mixed');
 
+  const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 2.8);
+
   const rig: SharedMaterialRig = {
     textures,
     pprPipeMat: trackShared(
@@ -514,6 +522,9 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         metalness: 0.03,
         clearcoat: 0.18,
         clearcoatRoughness: 0.45,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
+        clipShadows: true,
       })
     ),
     pprBodyMat: trackShared(
@@ -524,6 +535,9 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         metalness: 0.03,
         clearcoat: 0.24,
         clearcoatRoughness: 0.38,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
+        clipShadows: true,
       })
     ),
     pprSocketMat: trackShared(
@@ -533,6 +547,9 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         metalness: 0.04,
         clearcoat: 0.2,
         clearcoatRoughness: 0.42,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
+        clipShadows: true,
       })
     ),
     uvPipeMat: trackShared(
@@ -544,6 +561,9 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         metalness: 0.06,
         clearcoat: 0.14,
         clearcoatRoughness: 0.52,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
+        clipShadows: true,
       })
     ),
     uvFittingMat: trackShared(
@@ -553,6 +573,9 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         metalness: 0.06,
         clearcoat: 0.15,
         clearcoatRoughness: 0.5,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
+        clipShadows: true,
       })
     ),
     innerBoreMat: trackShared(
@@ -561,6 +584,7 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         roughness: 0.92,
         metalness: 0.0,
         side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
       })
     ),
     chromeMat: trackShared(
@@ -621,6 +645,19 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         color: 0x161d19,
         roughness: 0.68,
         metalness: 0.32,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
+      })
+    ),
+    clampBoltMat: trackShared(
+      new THREE.MeshPhysicalMaterial({
+        color: initialPalette.chromeHex,
+        metalness: 0.96,
+        roughness: 0.12,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.12,
+        side: THREE.DoubleSide,
+        clippingPlanes: [cutPlane],
       })
     ),
     gasketMat: trackShared(
@@ -661,6 +698,7 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
 
   // Lazy cache for instant zero-flicker model switching + complete disposal
   const modelCache = new Map<ModelId, BuiltModel>();
+  const flowCache = new Map<ModelId, ModelFlowRig>();
   const buildModel = (id: ModelId): BuiltModel => {
     switch (id) {
       case 'stop-valve':
@@ -681,6 +719,9 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     let built = modelCache.get(id);
     if (!built) {
       built = buildModel(id);
+      const flowRig = buildModelWaterFlow(id);
+      built.group.add(flowRig.group);
+      flowCache.set(id, flowRig);
       built.group.visible = false;
       modelCache.set(id, built);
       root.add(built.group);
@@ -690,6 +731,7 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
 
   let activeModelId: ModelId = 'manifold';
   let activeModel: BuiltModel = ensureModel(activeModelId);
+  let activeFlow: ModelFlowRig | undefined = flowCache.get(activeModelId);
   activeModel.group.visible = true;
 
   let explodeCurrent = 0;
@@ -700,8 +742,18 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
   let leverAngleTarget = 0;
   let handwheelAngleCurrent = 0;
   let handwheelAngleTarget = 0;
+  let cutawayActive = false;
+  let cutawayCurrent = 0;
+  let cutawayTarget = 0;
+  let flowEnabled = true;
+
+  const syncCutawayPlane = () => {
+    const { openZ, cutZ } = getCutawayPlaneZ(activeModelId);
+    cutPlane.constant = THREE.MathUtils.lerp(openZ, cutZ, cutawayCurrent);
+  };
 
   const syncActivePose = () => {
+    syncCutawayPlane();
     applyExplodeAndGuides(
       activeModel.explodeEntries,
       activeModel.guideLines,
@@ -726,6 +778,7 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     activeModel.group.visible = false;
     activeModelId = id;
     activeModel = ensureModel(id);
+    activeFlow = flowCache.get(id);
     activeModel.group.visible = true;
     syncActivePose();
   };
@@ -740,6 +793,7 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     rig.brassMat.color.setHex(palette.brassHex);
     rig.brassSmoothMat.color.setHex(palette.brassHex);
     rig.chromeMat.color.setHex(palette.chromeHex);
+    rig.clampBoltMat.color.setHex(palette.chromeHex);
 
     const frontMap = finish === 'uv' ? textures.uvPipeMap : textures.pprPipeMap;
     const backMap = finish === 'standard' ? textures.pprPipeMap : textures.uvPipeMap;
@@ -771,6 +825,15 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     handwheelAngleTarget = valveOpen ? 0 : Math.PI * 1.45;
   };
 
+  const setCutaway = (active: boolean) => {
+    cutawayActive = active;
+    cutawayTarget = cutawayActive ? 1 : 0;
+  };
+
+  const setFlowEnabled = (enabled: boolean) => {
+    flowEnabled = enabled;
+  };
+
   const update = (delta: number): boolean => {
     const dt = Math.min(Math.max(delta, 0.001), 0.1);
     explodeCurrent = THREE.MathUtils.damp(explodeCurrent, explodeTarget, 7.2, dt);
@@ -781,26 +844,61 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
       6.5,
       dt
     );
+    cutawayCurrent = THREE.MathUtils.damp(cutawayCurrent, cutawayTarget, 7.8, dt);
 
     const stillMoving =
       Math.abs(explodeCurrent - explodeTarget) > 0.0015 ||
       Math.abs(leverAngleCurrent - leverAngleTarget) > 0.002 ||
-      Math.abs(handwheelAngleCurrent - handwheelAngleTarget) > 0.002;
+      Math.abs(handwheelAngleCurrent - handwheelAngleTarget) > 0.002 ||
+      Math.abs(cutawayCurrent - cutawayTarget) > 0.0015;
 
     if (!stillMoving) {
       explodeCurrent = explodeTarget;
       leverAngleCurrent = leverAngleTarget;
       handwheelAngleCurrent = handwheelAngleTarget;
+      cutawayCurrent = cutawayTarget;
     }
 
     syncActivePose();
-    return stillMoving;
+
+    const modelMeta = getModelOption(activeModelId);
+    const flowState = computeFlowState(flowEnabled, valveOpen, modelMeta.hasValveAction);
+    if (activeFlow) {
+      activeFlow.update(
+        dt,
+        flowState.upstreamSpeed,
+        flowState.downstreamSpeed,
+        flowState.upstreamOpacity,
+        flowState.downstreamOpacity,
+        flowState.blockedByValve,
+        cutawayCurrent
+      );
+    }
+
+    return stillMoving || flowEnabled;
   };
 
   // Pose immediately
   syncActivePose();
+  if (activeFlow) {
+    const flowState = computeFlowState(flowEnabled, valveOpen, getModelOption(activeModelId).hasValveAction);
+    activeFlow.update(
+      0.016,
+      flowState.upstreamSpeed,
+      flowState.downstreamSpeed,
+      flowState.upstreamOpacity,
+      flowState.downstreamOpacity,
+      flowState.blockedByValve,
+      cutawayCurrent
+    );
+  }
 
   const dispose = () => {
+    flowCache.forEach((f) => {
+      f.geometries.forEach((g) => g.dispose());
+      f.materials.forEach((mat) => mat.dispose());
+    });
+    flowCache.clear();
     modelCache.forEach((m) => {
       m.geometries.forEach((g) => g.dispose());
       m.materials.forEach((mat) => mat.dispose());
@@ -817,6 +915,8 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     setExplodeTarget,
     setShowGuides,
     setValveOpen,
+    setCutaway,
+    setFlowEnabled,
     update,
     dispose,
   };

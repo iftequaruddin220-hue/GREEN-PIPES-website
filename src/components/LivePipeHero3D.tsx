@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { ChevronDown, ChevronUp, Crosshair, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, Crosshair, Droplets, RotateCcw, Scissors } from 'lucide-react';
 import { Language } from '../types/site';
 import {
   AssemblyFinish,
@@ -37,6 +37,8 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
   const [explode, setExplode] = useState<number>(0);
   const [showGuides, setShowGuides] = useState<boolean>(true);
   const [valveOpen, setValveOpen] = useState<boolean>(true);
+  const [cutaway, setCutaway] = useState<boolean>(false);
+  const [flowEnabled, setFlowEnabled] = useState<boolean>(true);
   const [activePreset, setActivePreset] = useState<CameraPresetKey>('hero');
   const [controlsOpen, setControlsOpen] = useState<boolean>(true);
   const [webglError, setWebglError] = useState<boolean>(false);
@@ -47,6 +49,8 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     setExplode: (next: number) => void;
     setShowGuides: (show: boolean) => void;
     setValveOpen: (open: boolean) => void;
+    setCutaway: (active: boolean) => void;
+    setFlowEnabled: (enabled: boolean) => void;
     goToPreset: (modelId: ModelId, preset: CameraPresetKey) => void;
   } | null>(null);
 
@@ -113,6 +117,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
     renderer.setClearColor(0x000000, 0);
 
     const rect = container.getBoundingClientRect();
@@ -315,6 +320,14 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
         assembly.setValveOpen(open);
         requestRender();
       },
+      setCutaway: (active) => {
+        assembly.setCutaway(active);
+        requestRender();
+      },
+      setFlowEnabled: (enabled) => {
+        assembly.setFlowEnabled(enabled);
+        requestRender();
+      },
       goToPreset: (modelId, presetKey) => {
         const preset = getModelCameraPreset(modelId, presetKey);
         _targetPos.set(...preset.position);
@@ -397,6 +410,18 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     sceneApiRef.current?.setValveOpen(next);
   };
 
+  const handleCutawayToggle = () => {
+    const next = !cutaway;
+    setCutaway(next);
+    sceneApiRef.current?.setCutaway(next);
+  };
+
+  const handleFlowToggle = () => {
+    const next = !flowEnabled;
+    setFlowEnabled(next);
+    sceneApiRef.current?.setFlowEnabled(next);
+  };
+
   const handlePreset = (preset: CameraPresetKey) => {
     setActivePreset(preset);
     sceneApiRef.current?.goToPreset(activeModel, preset);
@@ -407,11 +432,15 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     setExplode(0);
     setShowGuides(true);
     setValveOpen(true);
+    setCutaway(false);
+    setFlowEnabled(true);
     setActivePreset('hero');
     sceneApiRef.current?.setFinish('mixed');
     sceneApiRef.current?.setExplode(0);
     sceneApiRef.current?.setShowGuides(true);
     sceneApiRef.current?.setValveOpen(true);
+    sceneApiRef.current?.setCutaway(false);
+    sceneApiRef.current?.setFlowEnabled(true);
     sceneApiRef.current?.goToPreset(activeModel, 'hero');
   };
 
@@ -431,6 +460,8 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       data-explode={Math.round(explode * 100)}
       data-guides={showGuides ? 'on' : 'off'}
       data-valve-open={valveOpen ? 'open' : 'closed'}
+      data-cutaway={cutaway ? 'on' : 'off'}
+      data-flow={flowEnabled ? 'on' : 'off'}
     >
       {/* Isolated WebGL canvas mount — seamless over dark emerald hero backdrop */}
       <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[500px]">
@@ -602,6 +633,42 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
                 >
                   <Crosshair className="w-3 h-3" />
                   <span>{isAr ? 'خطوط' : 'Axes'}</span>
+                </button>
+              </div>
+
+              <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
+
+              {/* Cutaway Cross-Section & Animated Water Flow */}
+              <div className="flex items-center gap-1" role="group" aria-label={isAr ? 'مقطع وتدفق المياه' : 'Cutaway and water flow'}>
+                <button
+                  type="button"
+                  onClick={handleCutawayToggle}
+                  data-testid="cutaway-toggle"
+                  aria-pressed={cutaway}
+                  title={isAr ? 'عرض المقطع العرضي الداخلي' : 'Toggle internal cross-section cutaway'}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                    cutaway
+                      ? 'bg-[#10B981]/25 border-[#34D399] text-white'
+                      : 'bg-transparent border-white/15 text-white/70 hover:text-white hover:border-[#34D399]/60'
+                  }`}
+                >
+                  <Scissors className="w-3 h-3" />
+                  <span>{isAr ? 'مقطع' : 'Cutaway'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleFlowToggle}
+                  data-testid="flow-toggle"
+                  aria-pressed={flowEnabled}
+                  title={isAr ? 'تشغيل أو إيقاف تدفق المياه' : 'Toggle animated water flow'}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                    flowEnabled
+                      ? 'bg-[#06B6D4]/22 border-[#22D3EE] text-[#E0F2FE]'
+                      : 'bg-transparent border-white/15 text-white/70 hover:text-white hover:border-[#22D3EE]/60'
+                  }`}
+                >
+                  <Droplets className="w-3 h-3" />
+                  <span>{isAr ? 'تدفق' : 'Flow'}</span>
                 </button>
               </div>
 

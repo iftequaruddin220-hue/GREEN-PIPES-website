@@ -11,6 +11,8 @@ interface ProductCategoryFilterProps {
   onSelectCategory: (categoryId: CatalogueFilterCategoryId) => void;
   counts: Record<CatalogueCategoryId, number>;
   totalCount: number;
+  skuCounts?: Record<CatalogueCategoryId, number>;
+  totalSkuCount?: number;
   lang: Language;
 }
 
@@ -19,6 +21,8 @@ export function ProductCategoryFilter({
   onSelectCategory,
   counts,
   totalCount,
+  skuCounts,
+  totalSkuCount,
   lang,
 }: ProductCategoryFilterProps) {
   const isAr = lang === 'ar';
@@ -34,6 +38,13 @@ export function ProductCategoryFilter({
         role="tab"
         aria-selected={selectedCategory === 'all'}
         onClick={() => onSelectCategory('all')}
+        title={
+          totalSkuCount !== undefined
+            ? isAr
+              ? `${totalCount} مجموعة منتجات · ${totalSkuCount} صنف`
+              : `${totalCount} product families · ${totalSkuCount} SKUs`
+            : undefined
+        }
         className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-[13px] font-semibold border transition-colors whitespace-nowrap ${
           selectedCategory === 'all'
             ? 'bg-[#064E3B] text-white border-[#064E3B]'
@@ -57,6 +68,7 @@ export function ProductCategoryFilter({
         const isUv = category.id === 'uv-resistant';
         const isCustom = category.id === 'custom-manifolds';
         const count = counts[category.id];
+        const skuCount = skuCounts?.[category.id];
 
         return (
           <button
@@ -65,6 +77,13 @@ export function ProductCategoryFilter({
             role="tab"
             aria-selected={active}
             onClick={() => onSelectCategory(category.id)}
+            title={
+              !isCustom && skuCount !== undefined
+                ? isAr
+                  ? `${count} مجموعة منتجات · ${skuCount} صنف`
+                  : `${count} product families · ${skuCount} SKUs`
+                : undefined
+            }
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-[13px] font-semibold border transition-colors whitespace-nowrap ${
               active
                 ? isUv

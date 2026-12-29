@@ -265,3 +265,54 @@ export function getAssemblyPalette(finish: AssemblyFinish): AssemblyPalette {
     chromeHex: 0xdbe2e5,
   };
 }
+
+export interface FlowState {
+  upstreamSpeed: number;
+  downstreamSpeed: number;
+  upstreamOpacity: number;
+  downstreamOpacity: number;
+  blockedByValve: boolean;
+}
+
+/** Computes animated water flow speeds and opacities respecting valve state. */
+export function computeFlowState(
+  flowEnabled: boolean,
+  valveOpen: boolean,
+  hasValveAction: boolean
+): FlowState {
+  if (!flowEnabled) {
+    return {
+      upstreamSpeed: 0,
+      downstreamSpeed: 0,
+      upstreamOpacity: 0,
+      downstreamOpacity: 0,
+      blockedByValve: false,
+    };
+  }
+  const blocked = hasValveAction && !valveOpen;
+  if (blocked) {
+    return {
+      upstreamSpeed: 0.22,
+      downstreamSpeed: 0,
+      upstreamOpacity: 0.9,
+      downstreamOpacity: 0,
+      blockedByValve: true,
+    };
+  }
+  return {
+    upstreamSpeed: 1.0,
+    downstreamSpeed: 1.0,
+    upstreamOpacity: 0.9,
+    downstreamOpacity: 0.9,
+    blockedByValve: false,
+  };
+}
+
+/** Returns exact world-space Z clipping plane coordinates for each 3D model cutaway. */
+export function getCutawayPlaneZ(modelId: ModelId): { openZ: number; cutZ: number } {
+  if (modelId === 'manifold') {
+    return { openZ: 2.8, cutZ: 0.56 };
+  }
+  return { openZ: 2.8, cutZ: 0.0 };
+}
+

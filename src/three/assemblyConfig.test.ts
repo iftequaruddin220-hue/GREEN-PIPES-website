@@ -5,11 +5,13 @@ import {
   MODEL_OPTIONS,
   clampExplodeAmount,
   computeExplodeVector,
+  computeFlowState,
   computeShortestWheelStep,
   computeStaggeredExplode,
   computeWheelRotationDeg,
   computeWrappedArcOffset,
   getAssemblyPalette,
+  getCutawayPlaneZ,
   getModelCameraPreset,
   wrapModelIndex,
 } from './assemblyConfig';
@@ -96,4 +98,37 @@ test('computeShortestWheelStep and computeWrappedArcOffset wrap smoothly across 
   assert.equal(computeWrappedArcOffset(4, 0, 5), -1);
   assert.equal(computeWrappedArcOffset(0, 4, 5), 1);
   assert.equal(computeWrappedArcOffset(2, 2, 5), 0);
+});
+
+test('computeFlowState halts downstream flow when valve is closed', () => {
+  const off = computeFlowState(false, true, true);
+  assert.equal(off.upstreamOpacity, 0);
+  assert.equal(off.downstreamOpacity, 0);
+  assert.equal(off.blockedByValve, false);
+
+  const open = computeFlowState(true, true, true);
+  assert.equal(open.upstreamSpeed, 1);
+  assert.equal(open.downstreamSpeed, 1);
+  assert.equal(open.blockedByValve, false);
+
+  const closedValve = computeFlowState(true, false, true);
+  assert.ok(closedValve.upstreamSpeed > 0);
+  assert.equal(closedValve.downstreamSpeed, 0);
+  assert.equal(closedValve.downstreamOpacity, 0);
+  assert.equal(closedValve.blockedByValve, true);
+
+  const valveless = computeFlowState(true, false, false);
+  assert.equal(valveless.downstreamSpeed, 1);
+  assert.equal(valveless.blockedByValve, false);
+});
+
+test('getCutawayPlaneZ aligns cross-section slice to each model main pipe axis', () => {
+  const manifold = getCutawayPlaneZ('manifold');
+  assert.ok(manifold.openZ > manifold.cutZ);
+  assert.equal(manifold.cutZ, 0.56);
+  for (const id of ['stop-valve', 'ball-valve', 'tee-adapter', 'header'] as const) {
+    const cfg = getCutawayPlaneZ(id);
+    assert.ok(cfg.openZ > cfg.cutZ);
+    assert.equal(cfg.cutZ, 0);
+  }
 });

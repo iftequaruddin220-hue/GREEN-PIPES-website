@@ -38,6 +38,7 @@ export interface SharedMaterialRig {
   leverMat: THREE.MeshPhysicalMaterial;
   stripeMat: THREE.MeshStandardMaterial;
   clampMat: THREE.MeshStandardMaterial;
+  clampBoltMat: THREE.MeshPhysicalMaterial;
   gasketMat: THREE.MeshStandardMaterial;
   ptfeMat: THREE.MeshStandardMaterial;
   guideLineMat: THREE.LineDashedMaterial;
@@ -271,9 +272,9 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
     const body = c.enableShadows(new THREE.Mesh(saddleGeo, rig.clampMat));
     body.rotation.y = Math.PI / 2;
     sg.add(body);
-    const b1 = c.enableShadows(new THREE.Mesh(boltGeo, rig.chromeMat));
+    const b1 = c.enableShadows(new THREE.Mesh(boltGeo, rig.clampBoltMat));
     b1.position.set(0, 0.125, pipeR + 0.115);
-    const b2 = c.enableShadows(new THREE.Mesh(boltGeo, rig.chromeMat));
+    const b2 = c.enableShadows(new THREE.Mesh(boltGeo, rig.clampBoltMat));
     b2.position.set(0, 0.125, -(pipeR + 0.115));
     sg.add(b1, b2);
     c.group.add(sg);

@@ -13,6 +13,7 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
+import { GreenPipesLocationMap } from '../components/GreenPipesLocationMap';
 import { COMPANY_INFO, PRODUCT_SYSTEMS, t } from '../data/content';
 import {
   CATALOGUE_ITEMS,
@@ -811,53 +812,7 @@ export function ContactPage({
               </div>
             </div>
 
-            {/* Minimal Architectural Corridor Diagram */}
-            <div className="bg-[#101814] text-white p-6 space-y-4">
-              <p className="text-xs font-semibold text-[#34D399]">
-                {isAr ? 'محور الرياض — الخرج الصناعي' : 'Riyadh — Al-Kharj Industrial Axis'}
-              </p>
-              <svg
-                viewBox="0 0 400 180"
-                className="w-full h-auto"
-                role="img"
-                aria-label={
-                  isAr
-                    ? 'مخطط توضيحي يربط المقر الرئيسي بالرياض بمصنع الخرج'
-                    : 'Schematic corridor connecting Green Pipes Riyadh Head Office and Al-Kharj Industrial Area facility'
-                }
-              >
-                <defs>
-                  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-                  </pattern>
-                </defs>
-                <rect width="400" height="180" fill="url(#grid)" />
-                <path
-                  d="M 105 56 C 175 74, 225 106, 295 128"
-                  stroke="#10B981"
-                  strokeWidth="2.5"
-                  strokeDasharray="6 6"
-                  fill="none"
-                />
-                <circle cx="105" cy="56" r="10" fill="#064E3B" stroke="#34D399" strokeWidth="2.5" />
-                <circle cx="105" cy="56" r="3" fill="#FFFFFF" />
-                <text x="105" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="600">
-                  {isAr ? 'الرياض — المقر الرئيسي' : 'Riyadh HQ'}
-                </text>
-                <text x="105" y="84" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="9.5">
-                  {isAr ? 'حي الريان · مخرج 13–14' : 'Al-Rayyan · Exit 13–14'}
-                </text>
-
-                <circle cx="295" cy="128" r="10" fill="#064E3B" stroke="#34D399" strokeWidth="2.5" />
-                <circle cx="295" cy="128" r="3" fill="#10B981" />
-                <text x="295" y="106" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="600">
-                  {isAr ? 'الخرج — المصنع' : 'Al-Kharj Plant'}
-                </text>
-                <text x="295" y="156" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="9.5">
-                  {isAr ? 'المنطقة الصناعية · 20,000 م²' : 'Industrial Area · 20,000 m²'}
-                </text>
-              </svg>
-            </div>
+            <GreenPipesLocationMap lang={lang} />
           </div>
         </div>
       </section>

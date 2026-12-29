@@ -64,3 +64,33 @@ export interface CatalogueCredentialItem {
   label: LocalizedText;
   description: LocalizedText;
 }
+
+export interface ProductFamilySourceNote {
+  code: string;
+  size: string;
+  note: LocalizedText;
+}
+
+export interface ProductFamily {
+  id: string;
+  familyKey: string;
+  categoryId: CatalogueCategoryId;
+  familyName: LocalizedText;
+  productRange: ProductRange;
+  imageKey: SiteImageKey;
+  imageSrc: string;
+  variants: CatalogueItem[];
+  sizes: string[];
+  minPrice: number;
+  maxPrice: number;
+  uniformUnit: PriceUnit | 'MIXED';
+  hasSourceNotes: boolean;
+  sourceNotes: ProductFamilySourceNote[];
+}
+
+export interface FilteredProductFamily {
+  family: ProductFamily;
+  matchingVariantIds: Set<string>;
+  matchedByVariantFilter: boolean;
+}
+
