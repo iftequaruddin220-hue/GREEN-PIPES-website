@@ -1,5 +1,7 @@
 export type AssemblyFinish = 'mixed' | 'standard' | 'uv';
 
+export type ModelId = 'manifold' | 'stop-valve' | 'ball-valve' | 'tee-adapter' | 'header';
+
 export type CameraPresetKey = 'hero' | 'valve' | 'top' | 'detail';
 
 export interface CameraPreset {
@@ -8,6 +10,18 @@ export interface CameraPreset {
   labelAr: string;
   position: [number, number, number];
   target: [number, number, number];
+}
+
+export interface ModelOption {
+  id: ModelId;
+  shortLabelEn: string;
+  shortLabelAr: string;
+  fullLabelEn: string;
+  fullLabelAr: string;
+  skuCode: string;
+  partCount: number;
+  hasValveAction: boolean;
+  presets: Record<CameraPresetKey, { position: [number, number, number]; target: [number, number, number] }>;
 }
 
 export interface AssemblyPalette {
@@ -25,8 +39,8 @@ export const CAMERA_PRESETS: Record<CameraPresetKey, CameraPreset> = {
     key: 'hero',
     labelEn: 'Hero',
     labelAr: 'رئيسي',
-    position: [4.6, 2.7, 5.5],
-    target: [-0.08, 0.46, -0.04],
+    position: [4.75, 2.8, 5.75],
+    target: [-0.22, 0.48, -0.04],
   },
   valve: {
     key: 'valve',
@@ -37,8 +51,8 @@ export const CAMERA_PRESETS: Record<CameraPresetKey, CameraPreset> = {
   },
   detail: {
     key: 'detail',
-    labelEn: 'Threads',
-    labelAr: 'السن النحاسي',
+    labelEn: 'Detail',
+    labelAr: 'تفاصيل',
     position: [3.2, 1.25, 2.4],
     target: [1.85, 0.52, 0.56],
   },
@@ -50,6 +64,107 @@ export const CAMERA_PRESETS: Record<CameraPresetKey, CameraPreset> = {
     target: [-0.05, 0.32, -0.08],
   },
 };
+
+export const MODEL_OPTIONS: ModelOption[] = [
+  {
+    id: 'manifold',
+    shortLabelEn: 'Manifold',
+    shortLabelAr: 'الشبكة',
+    fullLabelEn: 'Hybrid Manifold',
+    fullLabelAr: 'شبكة هجينة',
+    skuCode: 'PN-20 · UV',
+    partCount: 11,
+    hasValveAction: true,
+    presets: {
+      hero: { position: [5.45, 3.25, 6.45], target: [-0.24, 0.34, -0.04] },
+      valve: { position: [1.7, 2.1, 3.25], target: [-0.55, 0.95, 0.48] },
+      detail: { position: [3.35, 1.35, 2.65], target: [1.85, 0.54, 0.52] },
+      top: { position: [-0.12, 7.2, 2.2], target: [-0.15, 0.38, -0.08] },
+    },
+  },
+  {
+    id: 'stop-valve',
+    shortLabelEn: 'Stop Valve',
+    shortLabelAr: 'محبس عادي',
+    fullLabelEn: 'Stop Valve',
+    fullLabelAr: 'محبس عادي',
+    skuCode: '11800',
+    partCount: 10,
+    hasValveAction: true,
+    presets: {
+      hero: { position: [6.05, 4.1, 6.95], target: [-0.1, 1.62, 0.0] },
+      valve: { position: [2.65, 3.55, 3.85], target: [0.0, 2.0, 0.0] },
+      detail: { position: [3.15, 1.55, 3.4], target: [0.0, 0.95, 0.0] },
+      top: { position: [0.0, 6.8, 2.0], target: [0.0, 1.05, 0.0] },
+    },
+  },
+  {
+    id: 'ball-valve',
+    shortLabelEn: 'Ball Valve',
+    shortLabelAr: 'محبس سكين',
+    fullLabelEn: 'Union Ball Valve',
+    fullLabelAr: 'محبس سكين شد وصل',
+    skuCode: '11920',
+    partCount: 12,
+    hasValveAction: true,
+    presets: {
+      hero: { position: [5.85, 3.45, 6.65], target: [-0.1, 1.08, 0.0] },
+      valve: { position: [2.6, 2.65, 3.6], target: [0.0, 1.15, 0.0] },
+      detail: { position: [3.1, 1.35, 3.4], target: [0.15, 0.72, 0.0] },
+      top: { position: [0.0, 6.9, 2.0], target: [0.0, 0.72, 0.0] },
+    },
+  },
+  {
+    id: 'tee-adapter',
+    shortLabelEn: 'Brass Tee',
+    shortLabelAr: 'قسام نحاس',
+    fullLabelEn: 'Brass Transition',
+    fullLabelAr: 'وصلة تحويل نحاسية',
+    skuCode: '11411',
+    partCount: 9,
+    hasValveAction: false,
+    presets: {
+      hero: { position: [5.5, 3.35, 6.15], target: [-0.08, 1.02, 0.0] },
+      valve: { position: [2.35, 2.65, 3.65], target: [0.0, 1.25, 0.0] },
+      detail: { position: [3.6, 1.5, 2.95], target: [1.15, 0.7, 0.0] },
+      top: { position: [0.0, 6.6, 1.95], target: [0.0, 0.65, 0.0] },
+    },
+  },
+  {
+    id: 'header',
+    shortLabelEn: 'Header',
+    shortLabelAr: 'بطارية',
+    fullLabelEn: 'Multi-Outlet Header',
+    fullLabelAr: 'بطارية توزيع متعددة',
+    skuCode: 'CUSTOM',
+    partCount: 14,
+    hasValveAction: true,
+    presets: {
+      hero: { position: [6.15, 3.55, 7.05], target: [-0.14, 0.82, 0.0] },
+      valve: { position: [3.2, 2.55, 4.55], target: [0.15, 1.15, 0.0] },
+      detail: { position: [-3.4, 1.9, 3.95], target: [-1.85, 0.72, 0.0] },
+      top: { position: [-0.1, 8.2, 2.45], target: [-0.1, 0.45, 0.0] },
+    },
+  },
+];
+
+export function getModelOption(id: ModelId): ModelOption {
+  return MODEL_OPTIONS.find((m) => m.id === id) ?? MODEL_OPTIONS[0];
+}
+
+export function getModelCameraPreset(
+  modelId: ModelId,
+  presetKey: CameraPresetKey
+): CameraPreset {
+  const base = CAMERA_PRESETS[presetKey];
+  const model = getModelOption(modelId);
+  const override = model.presets[presetKey];
+  return {
+    ...base,
+    position: override.position,
+    target: override.target,
+  };
+}
 
 export function clampExplodeAmount(value: number): number {
   if (!Number.isFinite(value)) return 0;
@@ -67,6 +182,27 @@ export function computeExplodeVector(
 ): [number, number, number] {
   const t = clampExplodeAmount(explode);
   return [baseX + offsetX * t, baseY + offsetY * t, baseZ + offsetZ * t];
+}
+
+/** Smooth staggered reveal factor for sequenced mechanical disassembly. */
+export function computeStaggeredExplode(explode: number, start: number, end: number): number {
+  const t = clampExplodeAmount(explode);
+  if (end <= start) return t >= end ? 1 : 0;
+  const u = Math.max(0, Math.min(1, (t - start) / (end - start)));
+  return u * u * (3 - 2 * u);
+}
+
+/** Wraps a circular wheel index safely across [0, count - 1]. */
+export function wrapModelIndex(index: number, count: number): number {
+  if (count <= 0) return 0;
+  return ((index % count) + count) % count;
+}
+
+/** Computes dial rotation angle (degrees) so the selected node aligns to top indicator. */
+export function computeWheelRotationDeg(selectedIndex: number, count: number): number {
+  if (count <= 0) return 0;
+  const wrapped = wrapModelIndex(selectedIndex, count);
+  return wrapped === 0 ? 0 : -(wrapped * (360 / count));
 }
 
 export function getAssemblyPalette(finish: AssemblyFinish): AssemblyPalette {

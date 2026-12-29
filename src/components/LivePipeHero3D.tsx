@@ -3,15 +3,19 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, Crosshair, RotateCcw } from 'lucide-react';
 import { Language } from '../types/site';
 import {
   AssemblyFinish,
   CAMERA_PRESETS,
   CameraPresetKey,
+  ModelId,
   clampExplodeAmount,
+  getModelCameraPreset,
+  getModelOption,
 } from '../three/assemblyConfig';
 import { createPipeAssembly, PipeAssemblyHandle } from '../three/pipeAssembly';
+import { ModelSelectorWheel } from './ModelSelectorWheel';
 
 interface LivePipeHero3DProps {
   lang: Language;
@@ -21,26 +25,43 @@ const _targetPos = new THREE.Vector3();
 const _targetLook = new THREE.Vector3();
 
 const PRESET_ORDER: CameraPresetKey[] = ['hero', 'valve', 'detail', 'top'];
+const EXPLODE_STEPS = [0, 0.5, 1];
 
 export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
   const isAr = lang === 'ar';
   const mountRef = useRef<HTMLDivElement | null>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
 
+  const [activeModel, setActiveModel] = useState<ModelId>('manifold');
   const [finish, setFinish] = useState<AssemblyFinish>('mixed');
   const [explode, setExplode] = useState<number>(0);
+  const [showGuides, setShowGuides] = useState<boolean>(true);
   const [valveOpen, setValveOpen] = useState<boolean>(true);
   const [activePreset, setActivePreset] = useState<CameraPresetKey>('hero');
   const [controlsOpen, setControlsOpen] = useState<boolean>(true);
   const [webglError, setWebglError] = useState<boolean>(false);
 
   const sceneApiRef = useRef<{
+    setModel: (id: ModelId) => void;
     setFinish: (next: AssemblyFinish) => void;
     setExplode: (next: number) => void;
+    setShowGuides: (show: boolean) => void;
     setValveOpen: (open: boolean) => void;
-    goToPreset: (preset: CameraPresetKey) => void;
+    goToPreset: (modelId: ModelId, preset: CameraPresetKey) => void;
   } | null>(null);
 
-  // Keyboard shortcut H to toggle Cinema Mode (collapse/expand dock)
+  // Sync dynamic canvas aria-label with selected model
+  useEffect(() => {
+    const dom = rendererRef.current?.domElement;
+    if (!dom) return;
+    const option = getModelOption(activeModel);
+    dom.setAttribute(
+      'aria-label',
+      `Interactive 3D Green Pipes ${option.fullLabelEn} (${option.skuCode})`
+    );
+  }, [activeModel]);
+
+  // Keyboard shortcut H to toggle Cinema Mode (collapse/expand wheel + dock)
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const tag = (event.target as HTMLElement | null)?.tagName;
@@ -85,9 +106,10 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       return;
     }
 
+    rendererRef.current = renderer;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.05;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -103,13 +125,13 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     renderer.domElement.style.touchAction = 'none';
     renderer.domElement.setAttribute(
       'aria-label',
-      'Interactive 3D Green Pipes PPR Valve & Pipe Manifold Assembly'
+      'Interactive 3D Green Pipes Hybrid Manifold (11800 · 11920)'
     );
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
 
-    // Mandatory studio environment map for crisp metallic reflections on chrome & brass
+    // Mandatory procedural studio environment map for realistic chrome & brass reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
@@ -118,26 +140,26 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     const aspect = width / height;
     const computeFov = (a: number) => (a < 0.95 ? 56 : a < 1.35 ? 48 : 34);
     const camera = new THREE.PerspectiveCamera(computeFov(aspect), aspect, 0.1, 60);
-    const heroPreset = CAMERA_PRESETS.hero;
-    camera.position.set(...heroPreset.position);
+    const initialPreset = getModelCameraPreset('manifold', 'hero');
+    camera.position.set(...initialPreset.position);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(...heroPreset.target);
+    controls.target.set(...initialPreset.target);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.07;
     controls.enablePan = false;
     controls.autoRotate = false;
     controls.minDistance = 2.6;
-    controls.maxDistance = 11.5;
+    controls.maxDistance = 12.5;
     controls.minPolarAngle = 0.18;
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
     controls.update();
 
     // Balanced warm/cool studio lighting rig (identical intensities across GPU/software GL)
-    const hemiLight = new THREE.HemisphereLight(0xdff5ec, 0x06100b, 0.68);
+    const hemiLight = new THREE.HemisphereLight(0xdff5ec, 0x06100b, 0.7);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff3dd, 2.55);
+    const keyLight = new THREE.DirectionalLight(0xfff3dd, 2.6);
     keyLight.position.set(5.5, 8.2, 6.2);
     keyLight.castShadow = !isSoftwareGl;
     if (!isSoftwareGl) {
@@ -157,11 +179,10 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     rimLight.position.set(-5.8, 3.6, -5.2);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xc2e2f2, 0.58);
+    const fillLight = new THREE.DirectionalLight(0xc2e2f2, 0.62);
     fillLight.position.set(-4.5, 2.2, 4.5);
     scene.add(fillLight);
 
-    // Optional studio softbox highlight panels skipped on software WebGL
     let softboxLeft: THREE.RectAreaLight | null = null;
     if (!isSoftwareGl) {
       RectAreaLightUniformsLib.init();
@@ -171,7 +192,6 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       scene.add(softboxLeft);
     }
 
-    // Shadow-catching floor plane invisible except for directional shadows on GPU
     const shadowCatcherGeo = new THREE.PlaneGeometry(18, 18);
     const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.28 });
     const shadowCatcher = new THREE.Mesh(shadowCatcherGeo, shadowCatcherMat);
@@ -180,7 +200,6 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     shadowCatcher.receiveShadow = true;
     scene.add(shadowCatcher);
 
-    // Composite procedural 3D hardware assembly
     const assembly: PipeAssemblyHandle = createPipeAssembly(renderer);
     scene.add(assembly.group);
 
@@ -188,7 +207,6 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       renderer.compile(scene, camera);
     }
 
-    // Camera transition state
     let transitionActive = false;
     let disposed = false;
     let frameId = 0;
@@ -269,7 +287,6 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       });
     }
 
-    // Cancel camera preset transitions immediately when user drags or zooms
     controls.addEventListener('start', () => {
       transitionActive = false;
     });
@@ -277,8 +294,11 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       requestRender();
     });
 
-    // Public control bridge for React dock
     sceneApiRef.current = {
+      setModel: (id) => {
+        assembly.setModel(id);
+        requestRender();
+      },
       setFinish: (next) => {
         assembly.setFinish(next);
         requestRender();
@@ -287,12 +307,16 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
         assembly.setExplodeTarget(clampExplodeAmount(next));
         requestRender();
       },
+      setShowGuides: (show) => {
+        assembly.setShowGuides(show);
+        requestRender();
+      },
       setValveOpen: (open) => {
         assembly.setValveOpen(open);
         requestRender();
       },
-      goToPreset: (presetKey) => {
-        const preset = CAMERA_PRESETS[presetKey];
+      goToPreset: (modelId, presetKey) => {
+        const preset = getModelCameraPreset(modelId, presetKey);
         _targetPos.set(...preset.position);
         _targetLook.set(...preset.target);
         if (isSoftwareGl) {
@@ -321,12 +345,12 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     });
     resizeObserver.observe(container);
 
-    // Trigger initial render
     requestRender();
 
     return () => {
       disposed = true;
       sceneApiRef.current = null;
+      rendererRef.current = null;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();
@@ -343,6 +367,13 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     };
   }, []);
 
+  const handleModelSelect = (id: ModelId) => {
+    setActiveModel(id);
+    setActivePreset('hero');
+    sceneApiRef.current?.setModel(id);
+    sceneApiRef.current?.goToPreset(id, 'hero');
+  };
+
   const handleFinishChange = (next: AssemblyFinish) => {
     setFinish(next);
     sceneApiRef.current?.setFinish(next);
@@ -354,6 +385,12 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     sceneApiRef.current?.setExplode(clamped);
   };
 
+  const handleGuidesToggle = () => {
+    const next = !showGuides;
+    setShowGuides(next);
+    sceneApiRef.current?.setShowGuides(next);
+  };
+
   const handleValveToggle = () => {
     const next = !valveOpen;
     setValveOpen(next);
@@ -362,19 +399,23 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
 
   const handlePreset = (preset: CameraPresetKey) => {
     setActivePreset(preset);
-    sceneApiRef.current?.goToPreset(preset);
+    sceneApiRef.current?.goToPreset(activeModel, preset);
   };
 
   const handleReset = () => {
     setFinish('mixed');
     setExplode(0);
+    setShowGuides(true);
     setValveOpen(true);
     setActivePreset('hero');
     sceneApiRef.current?.setFinish('mixed');
     sceneApiRef.current?.setExplode(0);
+    sceneApiRef.current?.setShowGuides(true);
     sceneApiRef.current?.setValveOpen(true);
-    sceneApiRef.current?.goToPreset('hero');
+    sceneApiRef.current?.goToPreset(activeModel, 'hero');
   };
+
+  const currentModelMeta = getModelOption(activeModel);
 
   const finishOptions: { id: AssemblyFinish; labelEn: string; labelAr: string; swatch: string }[] = [
     { id: 'mixed', labelEn: 'Mixed', labelAr: 'مشترك', swatch: 'bg-[#0F8A52]' },
@@ -386,9 +427,13 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     <div
       className="relative w-full flex flex-col items-center select-none"
       data-testid="live-3d-hero"
+      data-active-model={activeModel}
+      data-explode={Math.round(explode * 100)}
+      data-guides={showGuides ? 'on' : 'off'}
+      data-valve-open={valveOpen ? 'open' : 'closed'}
     >
       {/* Isolated WebGL canvas mount — seamless over dark emerald hero backdrop */}
-      <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[480px]">
+      <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[500px]">
         <div
           ref={mountRef}
           className="w-full h-full cursor-grab active:cursor-grabbing"
@@ -403,17 +448,43 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
           </div>
         )}
 
-        {/* Subtle centered orbit hint above assembly, zero occlusion */}
+        {/* Top centered orbit hint + active model name (zero obstruction) */}
         {!webglError && (
-          <div className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-white/50 tracking-wide">
+          <div className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 whitespace-nowrap flex items-center gap-2 text-[11px] font-medium text-white/55 tracking-wide">
+            <span className="text-[#34D399]/90 font-semibold">
+              {isAr ? currentModelMeta.fullLabelAr : currentModelMeta.fullLabelEn}
+            </span>
+            <span className="text-white/25" aria-hidden="true">·</span>
             <span>
               {isAr ? 'اسحب للدوران · مرّر للتكبير' : 'Drag to orbit · Scroll to zoom'}
             </span>
           </div>
         )}
+
+        {/* Desktop Custom Rotary Model Selector Wheel (anchored bottom-start, clear of center 3D subject) */}
+        {!webglError && controlsOpen && (
+          <div className="hidden lg:block absolute bottom-[78px] start-2 xl:start-4 z-20">
+            <ModelSelectorWheel
+              lang={lang}
+              activeModel={activeModel}
+              onSelectModel={handleModelSelect}
+            />
+          </div>
+        )}
       </div>
 
-      {/* Unified Collapsible Bottom Control Dock (flows beneath canvas on mobile, pinned bottom-center on desktop) */}
+      {/* Mobile / Tablet Rotary Wheel (flows cleanly below canvas, zero overlap) */}
+      {!webglError && controlsOpen && (
+        <div className="lg:hidden mt-3 mb-2">
+          <ModelSelectorWheel
+            lang={lang}
+            activeModel={activeModel}
+            onSelectModel={handleModelSelect}
+          />
+        </div>
+      )}
+
+      {/* Unified Collapsible Bottom Control Dock */}
       {!webglError && (
         <div
           className="relative sm:absolute sm:bottom-2 sm:left-1/2 sm:-translate-x-1/2 mt-1 sm:mt-0 z-20 flex flex-col items-center max-w-[96vw]"
@@ -422,7 +493,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
           <button
             type="button"
             onClick={() => setControlsOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-medium text-white/80 hover:text-white bg-[#0B1410]/92 border border-white/15 transition-colors mb-1.5"
+            className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-medium text-white/80 hover:text-white bg-[#0B1410]/94 border border-white/15 transition-colors mb-1.5 cursor-pointer"
             data-testid="dock-toggle"
             aria-expanded={controlsOpen}
           >
@@ -441,7 +512,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
 
           {controlsOpen && (
             <div
-              className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-3.5 gap-y-2 px-3 sm:px-4 py-2 bg-[#0B1410]/94 border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.42)] text-xs text-white/85 whitespace-nowrap"
+              className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-3 gap-y-2 px-3 sm:px-4 py-2 bg-[#0B1410]/95 border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)] text-xs text-white/85 whitespace-nowrap"
               data-testid="live-3d-dock"
             >
               {/* Material Finish */}
@@ -455,7 +526,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
                       onClick={() => handleFinishChange(opt.id)}
                       data-testid={`finish-${opt.id}`}
                       aria-pressed={active}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium border transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#10B981]/20 border-[#34D399] text-white'
                           : 'bg-transparent border-white/12 text-white/65 hover:text-white hover:border-white/30'
@@ -470,47 +541,95 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
 
               <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
 
-              {/* Exploded View Slider */}
-              <label className="flex items-center gap-2 text-[11px] font-medium text-white/75 whitespace-nowrap">
-                <span>{isAr ? 'تفكيك' : 'Explode'}</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={Math.round(explode * 100)}
-                  onChange={(e) => handleExplodeChange(Number(e.target.value) / 100)}
-                  className="w-20 sm:w-24 accent-[#10B981] cursor-pointer"
-                  data-testid="explode-slider"
-                />
-                <span className="w-8 text-end font-mono text-[10px] text-[#34D399]">
-                  {Math.round(explode * 100)}%
-                </span>
-              </label>
+              {/* Enhanced Exploded View Controls: slider + quick step detents + dashed guide toggle */}
+              <div className="flex items-center gap-2">
+                <label className="flex items-center gap-1.5 text-[11px] font-medium text-white/75 whitespace-nowrap">
+                  <span>{isAr ? 'تفكيك' : 'Explode'}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={Math.round(explode * 100)}
+                    onChange={(e) => handleExplodeChange(Number(e.target.value) / 100)}
+                    className="w-20 sm:w-22 accent-[#10B981] cursor-pointer"
+                    data-testid="explode-slider"
+                  />
+                  <span className="w-8 text-end font-mono text-[10px] text-[#34D399] tabular-nums">
+                    {Math.round(explode * 100)}%
+                  </span>
+                </label>
+
+                <div
+                  className="hidden sm:flex items-center gap-0.5"
+                  role="group"
+                  aria-label={isAr ? 'مراحل التفكيك' : 'Explode steps'}
+                >
+                  {EXPLODE_STEPS.map((step) => {
+                    const pct = Math.round(step * 100);
+                    const active = Math.abs(explode - step) < 0.03;
+                    return (
+                      <button
+                        key={pct}
+                        type="button"
+                        onClick={() => handleExplodeChange(step)}
+                        data-testid={`explode-step-${pct}`}
+                        aria-pressed={active}
+                        className={`px-1.5 py-0.5 text-[10px] font-mono border transition-colors cursor-pointer ${
+                          active
+                            ? 'border-[#34D399] text-[#34D399] bg-[#10B981]/15'
+                            : 'border-white/12 text-white/50 hover:text-white hover:border-white/30'
+                        }`}
+                      >
+                        {pct}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleGuidesToggle}
+                  data-testid="guides-toggle"
+                  aria-pressed={showGuides}
+                  title={isAr ? 'خطوط المحاذاة الهندسية' : 'Toggle explode guide lines'}
+                  className={`inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium border transition-colors cursor-pointer ${
+                    showGuides
+                      ? 'border-[#E5B95C]/70 text-[#E5B95C] bg-[#E5B95C]/10'
+                      : 'border-white/12 text-white/50 hover:text-white hover:border-white/30'
+                  }`}
+                >
+                  <Crosshair className="w-3 h-3" />
+                  <span>{isAr ? 'خطوط' : 'Axes'}</span>
+                </button>
+              </div>
 
               <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
 
               {/* Interactive Valve Open/Close */}
-              <button
-                type="button"
-                onClick={handleValveToggle}
-                data-testid="valve-toggle"
-                aria-pressed={!valveOpen}
-                className={`px-2.5 py-1 text-[11px] font-medium border transition-colors whitespace-nowrap ${
-                  valveOpen
-                    ? 'bg-transparent border-white/20 text-white/85 hover:border-[#34D399]'
-                    : 'bg-[#D1262C]/25 border-[#EF4444] text-white'
-                }`}
-              >
-                {valveOpen
-                  ? isAr
-                    ? 'إغلاق المحبس'
-                    : 'Close Valve'
-                  : isAr
-                    ? 'فتح المحبس'
-                    : 'Open Valve'}
-              </button>
-
-              <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
+              {currentModelMeta.hasValveAction && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleValveToggle}
+                    data-testid="valve-toggle"
+                    aria-pressed={!valveOpen}
+                    className={`px-2.5 py-1 text-[11px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                      valveOpen
+                        ? 'bg-transparent border-white/20 text-white/85 hover:border-[#34D399]'
+                        : 'bg-[#D1262C]/25 border-[#EF4444] text-white'
+                    }`}
+                  >
+                    {valveOpen
+                      ? isAr
+                        ? 'إغلاق المحبس'
+                        : 'Close Valve'
+                      : isAr
+                        ? 'فتح المحبس'
+                        : 'Open Valve'}
+                  </button>
+                  <span className="hidden lg:inline-block w-px h-4 bg-white/15" aria-hidden="true" />
+                </>
+              )}
 
               {/* Camera Presets */}
               <div className="flex items-center gap-1" role="group" aria-label={isAr ? 'زوايا العرض' : 'Camera views'}>
@@ -524,7 +643,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
                       onClick={() => handlePreset(key)}
                       data-testid={`preset-${key}`}
                       aria-pressed={active}
-                      className={`px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
+                      className={`px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                         active
                           ? 'text-[#34D399] underline underline-offset-4'
                           : 'text-white/60 hover:text-white'
@@ -539,7 +658,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
                   onClick={handleReset}
                   title={isAr ? 'إعادة الضبط' : 'Reset view'}
                   aria-label={isAr ? 'إعادة الضبط' : 'Reset view'}
-                  className="p-1 text-white/55 hover:text-white transition-colors"
+                  className="p-1 text-white/55 hover:text-white transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>

@@ -2,9 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CAMERA_PRESETS,
+  MODEL_OPTIONS,
   clampExplodeAmount,
   computeExplodeVector,
+  computeStaggeredExplode,
+  computeWheelRotationDeg,
   getAssemblyPalette,
+  getModelCameraPreset,
+  wrapModelIndex,
 } from './assemblyConfig';
 
 test('clampExplodeAmount bounds values cleanly between 0 and 1', () => {
@@ -44,4 +49,39 @@ test('camera presets provide finite positions and targets', () => {
       assert.equal(Number.isFinite(n), true);
     }
   }
+});
+
+test('MODEL_OPTIONS exposes 5 valid models with finite per-model camera presets', () => {
+  assert.equal(MODEL_OPTIONS.length, 5);
+  const presetKeys = Object.keys(CAMERA_PRESETS) as Array<keyof typeof CAMERA_PRESETS>;
+  for (const model of MODEL_OPTIONS) {
+    assert.ok(model.skuCode.length > 0);
+    assert.ok(model.partCount >= 6);
+    assert.ok(model.shortLabelEn.length > 0);
+    assert.ok(model.shortLabelAr.length > 0);
+    for (const pk of presetKeys) {
+      const p = getModelCameraPreset(model.id, pk);
+      for (const n of [...p.position, ...p.target]) {
+        assert.equal(Number.isFinite(n), true);
+      }
+    }
+  }
+});
+
+test('computeStaggeredExplode produces smooth monotonic staged progress', () => {
+  assert.equal(computeStaggeredExplode(0, 0.2, 0.8), 0);
+  assert.equal(computeStaggeredExplode(0.15, 0.2, 0.8), 0);
+  assert.ok(Math.abs(computeStaggeredExplode(0.5, 0.2, 0.8) - 0.5) < 1e-9);
+  assert.equal(computeStaggeredExplode(0.85, 0.2, 0.8), 1);
+  assert.equal(computeStaggeredExplode(1, 0.2, 0.8), 1);
+  assert.ok(computeStaggeredExplode(0.65, 0.2, 0.8) > computeStaggeredExplode(0.45, 0.2, 0.8));
+});
+
+test('wrapModelIndex and computeWheelRotationDeg keep rotary dial aligned', () => {
+  assert.equal(wrapModelIndex(-1, 5), 4);
+  assert.equal(wrapModelIndex(5, 5), 0);
+  assert.equal(wrapModelIndex(2, 5), 2);
+  assert.equal(computeWheelRotationDeg(0, 5), 0);
+  assert.equal(computeWheelRotationDeg(1, 5), -72);
+  assert.equal(computeWheelRotationDeg(4, 5), -288);
 });
