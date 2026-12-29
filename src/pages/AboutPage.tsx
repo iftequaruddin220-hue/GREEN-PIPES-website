@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Factory, MapPin } from 'lucide-react';
+import { Building2, Factory, MapPin } from 'lucide-react';
 import { COMPANY_INFO, VERIFIED_METRICS, t } from '../data/content';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
@@ -120,49 +120,114 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
       {/* Founder & Leadership */}
       <section className="bg-[#101814] text-white py-20 lg:py-28 dark-grid-bg">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <Reveal className="lg:col-span-4">
-              <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-4">
-                {isAr ? 'القيادة والتأسيس' : 'Founding Leadership'}
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                {isAr ? 'رؤية تأسيسية قائمة على الخبرة الوطنية.' : 'Built on Experience & Industrial Commitment.'}
-              </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <Reveal className="lg:col-span-5">
+              <div className="relative overflow-hidden border border-white/12 bg-[radial-gradient(ellipse_at_50%_38%,#284A3D_0%,#162720_58%,#0C1410_100%)] pt-8 px-4 sm:px-6 flex items-end justify-center aspect-[4/4.6] max-w-[460px] mx-auto lg:mx-0">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A110D]/75 to-transparent z-10"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 border border-white/[0.06] m-2.5"
+                />
+                <SafeImage
+                  src="/assets/aistudio/IMG_1524_____________911c3728.png"
+                  alt={t(COMPANY_INFO.founder.name, lang)}
+                  containerClassName="relative w-full h-full flex items-end justify-center bg-transparent"
+                  className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] select-none"
+                />
+              </div>
+              <div className="mt-4 max-w-[460px] mx-auto lg:mx-0 flex items-center justify-between gap-4 text-xs text-white/60">
+                <span className="font-medium text-white/85">
+                  {t(COMPANY_INFO.founder.name, lang)}
+                </span>
+                <span className="text-[#34D399] font-medium shrink-0">
+                  {t(COMPANY_INFO.founder.role, lang)}
+                </span>
+              </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-8 space-y-10">
-              <div className="pb-10 border-b border-white/15">
+            <Reveal delay={0.08} className="lg:col-span-7 space-y-9">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-4">
+                  {isAr ? 'القيادة والتأسيس' : 'Founding Leadership'}
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12]">
+                  {isAr ? 'رؤية تأسيسية قائمة على الخبرة الوطنية.' : 'Built on Experience & Industrial Commitment.'}
+                </h2>
+              </div>
+
+              <div className="pt-8 border-t border-white/15">
                 <p className="text-xs text-[#34D399] font-medium mb-2">
                   {t(COMPANY_INFO.founder.role, lang)}
                 </p>
                 <h3 className="text-2xl sm:text-3xl font-bold text-white">
                   {t(COMPANY_INFO.founder.name, lang)}
                 </h3>
-                <p className="mt-4 text-[15.5px] text-white/75 leading-[1.8] max-w-3xl">
+                <p className="mt-4 text-[15.5px] text-white/75 leading-[1.8] max-w-2xl">
                   {t(COMPANY_INFO.founder.bio, lang)}
                 </p>
               </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div>
-                  <p className="text-xs text-[#34D399] font-medium mb-1">
-                    {t(COMPANY_INFO.ceo.role, lang)}
-                  </p>
-                  <h3 className="text-xl font-semibold text-white">
-                    {t(COMPANY_INFO.ceo.name, lang)}
-                  </h3>
-                </div>
-                <a
-                  href={buildHash({ page: 'manufacturing' })}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate({ page: 'manufacturing' });
-                  }}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] hover:text-white transition-colors"
-                >
-                  <span>{isAr ? 'استكشف مصنع الخرج' : 'Tour Al-Kharj Operations'}</span>
-                  <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-                </a>
+      {/* Chief Executive Officer */}
+      <section className="bg-[#F7F8F5] border-b border-[#101814]/10 py-20 lg:py-28 editorial-grid-bg">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Executive Biography & Strategic Pillars */}
+            <Reveal className="lg:col-span-7 order-2 lg:order-1 space-y-8">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-3">
+                  {isAr ? 'القيادة التنفيذية' : 'Executive Leadership'}
+                </p>
+                <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-bold tracking-tight text-[#101814] leading-[1.08]">
+                  {t(COMPANY_INFO.ceo.name, lang)}
+                </h2>
+                <p className="mt-2.5 text-sm font-medium text-[#064E3B] flex flex-wrap items-center gap-2">
+                  <span>{t(COMPANY_INFO.ceo.role, lang)}</span>
+                  <span aria-hidden="true" className="text-[#101814]/25">
+                    ·
+                  </span>
+                  <span className="text-[#5D6A62] font-normal">
+                    {isAr ? 'شركة الأنابيب الخضراء' : 'Green Pipes Company'}
+                  </span>
+                </p>
+              </div>
+
+              <p className="text-[16px] text-[#435048] leading-[1.8] max-w-2xl">
+                {t(COMPANY_INFO.ceo.bio, lang)}
+              </p>
+            </Reveal>
+
+            {/* Studio Executive Portrait */}
+            <Reveal delay={0.08} className="lg:col-span-5 order-1 lg:order-2">
+              <div className="relative overflow-hidden border border-[#101814]/15 bg-[#142023] aspect-[4/4.6] max-w-[460px] mx-auto lg:ms-auto lg:me-0 shadow-[0_28px_64px_-28px_rgba(16,24,20,0.42)]">
+                <SafeImage
+                  src="/assets/aistudio/Abdullah_Mohammad_Alhussain_____________________c4b094d4.jpg"
+                  alt={t(COMPANY_INFO.ceo.name, lang)}
+                  containerClassName="w-full h-full bg-[#142023]"
+                  className="w-full h-full object-cover object-top select-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0C1417]/50 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 border border-white/12 m-2.5"
+                />
+              </div>
+              <div className="mt-4 max-w-[460px] mx-auto lg:ms-auto lg:me-0 flex items-center justify-between gap-4 text-xs text-[#5D6A62]">
+                <span className="font-semibold text-[#101814]">
+                  {t(COMPANY_INFO.ceo.name, lang)}
+                </span>
+                <span className="text-[#064E3B] font-semibold shrink-0">
+                  {t(COMPANY_INFO.ceo.role, lang)}
+                </span>
               </div>
             </Reveal>
           </div>

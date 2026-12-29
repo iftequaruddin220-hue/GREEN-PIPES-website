@@ -30,8 +30,15 @@ export const COMPANY_INFO = {
     },
   },
   ceo: {
-    name: { en: 'Abdullah Al-Hussain', ar: 'عبدالله الحسين' },
+    name: {
+      en: 'Abdullah Mohammed Al-Hussain',
+      ar: 'عبدالله محمد الحسين',
+    },
     role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
+    bio: {
+      en: 'Leading Green Pipes Company’s operational execution and industrial growth across its Riyadh headquarters and 20,000 m² Al-Kharj manufacturing facility — advancing thermoplastic piping production, SASO and WRAS compliance, and dependable supply for residential, commercial, and infrastructure projects throughout the Kingdom.',
+      ar: 'يقود المسيرة التشغيلية والنمو الصناعي لشركة ومصنع الأنابيب الخضراء انطلاقاً من المقر الرئيسي بالرياض والمنشأة الصناعية بالخرج بمساحة 20,000 م² — مع التركيز على تطوير إنتاج أنظمة الأنابيب الحرارية، والالتزام باعتمادات SASO وWRAS، وضمان الإمداد الموثوق للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة.',
+    },
   },
   headOffice: {
     label: { en: 'Head Office — Riyadh', ar: 'المقر الرئيسي — الرياض' },
