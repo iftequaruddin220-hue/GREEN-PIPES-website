@@ -20,19 +20,22 @@ export const COMPANY_INFO = {
   },
   founder: {
     name: {
-      en: 'Sheikh Mohammed bin Abdullah Al-Hussain',
-      ar: 'الشيخ محمد بن عبدالله الحسين',
+      en: 'Mohammed bin Abdullah Al-Hussain',
+      ar: 'محمد بن عبدالله الحسين',
     },
-    role: { en: 'Founder', ar: 'المؤسس' },
+    role: {
+      en: 'Founder and Chairman of the Company',
+      ar: 'المؤسس ورئيس مجلس الإدارة',
+    },
     bio: {
-      en: 'Trained technically at the Royal Institute and bringing a 27-year career in the government sector at the Ministry of Information, Sheikh Mohammed established Green Pipes following extensive entrepreneurial leadership across major government projects and commercial agencies in the Kingdom of Saudi Arabia.',
+      en: 'Trained technically at the Royal Institute and bringing a 27-year career in the government sector at the Ministry of Information, Mohammed established Green Pipes following extensive entrepreneurial leadership across major government projects and commercial agencies in the Kingdom of Saudi Arabia.',
       ar: 'تأهل تقنياً في المعهد الملكي ويمتلك مسيرة مهنية تمتد لـ 27 عاماً في القطاع الحكومي بوزارة الإعلام، قبل أن يؤسس شركة ومصنع الأنابيب الخضراء امتداداً لخبرته الريادية في تنفيذ المشاريع الحكومية الكبرى والوكالات التجارية داخل المملكة العربية السعودية.',
     },
   },
   ceo: {
     name: {
-      en: 'Abdullah Mohammed Al-Hussain',
-      ar: 'عبدالله محمد الحسين',
+      en: 'Abdullah bin Mohammed Al-Hussain',
+      ar: 'عبدالله بن محمد الحسين',
     },
     role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
     bio: {
@@ -40,6 +43,41 @@ export const COMPANY_INFO = {
       ar: 'يقود المسيرة التشغيلية والنمو الصناعي لشركة ومصنع الأنابيب الخضراء انطلاقاً من المقر الرئيسي بالرياض والمنشأة الصناعية بالخرج بمساحة 20,000 م² — مع التركيز على تطوير إنتاج أنظمة الأنابيب الحرارية، والالتزام باعتمادات SASO وWRAS، وضمان الإمداد الموثوق للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة.',
     },
   },
+  boardOfDirectors: [
+    {
+      id: 'director-1',
+      name: { en: 'Ibrahim bin Mohammed Al-Hussain', ar: 'ابراهيم بن محمد الحسين' },
+      role: { en: 'Board Member', ar: 'عضو مجلس الإدارة' },
+      image: '/assets/aistudio/_______________2ab374e2.jpg',
+      alt: {
+        en: 'Ibrahim bin Mohammed Al-Hussain — Board Member',
+        ar: 'ابراهيم بن محمد الحسين — عضو مجلس الإدارة',
+      },
+      objectPosition: 'object-top',
+    },
+    {
+      id: 'director-2',
+      name: { en: 'Ibrahim Al-Hudhaif', ar: 'ابراهيم الحضيف' },
+      role: { en: 'Board Member', ar: 'عضو مجلس الإدارة' },
+      image: '/assets/aistudio/_______________965d89dc.jpeg',
+      alt: {
+        en: 'Ibrahim Al-Hudhaif — Board Member',
+        ar: 'ابراهيم الحضيف — عضو مجلس الإدارة',
+      },
+      objectPosition: 'object-[50%_14%]',
+    },
+    {
+      id: 'director-3',
+      name: { en: 'Mohamed Abu Haider', ar: 'محمد ابوحيدر' },
+      role: { en: 'Board Member', ar: 'عضو مجلس الإدارة' },
+      image: '/assets/aistudio/Mohamed_I._Haider_____________11dd9de1.png',
+      alt: {
+        en: 'Mohamed Abu Haider — Board Member',
+        ar: 'محمد ابوحيدر — عضو مجلس الإدارة',
+      },
+      objectPosition: 'object-top',
+    },
+  ],
   headOffice: {
     label: { en: 'Head Office — Riyadh', ar: 'المقر الرئيسي — الرياض' },
     address: {
@@ -64,6 +102,50 @@ export const COMPANY_INFO = {
   email: 'sales@greenpipes.com.sa',
   website: 'https://greenpipes.com.sa',
 };
+
+export const FACTORY_GALLERY: {
+  id: string;
+  src: string;
+  caption: LocalizedText;
+  objectPosition?: string;
+}[] = [
+  {
+    id: 'factory-signage',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.10_PM_bd48673e.jpeg',
+    caption: {
+      en: 'Green Pipes Factory — Main Signage Façade, Al-Kharj',
+      ar: 'مصنع الأنابيب الخضراء — الواجهة الرئيسية بالخرج',
+    },
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'factory-front',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.11_PM__1__7cffe121.jpeg',
+    caption: {
+      en: 'Main Elevation & Administration Entrance Canopy',
+      ar: 'الواجهة الأمامية ومدخل الإدارة',
+    },
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'factory-corner',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.11_PM_4778efb0.jpeg',
+    caption: {
+      en: 'Industrial Complex Wing & Production Hall',
+      ar: 'جناح المجمع الصناعي وصالة الإنتاج',
+    },
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'factory-gate',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.10_PM__1__49b5114a.jpeg',
+    caption: {
+      en: 'Secured Facility Gate & Perimeter Access',
+      ar: 'بوابة المنشأة والمدخل الخارجي بالخرج',
+    },
+    objectPosition: 'object-[38%_46%]',
+  },
+];
 
 export const NAV_ITEMS: { id: PageId; label: LocalizedText }[] = [
   { id: 'home', label: { en: 'Home', ar: 'الرئيسية' } },

@@ -14,7 +14,6 @@ import { buildHash } from '../utils/router';
 import { CatalogueDetailModal } from '../components/CatalogueDetailModal';
 import { ChapterNav } from '../components/ChapterNav';
 import { DetailGallerySection } from '../components/DetailGallerySection';
-import { FinalCta } from '../components/FinalCta';
 import { InlineQuoteBuilder } from '../components/InlineQuoteBuilder';
 import { LivePipeHero3D } from '../components/LivePipeHero3D';
 import { ProductFamilyShowcase } from '../components/ProductFamilyShowcase';
@@ -168,8 +167,8 @@ export function HomePage({
                 <div className="mt-6 space-y-4 text-[15.5px] text-white/75 leading-[1.7] max-w-xl">
                   <p>
                     {isAr
-                      ? 'تأسست شركة ومصنع الأنابيب الخضراء على يد الشيخ محمد بن عبدالله الحسين، وتجمع بين خبرة تمتد لأكثر من 30 عاماً ومنشأة تصنيع متكاملة في المنطقة الصناعية بالخرج على مساحة 20,000 متر مربع.'
-                      : 'Founded by Sheikh Mohammed bin Abdullah Al-Hussain, Green Pipes combines over 30 years of industry experience with a 20,000 m² manufacturing facility in Al-Kharj Industrial Area.'}
+                      ? 'تأسست شركة ومصنع الأنابيب الخضراء على يد محمد بن عبدالله الحسين، وتجمع بين خبرة تمتد لأكثر من 30 عاماً ومنشأة تصنيع متكاملة في المنطقة الصناعية بالخرج على مساحة 20,000 متر مربع.'
+                      : 'Founded by Mohammed bin Abdullah Al-Hussain, Green Pipes combines over 30 years of industry experience with a 20,000 m² manufacturing facility in Al-Kharj Industrial Area.'}
                   </p>
                   <p>
                     {isAr
@@ -324,9 +323,6 @@ export function HomePage({
 
       {/* 15-YEAR COMPREHENSIVE WARRANTY & OFFICIAL PDF CREDENTIALS SHOWCASE */}
       <WarrantyGuaranteeBand lang={lang} onNavigate={onNavigate} />
-
-      {/* FINAL CTA */}
-      <FinalCta lang={lang} onNavigate={onNavigate} />
 
       {/* SHARED CATALOGUE DETAIL DRAWER */}
       <CatalogueDetailModal

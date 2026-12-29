@@ -2,7 +2,6 @@ import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
 import { Language, RouteState } from '../types/site';
 import { CatalogueCredentialsStrip } from '../components/CatalogueCredentialsStrip';
 import { CatalogueWarrantySection } from '../components/CatalogueWarrantySection';
-import { FinalCta } from '../components/FinalCta';
 import { ProductCatalogue } from '../components/ProductCatalogue';
 import { TestingSupervisionSection } from '../components/TestingSupervisionSection';
 
@@ -36,8 +35,6 @@ export function ProductsPage({
       <CatalogueWarrantySection lang={lang} onNavigate={onNavigate} />
 
       <CatalogueCredentialsStrip lang={lang} />
-
-      <FinalCta lang={lang} onNavigate={onNavigate} />
     </div>
   );
 }

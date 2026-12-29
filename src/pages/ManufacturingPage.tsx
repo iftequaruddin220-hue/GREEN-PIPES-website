@@ -4,7 +4,6 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, MANUFACTURING_STEPS, PRESSURE_TEST_STAGES, t } from '../data/content';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
-import { FinalCta } from '../components/FinalCta';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -203,8 +202,6 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
           </div>
         </div>
       </section>
-
-      <FinalCta lang={lang} onNavigate={onNavigate} />
     </div>
   );
 }

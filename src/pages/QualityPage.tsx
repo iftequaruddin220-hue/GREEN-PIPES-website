@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import { CERTIFICATIONS, PRESSURE_TEST_STAGES, t } from '../data/content';
 import { Language, RouteState } from '../types/site';
-import { FinalCta } from '../components/FinalCta';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -190,8 +189,6 @@ export function QualityPage({ lang, onNavigate }: QualityPageProps) {
           </div>
         </div>
       </section>
-
-      <FinalCta lang={lang} onNavigate={onNavigate} />
     </div>
   );
 }
