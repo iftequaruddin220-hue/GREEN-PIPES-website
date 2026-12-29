@@ -168,30 +168,30 @@ export function ProductCatalogue({
   return (
     <section
       id="complete-catalogue"
-      className="bg-[#EEEFE9]/65 border-t border-[#101814]/12 py-16 lg:py-24 scroll-mt-[72px]"
+      className="bg-[#F7F8F5] pt-12 pb-16 lg:pt-16 lg:pb-24 scroll-mt-[72px]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        {/* A. Section Introduction + Architectural Stats Strip */}
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
-          <div className="max-w-2xl">
+        {/* Unified Products Hero + Architectural Stats Strip */}
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 mb-8 border-b border-[#101814]/10">
+          <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-3">
-              {isAr ? 'مجموعة المنتجات الكاملة' : 'Complete Product Range'}
+              {isAr ? 'المنتجات والأنظمة الفنية' : 'Technical Product Portfolio'}
             </p>
-            <h2 className="text-[clamp(1.95rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-tight text-[#101814]">
+            <h1 className="text-[clamp(2.15rem,4.1vw,3.45rem)] font-bold leading-[1.06] tracking-tight text-[#101814]">
               {isAr
-                ? 'استكشف مجموعة منتجاتنا الكاملة.'
-                : 'Explore Our Complete Product Range.'}
-            </h2>
-            <p className="mt-3 text-[15.5px] text-[#435048] leading-relaxed">
+                ? 'أنظمة أنابيب ووصلات معتمدة لمشاريع المياه والبنية التحتية.'
+                : 'Engineered Thermoplastic Piping Systems.'}
+            </h1>
+            <p className="mt-4 text-[15.5px] sm:text-base text-[#435048] leading-relaxed max-w-2xl">
               {isAr
-                ? 'مُنظّمة حسب مجموعات المنتجات لتصفّح أسرع: افتح أي مجموعة لاستعراض جميع المقاسات ورموز المنتجات وإضافتها مباشرة إلى طلب التسعير.'
-                : 'Organized by product family for faster engineering review. Open any family to inspect all available sizes and product codes, then request a project quotation.'}
+                ? 'مصنّعة في منشأة الخرج وفق معايير SASO وWRAS وISO، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف وإعداد طلب التسعير.'
+                : 'Manufactured at our Al-Kharj facility to SASO, WRAS, and European standards — organized by product family for faster engineering review and project quotation requests.'}
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
             {/* Compact KPI Strip derived dynamically from real data */}
-            <dl className="grid grid-cols-3 bg-white border border-[#101814]/12 divide-x rtl:divide-x-reverse divide-[#101814]/10">
+            <dl className="grid grid-cols-3 bg-white border border-[#101814]/12 divide-x rtl:divide-x-reverse divide-[#101814]/10 shadow-[0_10px_28px_-20px_rgba(16,24,20,0.22)]">
               <div className="px-4 py-3 text-center">
                 <dt className="text-[10.5px] font-medium text-[#5D6A62] whitespace-nowrap">
                   {isAr ? 'المجموعات' : 'Families'}

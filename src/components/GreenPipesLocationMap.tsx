@@ -13,6 +13,7 @@ const FACILITY_CONFIG: Record<
   FacilityKey,
   {
     query: string;
+    embedQuery: string;
     zoom: number;
     title: { en: string; ar: string };
     address: { en: string; ar: string };
@@ -20,8 +21,9 @@ const FACILITY_CONFIG: Record<
   }
 > = {
   hq: {
-    query: 'Al-Rayyan District, Eastern Ring Branch Road, Exit 13, Riyadh, Saudi Arabia',
-    zoom: 14,
+    query: 'Green Pipes Company, Riyadh, Saudi Arabia',
+    embedQuery: 'Green Pipes Company, Riyadh, Saudi Arabia',
+    zoom: 16,
     title: {
       en: 'Riyadh Head Office',
       ar: 'المقر الرئيسي — الرياض',
@@ -29,28 +31,28 @@ const FACILITY_CONFIG: Record<
     address: COMPANY_INFO.headOffice.address,
   },
   plant: {
-    query: 'Al-Kharj Industrial Area, Riyadh Region, Saudi Arabia',
-    zoom: 13,
+    query: 'Green Pipes Manufacturing Company, W7Q8+M4Q, Al-Kharj, Saudi Arabia',
+    embedQuery: 'Green Pipes Factory, Al-Kharj, Saudi Arabia',
+    zoom: 16,
     title: {
       en: 'Al-Kharj Manufacturing Plant',
       ar: 'مصنع الأنابيب الخضراء — الخرج',
     },
     address: COMPANY_INFO.factory.address,
     meta: {
-      en: 'Facility Area: 20,000 m²',
-      ar: 'المساحة الصناعية: 20,000 م²',
+      en: 'Facility Area: 20,000 m² · W7Q8+M4Q',
+      ar: 'المساحة الصناعية: 20,000 م² · W7Q8+M4Q',
     },
   },
 };
 
 function buildEmbedUrl(facility: FacilityKey, lang: Language): string {
-  const { query, zoom } = FACILITY_CONFIG[facility];
+  const { embedQuery, zoom } = FACILITY_CONFIG[facility];
   const params = new URLSearchParams({
-    q: query,
+    q: embedQuery,
     t: 'm',
     z: String(zoom),
     ie: 'UTF8',
-    iwloc: '',
     output: 'embed',
     hl: lang,
   });
