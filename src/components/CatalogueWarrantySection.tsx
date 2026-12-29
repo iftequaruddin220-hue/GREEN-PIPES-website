@@ -51,37 +51,40 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
   return (
     <section className="bg-[#101814] text-white py-16 lg:py-24 dark-grid-bg">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <Reveal className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#34D399]">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>{isAr ? 'ضمان شامل لمدة 15 عاماً' : 'Written Warranty Coverage'}</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <Reveal className="lg:col-span-5 flex flex-col items-start gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 w-full">
+              <div className="bg-white p-3 border border-white/20 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.55)] shrink-0 w-[112px] h-[112px] sm:w-[126px] sm:h-[126px] flex items-center justify-center">
+                <SafeImage
+                  src={CATALOGUE_BADGES.warranty15}
+                  alt={
+                    isAr
+                      ? 'ضمان شامل لمدة 15 عاماً من الأنابيب الخضراء'
+                      : '15-Year Comprehensive Warranty Mark'
+                  }
+                  containerClassName="w-full h-full bg-white flex items-center justify-center"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="space-y-2.5 min-w-0">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#34D399]">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>{isAr ? 'ضمان شامل لمدة 15 عاماً' : 'Written Warranty Coverage'}</span>
+                </div>
+                <h2 className="text-[clamp(1.75rem,3vw,2.45rem)] font-bold text-white leading-[1.1] tracking-tight">
+                  {isAr ? 'الضمان الشامل لمدة 15 عاماً.' : '15-Year Comprehensive Warranty.'}
+                </h2>
+              </div>
             </div>
 
-            <div className="bg-white p-5 sm:p-6 inline-flex items-center justify-center border border-white/20 max-w-[260px]">
-              <SafeImage
-                src={CATALOGUE_BADGES.warranty15}
-                alt={
-                  isAr
-                    ? 'ضمان شامل لمدة 15 عاماً من الأنابيب الخضراء'
-                    : '15-Year Comprehensive Warranty Mark'
-                }
-                containerClassName="w-[210px] h-[170px] bg-white flex items-center justify-center"
-                className="w-full h-full object-contain"
-              />
-            </div>
-
-            <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-bold text-white leading-[1.12]">
-              {isAr ? 'الضمان الشامل لمدة 15 عاماً.' : '15-Year Comprehensive Warranty.'}
-            </h2>
-
-            <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed max-w-xl">
               {isAr
                 ? 'يشمل الضمان الكشف وفك البلاط وتوريد المنتجات وتركيبها دون أن يتحمل العميل أي مبالغ مالية ضمن شروط الضمان الشامل المعتمدة.'
                 : 'Covers inspection, tile removal, product supply, and product installation with no financial charges to the customer under the described comprehensive warranty conditions.'}
             </p>
 
-            <div className="p-4 bg-white/5 border border-[#10B981]/35 flex items-start gap-3 text-xs sm:text-[13px] text-white/85 leading-relaxed">
+            <div className="w-full p-4 bg-white/[0.04] border border-white/12 border-s-2 border-s-[#10B981] flex items-start gap-3 text-xs sm:text-[13px] text-white/85 leading-relaxed">
               <Info className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
               <p>
                 {isAr
@@ -90,7 +93,7 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-1 flex flex-wrap items-center gap-4">
               <a
                 href={buildHash({
                   page: 'contact',
@@ -113,22 +116,22 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
             </div>
           </Reveal>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
             {benefits.map((item, idx) => (
               <Reveal
                 key={item.num}
                 delay={idx * 0.05}
-                className="p-6 border border-white/15 bg-white/[0.03] flex flex-col justify-between min-h-[168px]"
+                className="p-6 border border-white/15 bg-white/[0.03] hover:border-[#34D399]/40 transition-colors flex flex-col justify-start min-h-[178px] h-full"
               >
                 <span
                   dir="ltr"
-                  className="text-xs font-mono text-[#34D399] font-tabular inline-block mb-4"
+                  className="text-xs font-mono font-semibold text-[#34D399] font-tabular inline-block mb-5"
                 >
                   {item.num}
                 </span>
                 <div>
-                  <h3 className="text-lg font-bold text-white">{item.title[lang]}</h3>
-                  <p className="mt-2 text-sm text-white/70 leading-relaxed">{item.desc[lang]}</p>
+                  <h3 className="text-lg font-bold text-white leading-snug">{item.title[lang]}</h3>
+                  <p className="mt-2.5 text-sm text-white/70 leading-relaxed">{item.desc[lang]}</p>
                 </div>
               </Reveal>
             ))}

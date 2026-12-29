@@ -42,13 +42,6 @@ export default function App() {
   const [quoteItems, setQuoteItems] = useState<QuoteCartEntry[]>(() =>
     loadQuoteCart(CATALOGUE_ITEMS)
   );
-  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
-
-  useEffect(() => {
-    const onQuotaExceeded = () => setGmpQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
-    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
-  }, []);
 
   useEffect(() => {
     saveQuoteCart(quoteItems);
@@ -170,26 +163,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#F7F8F5] text-[#101814]">
-        {gmpQuotaExceeded && (
-          <div
-            role="alert"
-            className="sticky top-0 z-50 bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs sm:text-sm flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center"
-          >
-            <span>
-              {lang === 'ar'
-                ? 'تم تجاوز الحصة المؤقتة لخرائط Google في هذه المعاينة.'
-                : 'The preview Google Maps key has reached its quota limit or encountered an authorization error.'}
-            </span>
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline hover:text-amber-900"
-            >
-              {lang === 'ar' ? 'كيفية حل المشكلة' : 'Learn how to resolve'}
-            </a>
-          </div>
-        )}
         <ScrollProgress />
         <Navbar
           currentPage={route.page}
