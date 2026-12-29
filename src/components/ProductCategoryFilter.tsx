@@ -28,91 +28,99 @@ export function ProductCategoryFilter({
   const isAr = lang === 'ar';
 
   return (
-    <div
-      role="tablist"
-      aria-label={isAr ? 'أقسام المنتجات' : 'Product Categories'}
-      className="flex flex-wrap items-center gap-2"
-    >
-      <button
-        type="button"
-        role="tab"
-        aria-selected={selectedCategory === 'all'}
-        onClick={() => onSelectCategory('all')}
-        title={
-          totalSkuCount !== undefined
-            ? isAr
-              ? `${totalCount} مجموعة منتجات · ${totalSkuCount} صنف`
-              : `${totalCount} product families · ${totalSkuCount} SKUs`
-            : undefined
-        }
-        className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-[13px] font-semibold border transition-colors whitespace-nowrap ${
-          selectedCategory === 'all'
-            ? 'bg-[#064E3B] text-white border-[#064E3B]'
-            : 'bg-[#F7F8F5] text-[#435048] border-[#101814]/15 hover:border-[#064E3B] hover:text-[#101814]'
-        }`}
+    <div className="border-b border-[#101814]/12 overflow-x-auto no-scrollbar">
+      <div
+        role="tablist"
+        aria-label={isAr ? 'أقسام المنتجات' : 'Product Categories'}
+        className="flex items-center gap-6 sm:gap-7 min-w-max"
       >
-        <span>{isAr ? 'جميع المنتجات' : 'All Products'}</span>
-        <span
-          className={`text-[11px] font-mono font-tabular px-1.5 py-0.5 ${
+        <button
+          type="button"
+          role="tab"
+          aria-selected={selectedCategory === 'all'}
+          onClick={() => onSelectCategory('all')}
+          title={
+            totalSkuCount !== undefined
+              ? isAr
+                ? `${totalCount} مجموعة منتجات · ${totalSkuCount} صنف`
+                : `${totalCount} product families · ${totalSkuCount} SKUs`
+              : undefined
+          }
+          className={`relative pb-3.5 pt-1 inline-flex items-baseline gap-2 text-[13.5px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] focus-visible:ring-offset-2 ${
             selectedCategory === 'all'
-              ? 'bg-white/15 text-white'
-              : 'bg-[#101814]/8 text-[#5D6A62]'
+              ? 'font-bold text-[#101814]'
+              : 'font-medium text-[#5D6A62] hover:text-[#101814]'
           }`}
         >
-          {totalCount}
-        </span>
-      </button>
-
-      {CATALOGUE_CATEGORIES.map((category) => {
-        const active = selectedCategory === category.id;
-        const isUv = category.id === 'uv-resistant';
-        const isCustom = category.id === 'custom-manifolds';
-        const count = counts[category.id];
-        const skuCount = skuCounts?.[category.id];
-
-        return (
-          <button
-            key={category.id}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => onSelectCategory(category.id)}
-            title={
-              !isCustom && skuCount !== undefined
-                ? isAr
-                  ? `${count} مجموعة منتجات · ${skuCount} صنف`
-                  : `${count} product families · ${skuCount} SKUs`
-                : undefined
-            }
-            className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-[13px] font-semibold border transition-colors whitespace-nowrap ${
-              active
-                ? isUv
-                  ? 'bg-[#101814] text-white border-[#101814]'
-                  : 'bg-[#064E3B] text-white border-[#064E3B]'
-                : isUv
-                ? 'bg-[#101814]/5 text-[#101814] border-[#101814]/25 hover:bg-[#101814]/10'
-                : 'bg-[#F7F8F5] text-[#435048] border-[#101814]/15 hover:border-[#064E3B] hover:text-[#101814]'
+          <span>{isAr ? 'جميع المنتجات' : 'All Products'}</span>
+          <span
+            className={`text-[11px] font-mono font-tabular ${
+              selectedCategory === 'all' ? 'text-[#064E3B] font-semibold' : 'text-[#5D6A62]/75'
             }`}
           >
-            {isUv && (
-              <span
-                aria-hidden="true"
-                className={`w-2 h-2 shrink-0 ${active ? 'bg-[#34D399]' : 'bg-[#101814]'}`}
-              />
-            )}
-            <span>{t(category.shortLabel, lang)}</span>
-            {!isCustom && (
-              <span
-                className={`text-[11px] font-mono font-tabular px-1.5 py-0.5 ${
-                  active ? 'bg-white/15 text-white' : 'bg-[#101814]/8 text-[#5D6A62]'
-                }`}
-              >
-                {count}
-              </span>
-            )}
-          </button>
-        );
-      })}
+            {totalCount}
+          </span>
+          {selectedCategory === 'all' && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 -bottom-px h-[2px] bg-[#064E3B]"
+            />
+          )}
+        </button>
+
+        {CATALOGUE_CATEGORIES.map((category) => {
+          const active = selectedCategory === category.id;
+          const isUv = category.id === 'uv-resistant';
+          const isCustom = category.id === 'custom-manifolds';
+          const count = counts[category.id];
+          const skuCount = skuCounts?.[category.id];
+
+          return (
+            <button
+              key={category.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onSelectCategory(category.id)}
+              title={
+                !isCustom && skuCount !== undefined
+                  ? isAr
+                    ? `${count} مجموعة منتجات · ${skuCount} صنف`
+                    : `${count} product families · ${skuCount} SKUs`
+                  : undefined
+              }
+              className={`relative pb-3.5 pt-1 inline-flex items-baseline gap-2 text-[13.5px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] focus-visible:ring-offset-2 ${
+                active
+                  ? 'font-bold text-[#101814]'
+                  : 'font-medium text-[#5D6A62] hover:text-[#101814]'
+              }`}
+            >
+              <span>{t(category.shortLabel, lang)}</span>
+              {!isCustom && (
+                <span
+                  className={`text-[11px] font-mono font-tabular ${
+                    active
+                      ? isUv
+                        ? 'text-[#101814] font-semibold'
+                        : 'text-[#064E3B] font-semibold'
+                      : 'text-[#5D6A62]/75'
+                  }`}
+                >
+                  {count}
+                </span>
+              )}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-px h-[2px] ${
+                    isUv ? 'bg-[#101814]' : 'bg-[#064E3B]'
+                  }`}
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -168,76 +168,81 @@ export function ProductCatalogue({
   return (
     <section
       id="complete-catalogue"
-      className="bg-[#F7F8F5] pt-12 pb-16 lg:pt-16 lg:pb-24 scroll-mt-[72px]"
+      className="bg-[#F7F8F5] scroll-mt-[72px]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Unified Products Hero + Architectural Stats Strip */}
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 mb-8 border-b border-[#101814]/10">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-3">
-              {isAr ? 'المنتجات والأنظمة الفنية' : 'Technical Product Portfolio'}
-            </p>
-            <h1 className="text-[clamp(2.15rem,4.1vw,3.45rem)] font-bold leading-[1.06] tracking-tight text-[#101814]">
-              {isAr
-                ? 'أنظمة أنابيب ووصلات معتمدة لمشاريع المياه والبنية التحتية.'
-                : 'Engineered Thermoplastic Piping Systems.'}
-            </h1>
-            <p className="mt-4 text-[15.5px] sm:text-base text-[#435048] leading-relaxed max-w-2xl">
-              {isAr
-                ? 'مصنّعة في منشأة الخرج وفق معايير SASO وWRAS وISO، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف وإعداد طلب التسعير.'
-                : 'Manufactured at our Al-Kharj facility to SASO, WRAS, and European standards — organized by product family for faster engineering review and project quotation requests.'}
-            </p>
-          </div>
+      {/* Editorial Hero Header with Subtle Architectural Grid */}
+      <div className="editorial-grid-bg border-b border-[#101814]/8">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-9 lg:pt-14 lg:pb-11">
+          <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-wide text-[#064E3B] mb-2.5">
+                {isAr ? 'المنتجات والأنظمة الفنية' : 'Technical Product Portfolio'}
+              </p>
+              <h1 className="text-[clamp(2.1rem,3.85vw,3.35rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#101814]">
+                {isAr
+                  ? 'أنظمة أنابيب ووصلات معتمدة لمشاريع المياه والبنية التحتية.'
+                  : 'Engineered Thermoplastic Piping Systems.'}
+              </h1>
+              <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#435048] leading-relaxed max-w-2xl">
+                {isAr
+                  ? 'مصنّعة في منشأة الخرج وفق معايير SASO وWRAS وISO، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف وإعداد طلب التسعير.'
+                  : 'Manufactured at our Al-Kharj facility to SASO, WRAS, and European standards — organized by product family for rapid specification review and quotation requests.'}
+              </p>
+            </div>
 
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            {/* Compact KPI Strip derived dynamically from real data */}
-            <dl className="grid grid-cols-3 bg-white border border-[#101814]/12 divide-x rtl:divide-x-reverse divide-[#101814]/10 shadow-[0_10px_28px_-20px_rgba(16,24,20,0.22)]">
-              <div className="px-4 py-3 text-center">
-                <dt className="text-[10.5px] font-medium text-[#5D6A62] whitespace-nowrap">
-                  {isAr ? 'المجموعات' : 'Families'}
-                </dt>
-                <dd className="mt-0.5 text-lg font-bold text-[#064E3B] font-tabular">
-                  {allFamilies.length}
-                </dd>
-              </div>
-              <div className="px-4 py-3 text-center">
-                <dt className="text-[10.5px] font-medium text-[#5D6A62] whitespace-nowrap">
-                  {isAr ? 'الأصناف' : 'SKUs'}
-                </dt>
-                <dd className="mt-0.5 text-lg font-bold text-[#101814] font-tabular">
-                  {CATALOGUE_ITEMS.length}
-                </dd>
-              </div>
-              <div className="px-4 py-3 text-center">
-                <dt className="text-[10.5px] font-medium text-[#5D6A62] whitespace-nowrap">
-                  {isAr ? 'الأقسام' : 'Lines'}
-                </dt>
-                <dd className="mt-0.5 text-lg font-bold text-[#101814] font-tabular">
-                  {standardLineCount}
-                </dd>
-              </div>
-            </dl>
+            <div className="flex flex-col sm:flex-row lg:items-end gap-6 lg:gap-8 shrink-0">
+              {/* Unboxed Architectural Hairline Stats Ledger */}
+              <dl className="flex items-stretch divide-x rtl:divide-x-reverse divide-[#101814]/15">
+                <div className="pe-5 sm:pe-6">
+                  <dd className="text-[28px] sm:text-[32px] font-bold leading-none tracking-tight text-[#064E3B] font-tabular">
+                    {allFamilies.length}
+                  </dd>
+                  <dt className="mt-1.5 text-[11.5px] font-medium text-[#5D6A62] whitespace-nowrap">
+                    {isAr ? 'مجموعة منتجات' : 'Product Families'}
+                  </dt>
+                </div>
+                <div className="px-5 sm:px-6">
+                  <dd className="text-[28px] sm:text-[32px] font-bold leading-none tracking-tight text-[#101814] font-tabular">
+                    {CATALOGUE_ITEMS.length}
+                  </dd>
+                  <dt className="mt-1.5 text-[11.5px] font-medium text-[#5D6A62] whitespace-nowrap">
+                    {isAr ? 'مواصفة وصنف' : 'Total SKUs'}
+                  </dt>
+                </div>
+                <div className="ps-5 sm:ps-6">
+                  <dd className="text-[28px] sm:text-[32px] font-bold leading-none tracking-tight text-[#101814] font-tabular">
+                    {standardLineCount}
+                  </dd>
+                  <dt className="mt-1.5 text-[11.5px] font-medium text-[#5D6A62] whitespace-nowrap">
+                    {isAr ? 'خطوط إنتاج' : 'Product Lines'}
+                  </dt>
+                </div>
+              </dl>
 
-            {quoteItems.length > 0 && (
-              <button
-                type="button"
-                onClick={handleOpenQuotationForm}
-                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-              >
-                <ShoppingBag className="w-4 h-4 text-[#34D399]" />
-                <span>
-                  {isAr
-                    ? `متابعة التسعير (${quoteItems.length})`
-                    : `Review Quote (${quoteItems.length})`}
-                </span>
-                <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-              </button>
-            )}
-          </div>
-        </Reveal>
+              {quoteItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleOpenQuotationForm}
+                  className="inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
+                >
+                  <ShoppingBag className="w-4 h-4 text-[#34D399]" />
+                  <span>
+                    {isAr
+                      ? `متابعة التسعير (${quoteItems.length})`
+                      : `Review Quote (${quoteItems.length})`}
+                  </span>
+                  <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
+                </button>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
 
-        {/* B. Category Navigation (Family Counts) */}
-        <div className="mb-6">
+      {/* Main Product Catalogue Body */}
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-7 pb-16 lg:pt-8 lg:pb-24">
+        {/* B. Underline Category Navigation */}
+        <div className="mb-5">
           <ProductCategoryFilter
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
@@ -251,7 +256,7 @@ export function ProductCatalogue({
 
         {/* Category Context Summary */}
         {selectedCategoryMeta && !isCustomOnly && (
-          <div className="mb-6 px-5 py-3.5 bg-white border border-[#101814]/10 border-s-[3px] border-s-[#064E3B] text-xs sm:text-[13.5px]">
+          <div className="mb-5 py-2.5 px-4 bg-white border border-[#101814]/10 text-xs sm:text-[13.5px]">
             <p className="text-[#435048] leading-relaxed">
               {t(selectedCategoryMeta.description, lang)}
             </p>
@@ -264,8 +269,8 @@ export function ProductCatalogue({
           </div>
         ) : (
           <>
-            {/* C. Search, Size Filter, Sort & View Controls */}
-            <div className="mb-4 p-3 sm:p-4 bg-white border border-[#101814]/12">
+            {/* C. Unified Search, Size Filter, Sort & View Toolbar */}
+            <div className="mb-4">
               <ProductCatalogueSearch
                 searchQuery={searchQuery}
                 onSearchChange={handleSearchChange}
@@ -283,7 +288,7 @@ export function ProductCatalogue({
             </div>
 
             {/* Matching Families Summary Bar + Active Filter Chips */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[13px] text-[#5D6A62]">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[12.5px] text-[#5D6A62]">
               <p className="font-tabular">
                 {isAr ? (
                   <>
@@ -388,7 +393,7 @@ export function ProductCatalogue({
               <div className="bg-white border border-[#101814]/12 overflow-x-auto">
                 <table className="w-full text-start border-collapse min-w-[740px]">
                   <thead>
-                    <tr className="border-b border-[#101814]/15 bg-[#EEEFE9]/80 text-[11.5px] font-semibold text-[#435048]">
+                    <tr className="border-b border-[#101814]/12 bg-[#F2F4EF] text-[11.5px] font-semibold text-[#435048]">
                       <th className="py-3.5 px-4 text-start">
                         {isAr ? 'مجموعة المنتجات' : 'Product Family'}
                       </th>
@@ -409,7 +414,7 @@ export function ProductCatalogue({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#101814]/10 text-sm">
+                  <tbody className="divide-y divide-[#101814]/8 text-sm">
                     {shownFamilies.map((entry) => {
                       const { family, matchingVariantIds, matchedByVariantFilter } = entry;
                       const isUv = family.productRange === 'uv-resistant';
@@ -427,7 +432,7 @@ export function ProductCatalogue({
                           key={family.id}
                           className="hover:bg-[#F7F8F5] transition-colors"
                         >
-                          <td className="py-3 px-4">
+                          <td className="py-3.5 px-4">
                             <div className="flex items-center gap-3.5">
                               <button
                                 type="button"
@@ -437,20 +442,24 @@ export function ProductCatalogue({
                                     ? `معاينة ${family.familyName.ar}`
                                     : `View ${family.familyName.en} specifications`
                                 }
-                                className="w-12 h-12 shrink-0 bg-white border border-[#101814]/12 p-1 hover:border-[#064E3B] transition-colors flex items-center justify-center"
+                                className="w-12 h-12 shrink-0 bg-[#F7F8F5] border border-[#101814]/10 p-1.5 hover:border-[#064E3B] transition-colors flex items-center justify-center"
                               >
                                 <SafeImage
                                   src={family.imageSrc}
                                   alt={t(family.familyName, lang)}
-                                  containerClassName="w-full h-full bg-white flex items-center justify-center"
-                                  className="w-full h-full object-contain"
+                                  containerClassName="w-full h-full bg-transparent flex items-center justify-center"
+                                  className="w-full h-full object-contain mix-blend-multiply"
                                 />
                               </button>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <p className="font-semibold text-[#101814] leading-snug">
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedFamilyId(family.id)}
+                                    className="font-semibold text-[#101814] hover:text-[#064E3B] transition-colors leading-snug text-start"
+                                  >
                                     {isAr ? family.familyName.ar : family.familyName.en}
-                                  </p>
+                                  </button>
                                   {family.hasSourceNotes && (
                                     <Info
                                       className="w-3.5 h-3.5 text-amber-700 shrink-0"
@@ -462,51 +471,51 @@ export function ProductCatalogue({
                                   {isAr ? family.familyName.en : family.familyName.ar}
                                 </p>
                                 {matchedByVariantFilter && (
-                                  <span className="mt-1 inline-block px-1.5 py-0.5 bg-[#10B981]/15 text-[#064E3B] text-[10.5px] font-semibold">
+                                  <p className="mt-0.5 text-[11px] font-semibold text-[#064E3B]">
                                     {isAr
                                       ? `مطابق: ${matchingVariantIds.size} من ${family.variants.length}`
-                                      : `Matched: ${matchingVariantIds.size} of ${family.variants.length}`}
-                                  </span>
+                                      : `${matchingVariantIds.size} of ${family.variants.length} matched`}
+                                  </p>
                                 )}
                               </div>
                             </div>
                           </td>
-                          <td className="py-3 px-4">
-                            <div className="flex flex-col items-start gap-1">
+                          <td className="py-3.5 px-4">
+                            <div className="flex flex-col items-start gap-0.5">
                               <span
-                                className={`inline-block px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap ${
-                                  isUv
-                                    ? 'bg-[#101814] text-[#34D399]'
-                                    : 'bg-[#064E3B]/10 text-[#064E3B]'
+                                className={`text-[12px] font-semibold whitespace-nowrap ${
+                                  isUv ? 'text-[#101814]' : 'text-[#064E3B]'
                                 }`}
                               >
                                 {isUv
                                   ? isAr
-                                    ? 'مقاوم للأشعة'
+                                    ? 'مقاوم للأشعة UV'
                                     : 'UV-Resistant'
                                   : isAr
                                   ? 'قياسي'
                                   : 'Standard'}
                               </span>
-                              <span className="text-xs text-[#5D6A62]">
-                                {t(catMeta.shortLabel, lang)}
-                              </span>
+                              {(!isUv || family.categoryId !== 'uv-resistant') && (
+                                <span className="text-xs text-[#5D6A62]">
+                                  {t(catMeta.shortLabel, lang)}
+                                </span>
+                              )}
                             </div>
                           </td>
-                          <td className="py-3 px-4 text-center">
+                          <td className="py-3.5 px-4 text-center">
                             <span className="font-mono text-xs font-semibold text-[#101814] font-tabular">
                               {family.variants.length}
                             </span>
                           </td>
-                          <td className="py-3 px-4">
+                          <td className="py-3.5 px-4">
                             <span
                               dir="ltr"
-                              className="text-xs font-semibold text-[#101814] font-tabular inline-block"
+                              className="text-xs font-medium text-[#101814] font-tabular inline-block"
                             >
                               {formatSizeSpan(family, lang)}
                             </span>
                           </td>
-                          <td className="py-3 px-4">
+                          <td className="py-3.5 px-4">
                             <span
                               dir="ltr"
                               className="font-mono text-xs font-semibold text-[#064E3B] font-tabular inline-block whitespace-nowrap"
@@ -514,28 +523,20 @@ export function ProductCatalogue({
                               {codeRange}
                             </span>
                           </td>
-                          <td className="py-3 px-4">
+                          <td className="py-3.5 px-4">
                             <div className="flex items-center justify-end gap-2">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedFamilyId(family.id)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-                              >
-                                <SlidersHorizontal className="w-3.5 h-3.5" />
-                                <span>{isAr ? 'المواصفات' : 'View Specs'}</span>
-                              </button>
                               {isSingle && singleItem ? (
                                 <button
                                   type="button"
                                   onClick={() => onAddToQuote(singleItem, 1)}
-                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border whitespace-nowrap ${
+                                  className={`inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold border whitespace-nowrap transition-colors ${
                                     singleQty > 0
-                                      ? 'bg-[#10B981]/20 text-[#064E3B] border-[#10B981]/45'
-                                      : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B]'
+                                      ? 'bg-[#064E3B] text-white border-[#064E3B]'
+                                      : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B] hover:text-[#064E3B]'
                                   }`}
                                 >
                                   {singleQty > 0 ? (
-                                    <Check className="w-3.5 h-3.5" />
+                                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
                                   ) : (
                                     <FilePlus2 className="w-3.5 h-3.5" />
                                   )}
@@ -545,11 +546,19 @@ export function ProductCatalogue({
                                         ? `مضاف (${singleQty})`
                                         : `Added (${singleQty})`
                                       : isAr
-                                      ? 'تسعير'
+                                      ? 'إضافة'
                                       : 'Quote'}
                                   </span>
                                 </button>
                               ) : null}
+                              <button
+                                type="button"
+                                onClick={() => setSelectedFamilyId(family.id)}
+                                className="inline-flex items-center gap-1.5 h-8 px-3 bg-[#F7F8F5] border border-[#101814]/15 text-[#101814] text-xs font-semibold hover:bg-[#064E3B] hover:border-[#064E3B] hover:text-white transition-colors whitespace-nowrap"
+                              >
+                                <SlidersHorizontal className="w-3.5 h-3.5" />
+                                <span>{isAr ? 'المواصفات' : 'Specs'}</span>
+                              </button>
                             </div>
                           </td>
                         </tr>
@@ -562,7 +571,7 @@ export function ProductCatalogue({
 
             {/* Quotation Note (No prices shown on website) */}
             {filteredFamilies.length > 0 && (
-              <p className="mt-5 text-[12px] text-[#5D6A62]">
+              <p className="mt-6 text-[12px] text-[#5D6A62]">
                 {isAr
                   ? 'اطلب عرض سعر رسمي للحصول على أسعار المشاريع والخصومات والاعتمادات الفنية مباشرة من فريق المبيعات.'
                   : 'Request a formal quotation to receive current project pricing, discounts, and technical submittals directly from our sales team.'}
@@ -571,26 +580,26 @@ export function ProductCatalogue({
 
             {/* Progressive Family Pagination */}
             {hasMore && (
-              <div className="mt-10 flex flex-col items-center gap-3">
+              <div className="mt-10 pt-8 border-t border-[#101814]/10 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + FAMILY_PAGE_SIZE)}
-                  className="px-8 py-3.5 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors"
+                  className="px-7 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
                 >
                   {isAr
-                    ? `عرض المزيد من المجموعات (${filteredFamilies.length - shownFamilies.length} متبقية)`
-                    : `Load More Product Families (${
+                    ? `عرض المزيد (${filteredFamilies.length - shownFamilies.length} مجموعة متبقية)`
+                    : `Load More Families (${
                         filteredFamilies.length - shownFamilies.length
                       } remaining)`}
                 </button>
                 <button
                   type="button"
                   onClick={() => setVisibleCount(filteredFamilies.length)}
-                  className="text-xs font-medium text-[#5D6A62] hover:text-[#064E3B] transition-colors"
+                  className="px-5 py-3 border border-[#101814]/15 bg-white text-xs font-semibold text-[#101814] hover:border-[#064E3B] hover:text-[#064E3B] transition-colors whitespace-nowrap"
                 >
                   {isAr
-                    ? `عرض جميع المجموعات (${filteredFamilies.length})`
-                    : `Show all ${filteredFamilies.length} matching families`}
+                    ? `عرض الكل (${filteredFamilies.length})`
+                    : `Show All ${filteredFamilies.length}`}
                 </button>
               </div>
             )}

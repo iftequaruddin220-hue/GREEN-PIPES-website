@@ -42,32 +42,32 @@ export function CatalogueCredentialsStrip({ lang }: CatalogueCredentialsStripPro
           </p>
         </Reveal>
 
-        <Reveal className="mb-8 bg-white border border-[#101814]/12 px-6 py-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center">
+        <Reveal className="mb-10 bg-white border border-[#101814]/10 px-6 py-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
           {officialMarks.map((mark) => (
             <SafeImage
               key={mark.alt}
               src={mark.src}
               alt={mark.alt}
-              containerClassName="w-full h-20 sm:h-24 bg-white flex items-center justify-center p-1"
-              className="w-full h-full object-contain"
+              containerClassName="w-full h-18 sm:h-22 bg-transparent flex items-center justify-center p-1"
+              className="w-full h-full object-contain mix-blend-multiply"
             />
           ))}
         </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 border-t border-s border-[#101814]/12">
+        <div className="grid grid-cols-2 md:grid-cols-4 border-t border-s border-[#101814]/10">
           {CATALOGUE_CREDENTIALS.map((cred) => (
             <div
               key={cred.id}
-              className="p-5 sm:p-6 border-e border-b border-[#101814]/12 bg-[#EEEFE9]/35 flex flex-col justify-between min-h-[128px]"
+              className="p-5 sm:p-6 border-e border-b border-[#101814]/10 bg-white/55 hover:bg-white transition-colors flex flex-col justify-between min-h-[128px]"
             >
               <span
                 dir="ltr"
-                className="text-sm font-mono font-bold text-[#064E3B] tracking-wide inline-block"
+                className="text-xs font-mono font-bold text-[#064E3B] tracking-wide inline-block"
               >
                 {cred.code}
               </span>
-              <div className="mt-4">
-                <h3 className="text-sm font-bold text-[#101814] leading-snug">
+              <div className="mt-5">
+                <h3 className="text-[14.5px] font-bold text-[#101814] leading-snug">
                   {cred.label[lang]}
                 </h3>
                 <p className="mt-1 text-xs text-[#5D6A62] leading-relaxed">

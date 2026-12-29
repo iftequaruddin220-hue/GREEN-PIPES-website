@@ -1,4 +1,5 @@
-import { ArrowUpRight, Check, FilePlus2, Info, Layers, Plus, SlidersHorizontal } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Check, Info, Plus } from 'lucide-react';
 import { getCatalogueCategoryMeta } from '../data/productCatalogue';
 import { t } from '../data/content';
 import { CatalogueItem, FilteredProductFamily } from '../types/catalogue';
@@ -6,7 +7,7 @@ import { Language } from '../types/site';
 import { formatSizeSpan } from '../utils/catalogue';
 import { SafeImage } from './SafeImage';
 
-const MAX_PREVIEW_VARIANTS = 4;
+const MAX_SIZE_CHIPS = 4;
 
 interface ProductFamilyCardProps {
   entry: FilteredProductFamily;
@@ -28,25 +29,38 @@ export function ProductFamilyCard({
   const isUv = family.productRange === 'uv-resistant';
   const category = getCatalogueCategoryMeta(family.categoryId);
   const variantCount = family.variants.length;
-  const isSingleVariant = variantCount === 1;
-  const singleVariant = isSingleVariant ? family.variants[0] : null;
-  const singleQty = singleVariant ? quoteQtyById.get(singleVariant.id) ?? 0 : 0;
+
+  // Order variants so matching filter results always surface first in the card selector.
+  const orderedVariants = useMemo(() => {
+    if (!matchedByVariantFilter) return family.variants;
+    return [
+      ...family.variants.filter((v) => matchingVariantIds.has(v.id)),
+      ...family.variants.filter((v) => !matchingVariantIds.has(v.id)),
+    ];
+  }, [family.variants, matchedByVariantFilter, matchingVariantIds]);
+
+  const previewVariants = orderedVariants.slice(0, MAX_SIZE_CHIPS);
+  const hiddenCount = Math.max(0, variantCount - previewVariants.length);
+
+  const [activeVariantId, setActiveVariantId] = useState<string>(
+    orderedVariants[0]?.id ?? ''
+  );
+
+  // Keep selected chip valid when search or size filters reorder the matching variants.
+  useEffect(() => {
+    if (!previewVariants.some((v) => v.id === activeVariantId)) {
+      setActiveVariantId(previewVariants[0]?.id ?? '');
+    }
+  }, [previewVariants, activeVariantId]);
+
+  const activeVariant =
+    previewVariants.find((v) => v.id === activeVariantId) ?? previewVariants[0];
+  const activeQty = activeVariant ? quoteQtyById.get(activeVariant.id) ?? 0 : 0;
 
   const selectedInFamilyCount = family.variants.reduce(
     (sum, variant) => sum + (quoteQtyById.has(variant.id) ? 1 : 0),
     0
   );
-
-  // Order preview rows so matched variants appear first without discarding sibling counts.
-  const orderedForPreview = matchedByVariantFilter
-    ? [
-        ...family.variants.filter((v) => matchingVariantIds.has(v.id)),
-        ...family.variants.filter((v) => !matchingVariantIds.has(v.id)),
-      ]
-    : family.variants;
-
-  const previewRows = orderedForPreview.slice(0, MAX_PREVIEW_VARIANTS);
-  const hiddenCount = Math.max(0, variantCount - previewRows.length);
 
   const variantCountLabel = isAr
     ? variantCount === 1
@@ -64,278 +78,256 @@ export function ProductFamilyCard({
 
   return (
     <article
-      className={`group flex flex-col justify-between bg-white border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-20px_rgba(16,24,20,0.3)] ${
+      className={`group flex flex-col bg-white border transition-all duration-300 hover:shadow-[0_18px_40px_-24px_rgba(16,24,20,0.28)] ${
         isUv
-          ? 'border-[#101814]/25 hover:border-[#101814]'
-          : 'border-[#101814]/12 hover:border-[#064E3B]'
+          ? 'border-[#101814]/18 hover:border-[#101814]/55'
+          : 'border-[#101814]/10 hover:border-[#064E3B]/45'
       }`}
     >
-      <div>
-        {/* Range Accent Bar */}
-        <div
-          className={`h-[3px] w-full ${
-            isUv
-              ? 'bg-gradient-to-r from-[#101814] via-[#1E2A24] to-[#10B981]'
-              : 'bg-gradient-to-r from-[#064E3B] via-[#0F8A52] to-[#34D399]'
-          }`}
-          aria-hidden="true"
+      {/* Studio Gallery Image Stage */}
+      <button
+        type="button"
+        onClick={() => onViewSpecifications(entry)}
+        aria-label={
+          isAr
+            ? `عرض مواصفات ${family.familyName.ar}`
+            : `View specifications for ${family.familyName.en}`
+        }
+        className={`relative block w-full aspect-[4/3] overflow-hidden p-7 sm:p-8 border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#064E3B] ${
+          isUv
+            ? 'bg-[radial-gradient(circle_at_50%_48%,#FFFFFF_0%,#F0F2EE_100%)] border-[#101814]/10'
+            : 'bg-[radial-gradient(circle_at_50%_48%,#FFFFFF_0%,#F3F6F2_100%)] border-[#101814]/8'
+        }`}
+      >
+        <SafeImage
+          src={family.imageSrc}
+          alt={t(family.familyName, lang)}
+          containerClassName="w-full h-full flex items-center justify-center bg-transparent"
+          className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
 
-        {/* Compact Top Meta Strip */}
-        <div
-          className={`px-4 py-2.5 border-b flex items-center justify-between gap-2 text-[11px] ${
-            isUv
-              ? 'bg-[#101814] text-white border-[#101814]'
-              : 'bg-[#F7F8F5] text-[#435048] border-[#101814]/10'
-          }`}
-        >
-          <span className="font-semibold tracking-wide truncate inline-flex items-center gap-1.5">
-            <span
-              aria-hidden="true"
-              className={`w-1.5 h-1.5 shrink-0 ${
-                isUv ? 'bg-[#34D399]' : 'bg-[#064E3B]'
-              }`}
-            />
+        {/* Quiet Corner Indicators Only When Meaningful */}
+        {selectedInFamilyCount > 0 && (
+          <span
+            className={`absolute top-3 ${
+              isAr ? 'left-3' : 'right-3'
+            } inline-flex items-center gap-1 px-2 py-0.5 bg-[#064E3B] text-white text-[11px] font-medium font-tabular`}
+          >
+            <Check className="w-3 h-3 text-[#34D399]" />
             <span>
-              {isUv ? (isAr ? 'مقاوم للأشعة UV' : 'UV-Resistant') : isAr ? 'قياسي' : 'Standard'}
-            </span>
-            <span
-              className={isUv ? 'text-white/30' : 'text-[#101814]/25'}
-              aria-hidden="true"
-            >
-              ·
-            </span>
-            <span className={isUv ? 'text-white/75 font-normal' : 'text-[#5D6A62] font-normal'}>
-              {t(category.shortLabel, lang)}
+              {isAr ? `${selectedInFamilyCount} مضاف` : `${selectedInFamilyCount} in quote`}
             </span>
           </span>
+        )}
 
+        {family.hasSourceNotes && (
           <span
-            className={`inline-flex items-center gap-1 font-mono font-semibold font-tabular shrink-0 ${
-              isUv ? 'text-[#34D399]' : 'text-[#064E3B]'
-            }`}
+            title={isAr ? 'تتضمن ملاحظة فنية' : 'Includes product note'}
+            className={`absolute top-3 ${
+              isAr ? 'right-3' : 'left-3'
+            } inline-flex items-center gap-1 px-2 py-0.5 bg-white/95 border border-amber-300/80 text-amber-900 text-[10.5px] font-medium`}
           >
-            <Layers className="w-3 h-3 shrink-0" />
-            <span>{variantCountLabel}</span>
+            <Info className="w-3 h-3 shrink-0" />
+            <span>{isAr ? 'ملاحظة' : 'Note'}</span>
           </span>
-        </div>
+        )}
+      </button>
 
-        {/* Single Representative Family Image Stage */}
-        <button
-          type="button"
-          onClick={() => onViewSpecifications(entry)}
-          aria-label={
-            isAr
-              ? `عرض مواصفات ${family.familyName.ar}`
-              : `View specifications for ${family.familyName.en}`
-          }
-          className="relative block w-full aspect-[4/3] overflow-hidden bg-gradient-to-b from-white via-white to-[#F4F6F2] border-b border-[#101814]/10 p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#064E3B]"
-        >
-          <SafeImage
-            src={family.imageSrc}
-            alt={t(family.familyName, lang)}
-            containerClassName="w-full h-full flex items-center justify-center bg-transparent"
-            className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-          />
-
-          {/* Subtle Corner Specs Cue on Hover */}
-          <span
-            aria-hidden="true"
-            className={`absolute bottom-2.5 ${
-              isAr ? 'left-2.5' : 'right-2.5'
-            } inline-flex items-center gap-1 px-2 py-1 bg-[#101814]/85 text-white text-[10.5px] font-medium opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200`}
-          >
-            <span>{isAr ? 'استعراض الكل' : 'Inspect'}</span>
-            <ArrowUpRight className={`w-3 h-3 ${isAr ? '-rotate-90' : ''}`} />
-          </span>
-
-          {selectedInFamilyCount > 0 && (
+      {/* Body Content */}
+      <div className="flex flex-1 flex-col p-5">
+        {/* Unboxed Category Metadata Row */}
+        <div className="flex items-center justify-between gap-2 text-[11.5px] leading-none">
+          <div className="flex items-center gap-1.5 min-w-0 truncate">
             <span
-              className={`absolute top-2.5 ${
-                isAr ? 'left-2.5' : 'right-2.5'
-              } inline-flex items-center gap-1 px-2.5 py-1 bg-[#064E3B] text-white text-[10.5px] font-semibold font-tabular shadow-sm`}
+              className={`font-semibold ${
+                isUv ? 'text-[#101814]' : 'text-[#064E3B]'
+              }`}
             >
-              <Check className="w-3 h-3 text-[#34D399]" />
-              <span>
-                {isAr
-                  ? `${selectedInFamilyCount} في التسعير`
-                  : `${selectedInFamilyCount} in quote`}
-              </span>
+              {isUv ? (isAr ? 'مقاوم للأشعة UV' : 'UV-Resistant') : t(category.shortLabel, lang)}
             </span>
-          )}
-
-          {family.hasSourceNotes && (
-            <span
-              title={isAr ? 'تتضمن ملاحظة فنية' : 'Includes product note'}
-              className={`absolute top-2.5 ${
-                isAr ? 'right-2.5' : 'left-2.5'
-              } inline-flex items-center gap-1 px-2 py-0.5 bg-amber-50 border border-amber-200/90 text-amber-900 text-[10px] font-semibold`}
-            >
-              <Info className="w-3 h-3 shrink-0" />
-              <span>{isAr ? 'ملاحظة' : 'Note'}</span>
-            </span>
-          )}
-        </button>
-
-        {/* Family Title & Size Span */}
-        <div className="px-4 pt-4 pb-3">
-          <h3 className="text-[16px] font-bold text-[#101814] leading-snug tracking-tight">
-            {isAr ? family.familyName.ar : family.familyName.en}
-          </h3>
-          <p className="mt-0.5 text-xs text-[#5D6A62] leading-snug">
-            {isAr ? family.familyName.en : family.familyName.ar}
-          </p>
-
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-[#435048]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="text-[#5D6A62]">{isAr ? 'المقاسات:' : 'Sizes:'}</span>
-              <span dir="ltr" className="font-semibold text-[#101814] font-tabular">
-                {sizeSpan}
-              </span>
-            </span>
-            {family.uniformUnit === 'MT' || family.uniformUnit === 'MIXED' ? (
-              <span className="px-1.5 py-0.5 bg-[#064E3B]/8 text-[#064E3B] font-semibold text-[10px]">
-                {isAr ? 'يتوفر بالمتر (MT)' : 'Available / MT'}
-              </span>
-            ) : null}
-          </div>
-
-          {matchedByVariantFilter && (
-            <p className="mt-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#10B981]/14 text-[#064E3B] text-[11px] font-semibold border border-[#10B981]/30">
-              <span>
-                {isAr
-                  ? `مطابق: ${matchingVariantIds.size} من ${variantCount}`
-                  : `Matched: ${matchingVariantIds.size} of ${variantCount}`}
-              </span>
-            </p>
-          )}
-        </div>
-
-        {/* Clean Specification Preview (Size | Code | Quick Quote — zero prices) */}
-        <div className="px-4 pb-4">
-          <div className="border border-[#101814]/10 bg-[#F7F8F5]/75 divide-y divide-[#101814]/8 text-[11.5px]">
-            <div className="grid grid-cols-[minmax(0,1fr)_88px_36px] gap-2 px-3 py-1.5 bg-[#EEEFE9]/85 text-[10.5px] font-semibold text-[#5D6A62]">
-              <span>{isAr ? 'المقاس' : 'Size'}</span>
-              <span className="text-center">{isAr ? 'رمز المنتج' : 'Code'}</span>
-              <span className="text-end" aria-hidden="true">
-                {isAr ? 'إضافة' : 'Add'}
-              </span>
-            </div>
-            {previewRows.map((variant) => {
-              const isMatch = matchedByVariantFilter && matchingVariantIds.has(variant.id);
-              const qty = quoteQtyById.get(variant.id) ?? 0;
-              return (
-                <div
-                  key={variant.id}
-                  className={`grid grid-cols-[minmax(0,1fr)_88px_36px] gap-2 items-center px-3 py-1.5 transition-colors ${
-                    isMatch
-                      ? 'bg-[#10B981]/12 text-[#064E3B] font-semibold'
-                      : 'text-[#101814] hover:bg-white'
-                  }`}
-                >
-                  <span dir="ltr" className="font-tabular truncate text-start font-medium">
-                    {variant.size === '-' ? '—' : variant.size}
-                  </span>
-                  <span
-                    dir="ltr"
-                    className="font-mono font-semibold font-tabular text-[#435048] text-center whitespace-nowrap"
-                  >
-                    {variant.code}
-                  </span>
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => onAddToQuote(variant, 1)}
-                      aria-label={
-                        isAr
-                          ? `إضافة ${variant.code} (${variant.size}) إلى قائمة التسعير`
-                          : `Add ${variant.code} (${variant.size}) to quote list`
-                      }
-                      title={
-                        qty > 0
-                          ? isAr
-                            ? `مضاف (${qty}) — اضغط لزيادة الكمية`
-                            : `Added (${qty}) — click to add another`
-                          : isAr
-                          ? 'إضافة سريعة للتسعير'
-                          : 'Quick add to quote'
-                      }
-                      className={`w-6 h-6 flex items-center justify-center border transition-colors ${
-                        qty > 0
-                          ? 'bg-[#064E3B] border-[#064E3B] text-white'
-                          : 'bg-white border-[#101814]/18 text-[#064E3B] hover:bg-[#064E3B] hover:border-[#064E3B] hover:text-white'
-                      }`}
-                    >
-                      {qty > 0 ? <Check className="w-3 h-3 text-[#34D399]" /> : <Plus className="w-3 h-3" />}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {hiddenCount > 0 && (
-            <button
-              type="button"
-              onClick={() => onViewSpecifications(entry)}
-              className="mt-2.5 w-full flex items-center justify-between text-[11.5px] font-semibold text-[#064E3B] hover:text-[#0A5F49] group/more"
-            >
-              <span className="group-hover/more:underline">
-                {isAr
-                  ? `+ ${hiddenCount} مقاسات / أصناف إضافية`
-                  : `+ ${hiddenCount} more ${hiddenCount === 1 ? 'variant' : 'variants'}`}
-              </span>
-              <span className="text-[11px] font-medium text-[#5D6A62] group-hover/more:text-[#064E3B]">
-                {isAr ? 'عرض الجدول' : 'View all'}
-              </span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Action Footer */}
-      <div className="px-4 py-3 border-t border-[#101814]/10 bg-[#F7F8F5] flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => onViewSpecifications(entry)}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-        >
-          <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-          <span>{isAr ? 'عرض المواصفات' : 'View Specifications'}</span>
-        </button>
-
-        {isSingleVariant && singleVariant ? (
-          <button
-            type="button"
-            onClick={() => onAddToQuote(singleVariant, 1)}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold border transition-colors whitespace-nowrap ${
-              singleQty > 0
-                ? 'bg-[#10B981]/20 text-[#064E3B] border-[#10B981]/45 hover:bg-[#10B981]/30'
-                : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B] hover:text-[#064E3B]'
-            }`}
-          >
-            {singleQty > 0 ? (
+            {isUv && family.categoryId !== 'uv-resistant' && (
               <>
-                <Check className="w-3.5 h-3.5 shrink-0" />
-                <span>{isAr ? `مضاف (${singleQty})` : `Added (${singleQty})`}</span>
-              </>
-            ) : (
-              <>
-                <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
-                <span>{isAr ? 'طلب تسعير' : 'Quote'}</span>
+                <span aria-hidden="true" className="text-[#101814]/25">
+                  ·
+                </span>
+                <span className="text-[#5D6A62] truncate">
+                  {t(category.shortLabel, lang)}
+                </span>
               </>
             )}
-          </button>
-        ) : (
+          </div>
+          <span className="font-mono text-[#5D6A62] font-tabular shrink-0">
+            {variantCountLabel}
+          </span>
+        </div>
+
+        {/* Title & Secondary Bilingual Name */}
+        <div className="mt-2.5">
           <button
             type="button"
             onClick={() => onViewSpecifications(entry)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white text-[#101814] border border-[#101814]/20 text-xs font-semibold hover:border-[#064E3B] hover:text-[#064E3B] transition-colors whitespace-nowrap"
+            className="text-start w-full group/title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
           >
-            <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
-            <span>{isAr ? 'طلب تسعير' : 'Quote'}</span>
+            <h3 className="text-[17px] font-bold text-[#101814] leading-snug tracking-tight group-hover/title:text-[#064E3B] transition-colors">
+              {isAr ? family.familyName.ar : family.familyName.en}
+            </h3>
           </button>
-        )}
+          <p className="mt-0.5 text-[12.5px] text-[#5D6A62] leading-snug truncate">
+            {isAr ? family.familyName.en : family.familyName.ar}
+          </p>
+        </div>
+
+        {/* Size Range Summary */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-[#5D6A62]">
+          <span dir="ltr" className="font-medium text-[#435048] font-tabular">
+            {sizeSpan}
+          </span>
+          {(family.uniformUnit === 'MT' || family.uniformUnit === 'MIXED') && (
+            <>
+              <span aria-hidden="true" className="text-[#101814]/25">
+                ·
+              </span>
+              <span>{isAr ? 'متوفر بالمتر (MT)' : 'Supplied per MT'}</span>
+            </>
+          )}
+          {matchedByVariantFilter && (
+            <>
+              <span aria-hidden="true" className="text-[#101814]/25">
+                ·
+              </span>
+              <span className="font-semibold text-[#064E3B]">
+                {isAr
+                  ? `${matchingVariantIds.size} مطابق`
+                  : `${matchingVariantIds.size} matched`}
+              </span>
+            </>
+          )}
+        </div>
+
+        {/* Interactive Size Selector (pinned above footer for aligned baselines) */}
+        <div className="mt-auto pt-5">
+          <div className="flex flex-wrap items-center gap-1.5 min-h-[30px]">
+            {previewVariants.map((variant) => {
+              const selected = activeVariant?.id === variant.id;
+              const isMatch = matchedByVariantFilter && matchingVariantIds.has(variant.id);
+              const inQuote = quoteQtyById.has(variant.id);
+              const baseSize = variant.size === '-' ? (isAr ? 'قياسي' : 'Standard') : variant.size;
+              const codeSuffixMatch = variant.code.match(/\(([^)]+)\)/);
+              const hasDuplicateSize =
+                previewVariants.filter((v) => v.size === variant.size).length > 1;
+              const displaySize =
+                hasDuplicateSize && codeSuffixMatch
+                  ? `${baseSize} (${codeSuffixMatch[1]})`
+                  : baseSize;
+
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  onClick={() => setActiveVariantId(variant.id)}
+                  aria-pressed={selected}
+                  dir="ltr"
+                  className={`px-2.5 py-1 text-[11px] font-medium font-tabular border transition-colors whitespace-nowrap ${
+                    selected
+                      ? isUv
+                        ? 'bg-[#101814] text-white border-[#101814]'
+                        : 'bg-[#064E3B] text-white border-[#064E3B]'
+                      : isMatch
+                      ? 'bg-[#10B981]/10 text-[#064E3B] border-[#10B981]/45 hover:border-[#064E3B]'
+                      : inQuote
+                      ? 'bg-[#F0FDF4] text-[#064E3B] border-[#064E3B]/40 hover:border-[#064E3B]'
+                      : 'bg-[#F7F8F5] text-[#435048] border-[#101814]/12 hover:border-[#101814]/35 hover:text-[#101814]'
+                  }`}
+                >
+                  {displaySize}
+                </button>
+              );
+            })}
+
+            {hiddenCount > 0 && (
+              <button
+                type="button"
+                onClick={() => onViewSpecifications(entry)}
+                className="px-2 py-1 text-[11px] font-semibold text-[#064E3B] hover:underline whitespace-nowrap"
+              >
+                {isAr ? `+${hiddenCount} المزيد` : `+${hiddenCount} more`}
+              </button>
+            )}
+          </div>
+
+          {/* Selected Variant Code & One-Click Quote Bar */}
+          {activeVariant && (
+            <div className="mt-3 pt-3 border-t border-[#101814]/8 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[10.5px] text-[#5D6A62] leading-none">
+                  {isAr ? 'رمز الصنف' : 'Product Code'}
+                </p>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span
+                    dir="ltr"
+                    className="font-mono text-[13px] font-semibold text-[#101814] font-tabular"
+                  >
+                    {activeVariant.code}
+                  </span>
+                  {activeVariant.priceUnit === 'MT' && (
+                    <span className="text-[11px] text-[#5D6A62]">/ MT</span>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onAddToQuote(activeVariant, 1)}
+                aria-label={
+                  isAr
+                    ? `إضافة ${activeVariant.code} (${activeVariant.size}) إلى قائمة التسعير`
+                    : `Add ${activeVariant.code} (${activeVariant.size}) to quote list`
+                }
+                className={`inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
+                  activeQty > 0
+                    ? 'bg-[#064E3B] text-white border-[#064E3B] hover:bg-[#0A5F49]'
+                    : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B] hover:text-[#064E3B]'
+                }`}
+              >
+                {activeQty > 0 ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                    <span className="font-tabular">
+                      {isAr ? `مضاف (${activeQty})` : `Added (${activeQty})`}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>{isAr ? 'إضافة للتسعير' : 'Add to Quote'}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+
+          {/* Primary Family Specifications Route */}
+          <button
+            type="button"
+            onClick={() => onViewSpecifications(entry)}
+            className="mt-3 pt-3 w-full border-t border-[#101814]/8 flex items-center justify-between text-xs font-semibold text-[#435048] hover:text-[#064E3B] transition-colors group/specs"
+          >
+            <span>
+              {variantCount > 1
+                ? isAr
+                  ? `عرض جدول المواصفات (${variantCount})`
+                  : `View Full Specifications (${variantCount})`
+                : isAr
+                ? 'عرض المواصفات الفنية'
+                : 'View Specifications'}
+            </span>
+            <ArrowUpRight
+              className={`w-4 h-4 text-[#064E3B] transition-transform duration-200 group-hover/specs:translate-x-0.5 group-hover/specs:-translate-y-0.5 ${
+                isAr ? '-rotate-90 group-hover/specs:-translate-x-0.5' : ''
+              }`}
+            />
+          </button>
+        </div>
       </div>
     </article>
   );

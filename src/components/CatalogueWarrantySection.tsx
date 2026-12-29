@@ -84,7 +84,7 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
                 : 'Covers inspection, tile removal, product supply, and product installation with no financial charges to the customer under the described comprehensive warranty conditions.'}
             </p>
 
-            <div className="w-full p-4 bg-white/[0.04] border border-white/12 border-s-2 border-s-[#10B981] flex items-start gap-3 text-xs sm:text-[13px] text-white/85 leading-relaxed">
+            <div className="w-full p-4 bg-white/[0.04] border border-white/15 flex items-start gap-3 text-xs sm:text-[13px] text-white/85 leading-relaxed">
               <Info className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
               <p>
                 {isAr
