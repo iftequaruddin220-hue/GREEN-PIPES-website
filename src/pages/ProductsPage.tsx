@@ -200,13 +200,13 @@ export function ProductsPage({
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">
               {isAr
-                ? 'جداول الأقطار التفصيلية وقائمة الأسعار الأساسية'
-                : 'Technical Submittals & Base Price List'}
+                ? 'جداول الأقطار التفصيلية وطلبات التسعير'
+                : 'Technical Submittals & Project Quotations'}
             </h3>
             <p className="mt-2 text-sm text-white/75 leading-relaxed">
               {isAr
-                ? 'يمكنك تصفح كافة أصنافنا ورموزها ومقاساتها وأسعارها الأساسية أدناه. كما يتم تزويد الاستشاريين والمقاولين بسماكات الجدار ومخططات الاعتماد الفني مباشرة عند تقديم طلب التسعير.'
-                : 'Browse every product code, size, and base list price below. Project-specific wall-thickness schedules, SDR data, and formal engineering submittals are supplied directly with each quotation.'}
+                ? 'يمكنك تصفح كافة أصنافنا ورموزها ومقاساتها أدناه. كما يتم تزويد الاستشاريين والمقاولين بسماكات الجدار ومخططات الاعتماد الفني وعرض السعر الرسمي مباشرة عند تقديم الطلب.'
+                : 'Browse every product code and size below. Project-specific wall-thickness schedules, SDR data, official pricing, and formal engineering submittals are supplied directly with each quotation.'}
             </p>
           </div>
           <a

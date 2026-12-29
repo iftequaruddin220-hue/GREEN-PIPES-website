@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, ArrowRight, Check, FilePlus2, Minus, Plus, X } from 'lucide-react';
 import { getCatalogueFamilyImage } from '../data/assets';
-import { CATALOGUE_CURRENCY_CONFIG, CATALOGUE_PRICING_NOTICE, getCatalogueCategoryMeta } from '../data/productCatalogue';
+import { getCatalogueCategoryMeta } from '../data/productCatalogue';
 import { t } from '../data/content';
 import { CatalogueItem } from '../types/catalogue';
 import { Language } from '../types/site';
-import { formatCataloguePrice } from '../utils/catalogue';
 import { SafeImage } from './SafeImage';
 
 interface CatalogueDetailModalProps {
@@ -141,35 +140,6 @@ export function CatalogueDetailModal({
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">{isAr ? 'السعر الأساسي قبل الخصم' : 'Base List Price'}</dt>
-                    <dd
-                      dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                      className="text-lg font-bold text-[#064E3B] font-tabular"
-                    >
-                      {formatCataloguePrice(item.price, item.priceUnit, lang)}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">{isAr ? 'وحدة السعر' : 'Price Unit'}</dt>
-                    <dd className="text-[#101814] font-medium">
-                      {item.priceUnit === 'MT'
-                        ? isAr
-                          ? 'لكل متر (MT)'
-                          : 'Per metre (MT)'
-                        : isAr
-                        ? 'تُحدد عند التسعير'
-                        : 'Confirmed on quote'}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">{isAr ? 'العملة' : 'Currency'}</dt>
-                    <dd className="text-[#5D6A62] text-xs font-medium">
-                      {CATALOGUE_CURRENCY_CONFIG.confirmed
-                        ? t(CATALOGUE_CURRENCY_CONFIG.label, lang)
-                        : t(CATALOGUE_CURRENCY_CONFIG.label, lang)}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex items-center justify-between gap-4">
                     <dt className="text-[#5D6A62]">{isAr ? 'الفئة' : 'Product Range'}</dt>
                     <dd className="text-[#101814] font-medium">
                       {item.productRange === 'uv-resistant'
@@ -189,10 +159,6 @@ export function CatalogueDetailModal({
                     <p>{t(item.sourceNote, lang)}</p>
                   </div>
                 )}
-
-                <div className="p-4 bg-[#EEEFE9] border border-[#101814]/10 text-xs text-[#435048] leading-relaxed">
-                  {t(CATALOGUE_PRICING_NOTICE, lang)}
-                </div>
               </div>
             </div>
 

@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { t } from '../data/content';
-import { CATALOGUE_ITEMS, CATALOGUE_PRICING_NOTICE } from '../data/productCatalogue';
+import { CATALOGUE_ITEMS } from '../data/productCatalogue';
 import { STORY_PRODUCT_FAMILIES } from '../data/productStory';
 import { CatalogueItem } from '../types/catalogue';
 import { Language, RouteState } from '../types/site';
-import { formatCataloguePrice, getCategoryCounts } from '../utils/catalogue';
+import { getCategoryCounts } from '../utils/catalogue';
 import { resolveItemByCode } from '../utils/productStory';
 import { buildHash } from '../utils/router';
 import { Reveal } from './Reveal';
@@ -187,7 +187,7 @@ export function ProductFamilyShowcase({
                   <div className="mt-8 pt-6 border-t border-[#101814]/12">
                     <p className="text-xs font-medium text-[#5D6A62] mb-3">
                       {isAr
-                        ? 'نماذج مختارة من هذا القسم (اضغط للتفاصيل والتسعير)'
+                        ? 'نماذج مختارة من هذا القسم (اضغط للتفاصيل)'
                         : 'Featured products (select to inspect)'}
                     </p>
                     <div className="divide-y divide-[#101814]/10 border-y border-[#101814]/10">
@@ -209,23 +209,19 @@ export function ProductFamilyShowcase({
                               {t(item.name, lang)}
                             </span>
                           </div>
-                          <div className="flex items-center gap-4 shrink-0 text-xs font-tabular">
-                            <span dir="ltr" className="hidden sm:inline text-[#5D6A62]">
+                          <div className="flex items-center gap-3 shrink-0 text-xs font-tabular">
+                            <span dir="ltr" className="font-semibold text-[#101814]">
                               {item.size}
                             </span>
-                            <span
-                              dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                              className="font-semibold text-[#101814] min-w-[64px] text-end"
-                            >
-                              {formatCataloguePrice(item.price, item.priceUnit, lang)}
-                            </span>
+                            <ArrowRight
+                              className={`w-3.5 h-3.5 text-[#064E3B] opacity-60 group-hover:opacity-100 transition-opacity ${
+                                isAr ? 'rotate-180' : ''
+                              }`}
+                            />
                           </div>
                         </button>
                       ))}
                     </div>
-                    <p className="mt-2.5 text-[11px] text-[#5D6A62]">
-                      {t(CATALOGUE_PRICING_NOTICE, lang)}
-                    </p>
                   </div>
                 )}
               </div>

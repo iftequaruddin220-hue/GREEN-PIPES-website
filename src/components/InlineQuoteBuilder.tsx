@@ -4,13 +4,10 @@ import { getCatalogueFamilyImage } from '../data/assets';
 import { t } from '../data/content';
 import {
   CATALOGUE_CATEGORIES,
-  CATALOGUE_CURRENCY_CONFIG,
   CATALOGUE_ITEMS,
-  CATALOGUE_PRICING_NOTICE,
 } from '../data/productCatalogue';
 import { CatalogueCategoryId, CatalogueItem, QuoteCartEntry } from '../types/catalogue';
 import { Language, RouteState } from '../types/site';
-import { formatCataloguePrice } from '../utils/catalogue';
 import { getDistinctFamiliesInCategory, getQuoteItemCount } from '../utils/productStory';
 import { buildHash } from '../utils/router';
 import { Reveal } from './Reveal';
@@ -177,8 +174,7 @@ export function InlineQuoteBuilder({
                 >
                   {(activeFamily?.items ?? []).map((it) => (
                     <option key={it.id} value={it.id}>
-                      {it.size === '-' ? 'Standard' : it.size} · {it.code} (
-                      {formatCataloguePrice(it.price, it.priceUnit, 'en')})
+                      {it.size === '-' ? 'Standard' : it.size} · {it.code}
                     </option>
                   ))}
                 </select>
@@ -202,12 +198,14 @@ export function InlineQuoteBuilder({
                     <h3 className="mt-1 text-base font-bold text-white truncate">
                       {t(activeItem.name, lang)}
                     </h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-white/60 font-tabular">
-                      <span dir={isAr && activeItem.priceUnit === 'MT' ? 'rtl' : 'ltr'}>
-                        {formatCataloguePrice(activeItem.price, activeItem.priceUnit, lang)}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{t(CATALOGUE_CURRENCY_CONFIG.label, lang)}</span>
+                    <p className="mt-1 text-xs text-white/60">
+                      {activeItem.productRange === 'uv-resistant'
+                        ? isAr
+                          ? 'مقاوم للأشعة فوق البنفسجية (أسود)'
+                          : 'UV-Resistant (Black)'
+                        : isAr
+                        ? 'قياسي'
+                        : 'Standard'}
                     </p>
                   </div>
                 </div>
@@ -263,7 +261,11 @@ export function InlineQuoteBuilder({
             )}
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4 text-xs text-white/55 border-t border-white/10">
-              <span>{t(CATALOGUE_PRICING_NOTICE, lang)}</span>
+              <span>
+                {isAr
+                  ? 'تُؤكَّد الكميات وعروض الأسعار الرسمية مباشرة من فريق المبيعات.'
+                  : 'Quantities and official quotations are confirmed directly by our sales team.'}
+              </span>
               <a
                 href={buildHash({
                   page: 'contact',
@@ -315,12 +317,6 @@ export function InlineQuoteBuilder({
                         </p>
                         <p className="text-sm font-medium text-[#101814] truncate">
                           {t(item.name, lang)}
-                        </p>
-                        <p
-                          dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                          className="text-[11px] text-[#5D6A62] font-tabular"
-                        >
-                          {formatCataloguePrice(item.price, item.priceUnit, lang)}
                         </p>
                       </div>
 
@@ -378,8 +374,8 @@ export function InlineQuoteBuilder({
               </a>
               <p className="text-[11px] text-[#5D6A62] text-center">
                 {isAr
-                  ? 'الأسعار الأساسية لا تشمل ضريبة 15٪ وتخضع لتأكيد المبيعات.'
-                  : 'Base prices exclude 15% VAT and are confirmed by our sales team.'}
+                  ? 'يُعدّ عرض السعر الرسمي ويُؤكَّد من قبل فريق المبيعات.'
+                  : 'Official quotations are prepared and confirmed by our sales team.'}
               </p>
             </div>
           </div>

@@ -461,25 +461,27 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
           </div>
         )}
 
-        {/* Desktop Custom Rotary Model Selector Wheel (anchored bottom-start, clear of center 3D subject) */}
+        {/* Desktop Glassmorphism Dynamic Half-Wheel Arc (docked flush to start edge, clear of center 3D model) */}
         {!webglError && controlsOpen && (
-          <div className="hidden lg:block absolute bottom-[78px] start-2 xl:start-4 z-20">
+          <div className="hidden lg:block absolute top-1/2 -translate-y-1/2 start-0 z-20">
             <ModelSelectorWheel
               lang={lang}
               activeModel={activeModel}
               onSelectModel={handleModelSelect}
+              variant="vertical"
             />
           </div>
         )}
       </div>
 
-      {/* Mobile / Tablet Rotary Wheel (flows cleanly below canvas, zero overlap) */}
+      {/* Mobile / Tablet Bottom-Arc Glassmorphism Half-Wheel (flows cleanly below canvas, zero overlap) */}
       {!webglError && controlsOpen && (
-        <div className="lg:hidden mt-3 mb-2">
+        <div className="lg:hidden mt-1 mb-2">
           <ModelSelectorWheel
             lang={lang}
             activeModel={activeModel}
             onSelectModel={handleModelSelect}
+            variant="horizontal"
           />
         </div>
       )}

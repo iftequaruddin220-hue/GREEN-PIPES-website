@@ -15,7 +15,7 @@ export type ProductRange = 'standard' | 'uv-resistant' | 'custom';
 
 export type PriceUnit = 'MT' | null;
 
-export type CatalogueSortOption = 'default' | 'name-asc' | 'name-desc' | 'price-asc' | 'price-desc';
+export type CatalogueSortOption = 'default' | 'name-asc' | 'name-desc';
 
 export type CatalogueViewMode = 'cards' | 'table';
 

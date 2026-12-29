@@ -4,7 +4,6 @@ import {
   Check,
   Eye,
   FilePlus2,
-  Info,
   PackageSearch,
   ShoppingBag,
   Trash2,
@@ -12,7 +11,6 @@ import {
 import { getCatalogueFamilyImage } from '../data/assets';
 import {
   CATALOGUE_ITEMS,
-  CATALOGUE_PRICING_NOTICE,
   getCatalogueCategoryMeta,
 } from '../data/productCatalogue';
 import { t } from '../data/content';
@@ -26,7 +24,6 @@ import {
 import { Language, RouteState } from '../types/site';
 import {
   filterAndSortCatalogue,
-  formatCataloguePrice,
   getAvailableSizes,
   getCategoryCounts,
 } from '../utils/catalogue';
@@ -179,19 +176,6 @@ export function ProductCatalogue({
           )}
         </Reveal>
 
-        {/* Pricing Notice Banner */}
-        <div className="mb-8 p-4 sm:px-5 bg-[#F7F8F5] border border-[#064E3B]/25 flex items-start gap-3 text-xs sm:text-[13px] text-[#435048] leading-relaxed">
-          <Info className="w-4 h-4 text-[#064E3B] shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-medium text-[#101814]">{t(CATALOGUE_PRICING_NOTICE, lang)}</p>
-            <p className="text-[11.5px] text-[#5D6A62]">
-              {isAr
-                ? 'الأسعار المعروضة هي قيم أساسية قبل الخصم؛ يرجى تأكيد العملة والخصومات النهائية مباشرة مع فريق المبيعات. كما يُوضَّح خيار (متر / MT) للأصناف المسعّرة بالمتر.'
-                : 'Prices shown are base list values prior to project discounts; currency and final pricing are confirmed directly by our sales team. Per-metre (MT) pricing is marked where applicable.'}
-            </p>
-          </div>
-        </div>
-
         {/* B. Category Navigation */}
         <div className="mb-6">
           <ProductCategoryFilter
@@ -298,14 +282,13 @@ export function ProductCatalogue({
               </div>
             ) : (
               <div className="bg-[#F7F8F5] border border-[#101814]/12 overflow-x-auto">
-                <table className="w-full text-start border-collapse min-w-[780px]">
+                <table className="w-full text-start border-collapse min-w-[660px]">
                   <thead>
                     <tr className="border-b border-[#101814]/15 bg-[#EEEFE9]/80 text-[11.5px] font-semibold text-[#435048]">
                       <th className="py-3.5 px-4 text-start">{isAr ? 'الرمز (SKU)' : 'Code'}</th>
                       <th className="py-3.5 px-4 text-start">{isAr ? 'المنتج' : 'Product'}</th>
                       <th className="py-3.5 px-4 text-start">{isAr ? 'الفئة' : 'Range'}</th>
                       <th className="py-3.5 px-4 text-start">{isAr ? 'المقاس' : 'Size'}</th>
-                      <th className="py-3.5 px-4 text-end">{isAr ? 'السعر الأساسي' : 'Base Price'}</th>
                       <th className="py-3.5 px-4 text-end">{isAr ? 'الإجراءات' : 'Actions'}</th>
                     </tr>
                   </thead>
@@ -369,14 +352,6 @@ export function ProductCatalogue({
                           <td className="py-3 px-4">
                             <span dir="ltr" className="text-xs font-semibold font-tabular inline-block">
                               {item.size === '-' ? '—' : item.size}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4 text-end">
-                            <span
-                              dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                              className="font-bold text-[#064E3B] font-tabular inline-block whitespace-nowrap"
-                            >
-                              {formatCataloguePrice(item.price, item.priceUnit, lang)}
                             </span>
                           </td>
                           <td className="py-3 px-4">
@@ -466,7 +441,7 @@ export function ProductCatalogue({
                   : `${quoteItems.length} ${quoteItems.length === 1 ? 'item' : 'items'} selected for quotation`}
               </p>
               <p className="text-[11px] text-white/60">
-                {isAr ? 'الأسعار الأساسية قبل الضريبة والخصم' : 'Base prices before discount & 15% VAT'}
+                {isAr ? 'جاهزة للإرسال للحصول على عرض سعر رسمي' : 'Ready to submit for an official quotation'}
               </p>
             </div>
           </div>

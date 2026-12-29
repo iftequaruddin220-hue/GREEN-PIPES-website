@@ -5,8 +5,10 @@ import {
   MODEL_OPTIONS,
   clampExplodeAmount,
   computeExplodeVector,
+  computeShortestWheelStep,
   computeStaggeredExplode,
   computeWheelRotationDeg,
+  computeWrappedArcOffset,
   getAssemblyPalette,
   getModelCameraPreset,
   wrapModelIndex,
@@ -84,4 +86,14 @@ test('wrapModelIndex and computeWheelRotationDeg keep rotary dial aligned', () =
   assert.equal(computeWheelRotationDeg(0, 5), 0);
   assert.equal(computeWheelRotationDeg(1, 5), -72);
   assert.equal(computeWheelRotationDeg(4, 5), -288);
+});
+
+test('computeShortestWheelStep and computeWrappedArcOffset wrap smoothly across 0/4 seam', () => {
+  assert.equal(computeShortestWheelStep(4, 0, 5), 1);
+  assert.equal(computeShortestWheelStep(0, 4, 5), -1);
+  assert.equal(computeShortestWheelStep(1, 3, 5), 2);
+  assert.equal(computeShortestWheelStep(3, 1, 5), -2);
+  assert.equal(computeWrappedArcOffset(4, 0, 5), -1);
+  assert.equal(computeWrappedArcOffset(0, 4, 5), 1);
+  assert.equal(computeWrappedArcOffset(2, 2, 5), 0);
 });

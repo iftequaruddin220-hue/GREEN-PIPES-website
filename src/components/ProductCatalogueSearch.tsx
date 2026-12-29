@@ -106,11 +106,9 @@ export function ProductCatalogueSearch({
           onChange={(e) => onSortChange(e.target.value as CatalogueSortOption)}
           className="w-full h-11 px-3 bg-[#F7F8F5] border border-[#101814]/20 text-sm text-[#101814]"
         >
-          <option value="default">{isAr ? 'الترتيب الأصلي للكتالوج' : 'Sort: Catalogue Order'}</option>
+          <option value="default">{isAr ? 'الترتيب الافتراضي' : 'Sort: Default Order'}</option>
           <option value="name-asc">{isAr ? 'الاسم: أ – ي' : 'Name: A to Z'}</option>
           <option value="name-desc">{isAr ? 'الاسم: ي – أ' : 'Name: Z to A'}</option>
-          <option value="price-asc">{isAr ? 'السعر: من الأقل إلى الأعلى' : 'Price: Low to High'}</option>
-          <option value="price-desc">{isAr ? 'السعر: من الأعلى إلى الأقل' : 'Price: High to Low'}</option>
         </select>
       </div>
 

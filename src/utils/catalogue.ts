@@ -8,7 +8,7 @@ import {
   QuoteCartEntry,
 } from '../types/catalogue';
 import { InquiryFormData, Language } from '../types/site';
-import { CATALOGUE_CURRENCY_CONFIG, CATALOGUE_PRICING_NOTICE, getCatalogueCategoryMeta } from '../data/productCatalogue';
+import { CATALOGUE_CURRENCY_CONFIG, getCatalogueCategoryMeta } from '../data/productCatalogue';
 
 export const QUOTE_CART_STORAGE_KEY = 'gp_quote_items';
 
@@ -86,10 +86,6 @@ export function filterAndSortCatalogue(
         const cmp = b.name[params.lang].localeCompare(a.name[params.lang], params.lang);
         return cmp !== 0 ? cmp : a.code.localeCompare(b.code);
       }
-      case 'price-asc':
-        return a.price !== b.price ? a.price - b.price : a.code.localeCompare(b.code);
-      case 'price-desc':
-        return b.price !== a.price ? b.price - a.price : a.code.localeCompare(b.code);
     }
   });
 }
@@ -240,17 +236,14 @@ export function buildQuoteSummaryText(
     lines.push(isAr ? 'المنتجات المختارة:' : 'Selected Products:');
     quoteItems.forEach(({ item, quantity }, idx) => {
       const catMeta = getCatalogueCategoryMeta(item.categoryId);
-      const priceStr = formatCataloguePrice(item.price, item.priceUnit, lang);
       lines.push(
         `${idx + 1}. [${item.code}] ${item.name[lang]} | ${
           isAr ? 'المقاس' : 'Size'
         }: ${item.size} | ${isAr ? 'القسم' : 'Category'}: ${catMeta.label[lang]} | ${
           isAr ? 'الكمية' : 'Qty'
-        }: ${quantity} | ${isAr ? 'السعر الأساسي' : 'Base Price'}: ${priceStr}`
+        }: ${quantity}`
       );
     });
-    lines.push('');
-    lines.push(CATALOGUE_PRICING_NOTICE[lang]);
   }
 
   lines.push('');

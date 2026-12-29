@@ -4,15 +4,12 @@ import { ArrowRight, Check, FilePlus2, Info } from 'lucide-react';
 import { getCatalogueFamilyImage, SITE_IMAGES } from '../data/assets';
 import { t } from '../data/content';
 import {
-  CATALOGUE_CURRENCY_CONFIG,
   CATALOGUE_ITEMS,
-  CATALOGUE_PRICING_NOTICE,
   getCatalogueCategoryMeta,
 } from '../data/productCatalogue';
 import { STAGE_HOTSPOTS, StageHotspot } from '../data/productStory';
 import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
 import { Language } from '../types/site';
-import { formatCataloguePrice } from '../utils/catalogue';
 import { getFamilySiblings, resolveItemByCode } from '../utils/productStory';
 import { InteractiveProductStage } from './InteractiveProductStage';
 import { Reveal } from './Reveal';
@@ -77,14 +74,14 @@ export function TechnicalHotspotsSection({
             </p>
             <h2 className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-tight text-[#101814]">
               {isAr
-                ? 'استكشف كل قطعة ومقاسها وسعرها الأساسي.'
+                ? 'استكشف كل قطعة ومقاسها ومواصفاتها.'
                 : 'Inspect Every Component Directly on the Assembly.'}
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="max-w-sm text-sm text-[#435048] leading-relaxed">
             {isAr
-              ? 'اضغط على أي رقم فوق صورة المنتجات الحقيقية لاستعراض رمز الصنف والمقاسات المتاحة وإضافته مباشرة لقائمة التسعير.'
-              : 'Select any numbered pin on the real Green Pipes hardware assembly to inspect exact SKUs, sizes, and base list prices.'}
+              ? 'اضغط على أي رقم فوق صورة المنتجات الحقيقية لاستعراض رمز الصنف والمقاسات المتاحة وإضافته مباشرة لقائمة الطلب.'
+              : 'Select any numbered pin on the real Green Pipes hardware assembly to inspect exact SKUs and available sizes.'}
           </Reveal>
         </div>
 
@@ -181,8 +178,7 @@ export function TechnicalHotspotsSection({
                     >
                       {sizeOptions.map((option) => (
                         <option key={option.id} value={option.id}>
-                          {option.size} — SKU {option.code} (
-                          {formatCataloguePrice(option.price, option.priceUnit, 'en')})
+                          {option.size} — SKU {option.code}
                         </option>
                       ))}
                     </select>
@@ -208,27 +204,26 @@ export function TechnicalHotspotsSection({
                     </dd>
                   </div>
                   <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">
-                      {isAr ? 'السعر الأساسي قبل الخصم' : 'Base List Price'}
-                    </dt>
-                    <dd
-                      dir={isAr && activeItem.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                      className="text-lg font-bold text-[#064E3B] font-tabular"
-                    >
-                      {formatCataloguePrice(activeItem.price, activeItem.priceUnit, lang)}
-                    </dd>
-                  </div>
-                  <div className="py-3 flex items-center justify-between gap-4">
-                    <dt className="text-[#5D6A62]">{isAr ? 'العملة' : 'Currency'}</dt>
-                    <dd className="text-xs text-[#5D6A62]">
-                      {t(CATALOGUE_CURRENCY_CONFIG.label, lang)}
+                    <dt className="text-[#5D6A62]">{isAr ? 'الفئة' : 'Product Range'}</dt>
+                    <dd className="text-[#101814] font-medium">
+                      {activeItem.productRange === 'uv-resistant'
+                        ? isAr
+                          ? 'مقاوم للأشعة فوق البنفسجية (أسود)'
+                          : 'UV-Resistant (Black)'
+                        : isAr
+                        ? 'قياسي'
+                        : 'Standard'}
                     </dd>
                   </div>
                 </dl>
 
                 <div className="flex items-start gap-2 text-[11.5px] text-[#5D6A62] leading-relaxed">
                   <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#064E3B]" />
-                  <span>{t(CATALOGUE_PRICING_NOTICE, lang)}</span>
+                  <span>
+                    {isAr
+                      ? 'أضف القطع والمقاسات المطلوبة للحصول على عرض سعر رسمي من فريق المبيعات.'
+                      : 'Add components and sizes to your list to receive an official quotation from our sales team.'}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

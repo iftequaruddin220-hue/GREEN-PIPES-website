@@ -137,10 +137,13 @@ test('filterAndSortCatalogue separates standard and UV, searches EN/AR/SKU/size,
     categoryId: 'valves-components',
     searchQuery: '',
     sizeFilter: '',
-    sortBy: 'price-desc',
+    sortBy: 'name-desc',
     lang: 'en',
   });
-  assert.equal(sortedDesc[0].price, 375);
+  assert.ok(sortedDesc.length > 0);
+  assert.ok(
+    sortedDesc[0].name.en.localeCompare(sortedDesc[sortedDesc.length - 1].name.en, 'en') >= 0
+  );
 
   const sizes = getAvailableSizes(CATALOGUE_ITEMS, 'tools-equipment');
   assert.ok(sizes.includes('20MM'));
@@ -178,7 +181,8 @@ test('quote cart helpers add, increment, update quantity, remove, and generate s
   );
   assert.match(summary, /\[10300\]/);
   assert.match(summary, /\[11826-B\]/);
-  assert.match(summary, /exclude 15% VAT/i);
+  assert.doesNotMatch(summary, /Base Price/i);
+  assert.doesNotMatch(summary, /15% VAT/i);
 
   cart = removeQuoteItem(cart, pipe.id);
   assert.equal(cart.length, 1);

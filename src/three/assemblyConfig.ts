@@ -205,6 +205,33 @@ export function computeWheelRotationDeg(selectedIndex: number, count: number): n
   return wrapped === 0 ? 0 : -(wrapped * (360 / count));
 }
 
+/** Returns shortest signed step count along a circular wheel from currentIndex to targetIndex. */
+export function computeShortestWheelStep(
+  currentIndex: number,
+  targetIndex: number,
+  count: number
+): number {
+  if (count <= 0) return 0;
+  const cur = wrapModelIndex(currentIndex, count);
+  const tgt = wrapModelIndex(targetIndex, count);
+  let diff = tgt - cur;
+  if (diff > count / 2) diff -= count;
+  if (diff < -count / 2) diff += count;
+  return diff;
+}
+
+/** Wraps a node's signed distance from a continuous wheel position into [-count/2, count/2]. */
+export function computeWrappedArcOffset(
+  nodeIndex: number,
+  wheelPosition: number,
+  count: number
+): number {
+  if (count <= 0) return 0;
+  let offset = ((nodeIndex - wheelPosition) % count + count) % count;
+  if (offset > count / 2) offset -= count;
+  return offset;
+}
+
 export function getAssemblyPalette(finish: AssemblyFinish): AssemblyPalette {
   if (finish === 'standard') {
     return {

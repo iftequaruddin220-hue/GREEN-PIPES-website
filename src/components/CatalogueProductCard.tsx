@@ -4,7 +4,6 @@ import { getCatalogueCategoryMeta } from '../data/productCatalogue';
 import { t } from '../data/content';
 import { CatalogueItem } from '../types/catalogue';
 import { Language } from '../types/site';
-import { formatCataloguePrice } from '../utils/catalogue';
 import { SafeImage } from './SafeImage';
 
 interface CatalogueProductCardProps {
@@ -25,7 +24,6 @@ export function CatalogueProductCard({
   const isAr = lang === 'ar';
   const isUv = item.productRange === 'uv-resistant';
   const category = getCatalogueCategoryMeta(item.categoryId);
-  const priceText = formatCataloguePrice(item.price, item.priceUnit, lang);
 
   return (
     <article
@@ -78,13 +76,10 @@ export function CatalogueProductCard({
             </div>
             <div className={isAr ? 'text-start' : 'text-end'}>
               <dt className="text-[11px] text-[#5D6A62]">
-                {isAr ? 'السعر الأساسي' : 'Base List Price'}
+                {isAr ? 'الفئة' : 'Range'}
               </dt>
-              <dd
-                dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                className="mt-0.5 text-sm font-bold text-[#064E3B] font-tabular inline-block"
-              >
-                {priceText}
+              <dd className="mt-0.5 text-sm font-semibold text-[#064E3B] inline-block">
+                {isUv ? (isAr ? 'مقاوم للأشعة UV' : 'UV-Resistant') : isAr ? 'قياسي' : 'Standard'}
               </dd>
             </div>
           </dl>

@@ -16,7 +16,6 @@ import {
 import { COMPANY_INFO, PRODUCT_SYSTEMS, t } from '../data/content';
 import {
   CATALOGUE_ITEMS,
-  CATALOGUE_PRICING_NOTICE,
   getCatalogueCategoryMeta,
 } from '../data/productCatalogue';
 import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
@@ -24,7 +23,6 @@ import { InquiryFormData, InquiryFormErrors, InquiryMode, Language, RouteState }
 import {
   buildMailtoHref,
   buildQuoteSummaryText,
-  formatCataloguePrice,
 } from '../utils/catalogue';
 import { buildHash } from '../utils/router';
 import {
@@ -560,13 +558,6 @@ export function ContactPage({
                                     </span>
                                     {' · '}
                                     {t(catMeta.shortLabel, lang)}
-                                    {' · '}
-                                    <span
-                                      dir={isAr && item.priceUnit === 'MT' ? 'rtl' : 'ltr'}
-                                      className="inline-block font-tabular font-semibold"
-                                    >
-                                      {formatCataloguePrice(item.price, item.priceUnit, lang)}
-                                    </span>
                                   </p>
                                 </div>
 
@@ -600,7 +591,11 @@ export function ContactPage({
                             );
                           })}
                           <div className="pt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#5D6A62]">
-                            <span>{t(CATALOGUE_PRICING_NOTICE, lang)}</span>
+                            <span>
+                              {isAr
+                                ? 'تُعدّ عروض الأسعار الرسمية وتُؤكَّد مباشرة من فريق المبيعات.'
+                                : 'Official quotations are prepared and confirmed directly by our sales team.'}
+                            </span>
                             <button
                               type="button"
                               onClick={onClearQuoteCart}
