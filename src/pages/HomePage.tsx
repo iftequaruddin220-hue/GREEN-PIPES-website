@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import {
@@ -15,13 +15,16 @@ import { CatalogueDetailModal } from '../components/CatalogueDetailModal';
 import { ChapterNav } from '../components/ChapterNav';
 import { DetailGallerySection } from '../components/DetailGallerySection';
 import { InlineQuoteBuilder } from '../components/InlineQuoteBuilder';
-import { LivePipeHero3D } from '../components/LivePipeHero3D';
 import { ProductFamilyShowcase } from '../components/ProductFamilyShowcase';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 import { TechnicalHotspotsSection } from '../components/TechnicalHotspotsSection';
 import { TestingSupervisionSection } from '../components/TestingSupervisionSection';
 import { WarrantyGuaranteeBand } from '../components/WarrantyGuaranteeBand';
+
+const LivePipeHero3D = lazy(() =>
+  import('../components/LivePipeHero3D').then((m) => ({ default: m.LivePipeHero3D }))
+);
 
 interface HomePageProps {
   lang: Language;
@@ -124,7 +127,18 @@ export function HomePage({
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="w-full max-w-[1160px] mt-2 sm:mt-3"
           >
-            <LivePipeHero3D lang={lang} />
+            <Suspense
+              fallback={
+                <div
+                  aria-hidden="true"
+                  className="w-full h-[300px] sm:h-[440px] lg:h-[500px] flex items-center justify-center"
+                >
+                  <div className="w-8 h-8 border-2 border-[#34D399]/30 border-t-[#34D399] rounded-full animate-spin" />
+                </div>
+              }
+            >
+              <LivePipeHero3D lang={lang} />
+            </Suspense>
           </motion.div>
         </div>
 
@@ -167,7 +181,7 @@ export function HomePage({
                 <div className="mt-6 space-y-4 text-[15.5px] text-white/75 leading-[1.7] max-w-xl">
                   <p>
                     {isAr
-                      ? 'تأسست شركة ومصنع الأنابيب الخضراء على يد محمد بن عبدالله الحسين، وتجمع بين خبرة تمتد لأكثر من 30 عاماً ومنشأة تصنيع متكاملة في المنطقة الصناعية بالخرج على مساحة 20,000 متر مربع.'
+                      ? 'تأسست شركة الأنابيب الخضراء على يد محمد بن عبدالله الحسين، وتجمع بين خبرة تمتد لأكثر من 30 عاماً ومنشأة تصنيع متكاملة في المنطقة الصناعية بالخرج على مساحة 20,000 متر مربع.'
                       : 'Founded by Mohammed bin Abdullah Al-Hussain, Green Pipes combines over 30 years of industry experience with a 20,000 m² manufacturing facility in Al-Kharj Industrial Area.'}
                   </p>
                   <p>

@@ -2,7 +2,6 @@ import { ArrowLeft, ArrowRight, Check, Info, ShieldCheck } from 'lucide-react';
 import { PRODUCT_SYSTEMS, t } from '../data/content';
 import { Language, ProductSlug, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
-import { FinalCta } from '../components/FinalCta';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -204,8 +203,6 @@ export function ProductDetailPage({ slug, lang, onNavigate }: ProductDetailPageP
           </div>
         </div>
       </section>
-
-      <FinalCta lang={lang} onNavigate={onNavigate} />
     </div>
   );
 }

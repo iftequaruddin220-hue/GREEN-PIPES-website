@@ -1,17 +1,26 @@
 import { useEffect, useState } from 'react';
-import { Building2, ChevronLeft, ChevronRight, Expand, Factory, MapPin, X } from 'lucide-react';
+import {
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  ExternalLink,
+  Factory,
+  MapPin,
+  Navigation,
+  X,
+} from 'lucide-react';
 import { COMPANY_INFO, FACTORY_GALLERY, VERIFIED_METRICS, t } from '../data/content';
-import { Language, RouteState } from '../types/site';
-import { buildHash } from '../utils/router';
+import { Language } from '../types/site';
+import { buildDirectionsUrl, buildMapsPlaceUrl } from '../components/GreenPipesLocationMap';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
 interface AboutPageProps {
   lang: Language;
-  onNavigate: (route: RouteState) => void;
 }
 
-export function AboutPage({ lang, onNavigate }: AboutPageProps) {
+export function AboutPage({ lang }: AboutPageProps) {
   const isAr = lang === 'ar';
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -39,11 +48,11 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
   return (
     <div className="pt-[72px] bg-[#F7F8F5]">
       {/* Editorial Masthead */}
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-24">
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-12 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <Reveal className="lg:col-span-8">
             <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-4">
-              {isAr ? 'عن شركة ومصنع الأنابيب الخضراء' : 'About Green Pipes Company'}
+              {isAr ? 'عن شركة الأنابيب الخضراء' : 'About Green Pipes Company'}
             </p>
             <h1 className="text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-tight text-[#101814]">
               {isAr
@@ -54,7 +63,7 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
           <Reveal delay={0.08} className="lg:col-span-4">
             <p className="text-[15.5px] text-[#435048] leading-relaxed">
               {isAr
-                ? 'تتخصص شركة ومصنع الأنابيب الخضراء في تصنيع وتوريد أنظمة الأنابيب الحرارية ووصلاتها للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة العربية السعودية.'
+                ? 'تتخصص شركة الأنابيب الخضراء في تصنيع وتوريد أنظمة الأنابيب الحرارية ووصلاتها للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة العربية السعودية.'
                 : 'Green Pipes Company specializes in manufacturing and supplying thermoplastic piping systems and fittings engineered for Saudi residential, commercial, and infrastructure demands.'}
             </p>
           </Reveal>
@@ -291,11 +300,11 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
                   className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] select-none"
                 />
               </div>
-              <div className="mt-4 max-w-[460px] mx-auto lg:mx-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-x-4 gap-y-1 text-xs text-white/60">
-                <span className="font-medium text-white/85 shrink-0">
+              <div className="mt-4 max-w-[460px] mx-auto lg:mx-0 flex flex-col gap-0.5 text-xs text-white/60">
+                <span className="font-semibold text-white/90">
                   {t(COMPANY_INFO.founder.name, lang)}
                 </span>
-                <span className="text-[#34D399] font-medium sm:text-end">
+                <span className="text-[#34D399] font-medium">
                   {t(COMPANY_INFO.founder.role, lang)}
                 </span>
               </div>
@@ -439,38 +448,87 @@ export function AboutPage({ lang, onNavigate }: AboutPageProps) {
       </section>
 
       {/* Riyadh HQ vs Al-Kharj Factory */}
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Reveal className="p-8 sm:p-10 bg-[#EEEFE9] border border-[#101814]/10 space-y-4">
-            <Building2 className="w-6 h-6 text-[#064E3B]" />
-            <h3 className="text-xl font-bold text-[#101814]">
-              {t(COMPANY_INFO.headOffice.label, lang)}
-            </h3>
-            <p className="text-sm text-[#435048] leading-relaxed flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-[#064E3B] shrink-0 mt-0.5" />
-              <span>{t(COMPANY_INFO.headOffice.address, lang)}</span>
-            </p>
-            <p className="text-xs text-[#5D6A62]">
-              {isAr
-                ? 'المبيعات، الاعتمادات الهندسية، طلبات التسعير، وتنسيق المشاريع.'
-                : 'Commercial management, technical submittals, BOQ quotations, and client coordination.'}
-            </p>
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <Reveal className="p-7 sm:p-10 bg-[#EEEFE9] border border-[#101814]/10 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <Building2 className="w-6 h-6 text-[#064E3B]" />
+              <h3 className="text-xl font-bold text-[#101814]">
+                {t(COMPANY_INFO.headOffice.label, lang)}
+              </h3>
+              <p className="text-sm text-[#435048] leading-relaxed flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#064E3B] shrink-0 mt-0.5" />
+                <span>{t(COMPANY_INFO.headOffice.address, lang)}</span>
+              </p>
+              <p className="text-xs text-[#5D6A62]">
+                {isAr
+                  ? 'المبيعات، الاعتمادات الهندسية، طلبات التسعير، وتنسيق المشاريع.'
+                  : 'Commercial management, technical submittals, BOQ quotations, and client coordination.'}
+              </p>
+            </div>
+            <div className="pt-4 border-t border-[#101814]/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+              <a
+                href={buildDirectionsUrl('hq')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#064E3B] hover:underline"
+              >
+                <Navigation className="w-3.5 h-3.5 shrink-0" />
+                <span>{isAr ? 'الحصول على الاتجاهات' : 'Get Directions'}</span>
+              </a>
+              <a
+                href={buildMapsPlaceUrl('hq')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#435048] hover:text-[#101814] transition-colors"
+              >
+                <span>{isAr ? 'خرائط Google' : 'Google Maps'}</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+            </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="p-8 sm:p-10 bg-[#EEEFE9] border border-[#101814]/10 space-y-4">
-            <Factory className="w-6 h-6 text-[#064E3B]" />
-            <h3 className="text-xl font-bold text-[#101814]">
-              {t(COMPANY_INFO.factory.label, lang)}
-            </h3>
-            <p className="text-sm text-[#435048] leading-relaxed flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-[#064E3B] shrink-0 mt-0.5" />
-              <span>{t(COMPANY_INFO.factory.address, lang)}</span>
-            </p>
-            <p className="text-xs text-[#5D6A62] font-tabular">
-              {isAr
-                ? 'منشأة صناعية بمساحة 20,000 م² تضم خطوط الإنتاج ومختبرات الفحص وضبط الجودة.'
-                : '20,000 m² industrial plant housing extrusion lines and quality testing laboratories.'}
-            </p>
+          <Reveal delay={0.08} className="p-7 sm:p-10 bg-[#EEEFE9] border border-[#101814]/10 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <Factory className="w-6 h-6 text-[#064E3B]" />
+              <h3 className="text-xl font-bold text-[#101814]">
+                {t(COMPANY_INFO.factory.label, lang)}
+              </h3>
+              <p className="text-sm text-[#435048] leading-relaxed flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#064E3B] shrink-0 mt-0.5" />
+                <span>{t(COMPANY_INFO.factory.address, lang)}</span>
+              </p>
+              <p className="text-xs text-[#5D6A62] font-tabular">
+                {isAr ? (
+                  <>
+                    منشأة صناعية بمساحة <bdi dir="ltr">20,000 m²</bdi> تضم خطوط الإنتاج ومختبرات
+                    الفحص وضبط الجودة.
+                  </>
+                ) : (
+                  '20,000 m² industrial plant housing extrusion lines and quality testing laboratories.'
+                )}
+              </p>
+            </div>
+            <div className="pt-4 border-t border-[#101814]/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+              <a
+                href={buildDirectionsUrl('plant')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#064E3B] hover:underline"
+              >
+                <Navigation className="w-3.5 h-3.5 shrink-0" />
+                <span>{isAr ? 'الحصول على الاتجاهات' : 'Get Directions'}</span>
+              </a>
+              <a
+                href={buildMapsPlaceUrl('plant')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#435048] hover:text-[#101814] transition-colors"
+              >
+                <span>{isAr ? 'خرائط Google' : 'Google Maps'}</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>

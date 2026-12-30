@@ -11,16 +11,13 @@ import {
 import {
   CATALOGUE_CATEGORIES,
   CATALOGUE_CREDENTIALS,
-  CATALOGUE_CURRENCY_CONFIG,
   CATALOGUE_ITEMS,
-  CATALOGUE_PRICING_NOTICE,
 } from '../data/productCatalogue';
 import {
+  buildQuoteCsv,
   buildQuoteSummaryText,
   filterAndSortCatalogue,
   filterAndSortProductFamilies,
-  formatCataloguePrice,
-  formatPriceSpan,
   formatSizeSpan,
   getAvailableSizes,
   getCategoryCounts,
@@ -54,58 +51,39 @@ test('every catalogue item has a unique id and unique SKU code', () => {
     codes.add(item.code);
     assert.ok(item.name.en.length > 0);
     assert.ok(item.name.ar.length > 0);
-    assert.ok(item.price > 0);
     assert.ok(item.sourcePage >= 2 && item.sourcePage <= 7);
   }
 });
 
-test('spot-checks exact PDF codes, suffixes, sizes, decimal prices, and MT units', () => {
+test('spot-checks exact SKU codes, suffixes, sizes, sourceNotes, and MT units', () => {
   const byCode = new Map(CATALOGUE_ITEMS.map((item) => [item.code, item]));
 
-  assert.equal(byCode.get('10310')?.price, 164.49);
+  assert.equal(byCode.get('10310')?.size, '63MM');
   assert.equal(byCode.get('10310')?.priceUnit, null);
-  assert.equal(byCode.get('10310-1')?.price, 28.36);
+  assert.equal(byCode.get('10310-1')?.size, '63MM');
   assert.equal(byCode.get('10310-1')?.priceUnit, 'MT');
-  assert.equal(byCode.get('10508-1')?.price, 0.96);
-  assert.equal(byCode.get('10534')?.price, 9.6);
-  assert.equal(byCode.get('10634')?.price, 10.1);
-  assert.equal(byCode.get('10716')?.price, 37.44);
+  assert.ok(byCode.get('10508-1'));
+  assert.ok(byCode.get('10534'));
+  assert.ok(byCode.get('10634'));
+  assert.ok(byCode.get('10716'));
   assert.equal(byCode.get('11408')?.size, '25 - 1/2"');
   assert.equal(byCode.get('11406')?.size, '25 - 3/4"');
-  assert.equal(byCode.get('11208')?.price, 8.75);
-  assert.equal(byCode.get('12004N')?.price, 69.0);
+  assert.ok(byCode.get('11208'));
+  assert.ok(byCode.get('12004N'));
   assert.equal(byCode.get('11815-B')?.productRange, 'standard');
   assert.equal(byCode.get('11822-B')?.size, '-');
-  assert.equal(byCode.get('11932')?.price, 74.52);
-  assert.equal(byCode.get('12722')?.price, 552.0);
-  assert.equal(byCode.get('10302-B(4MT)')?.price, 21.2);
+  assert.ok(byCode.get('11932'));
+  assert.ok(byCode.get('12722'));
   assert.ok(byCode.get('10302-B(4MT)')?.sourceNote);
   assert.equal(byCode.get('10314-B-1')?.priceUnit, 'MT');
-  assert.equal(byCode.get('10610-B')?.price, 8.39);
+  assert.ok(byCode.get('10610-B'));
   assert.equal(byCode.get('11414-B')?.size, '50 - 1"');
   assert.ok(byCode.get('11414-B')?.sourceNote);
-  assert.equal(byCode.get('10508-B-1')?.price, 1.2);
-  assert.equal(byCode.get('12004-B')?.price, 31.62);
+  assert.ok(byCode.get('10508-B-1'));
+  assert.ok(byCode.get('12004-B'));
   assert.equal(byCode.get('10758-B')?.size, '90 - 32 - 90');
-  assert.equal(byCode.get('11846-B')?.price, 555.0);
-});
-
-test('price formatter preserves decimals, appends MT only when stated, and invents no currency', () => {
-  assert.equal(CATALOGUE_CURRENCY_CONFIG.confirmed, false);
-  assert.equal(formatCataloguePrice(17, null, 'en'), '17.00');
-  assert.equal(formatCataloguePrice(28.36, 'MT', 'en'), '28.36 / MT');
-  assert.equal(formatCataloguePrice(28.36, 'MT', 'ar'), '28.36 / متر');
-  assert.equal(
-    formatCataloguePrice(45, 'MT', 'en', {
-      code: 'SAR',
-      symbol: 'SAR',
-      label: { en: 'SAR', ar: 'ر.س' },
-      confirmed: true,
-    }),
-    'SAR 45.00 / MT'
-  );
-  assert.match(CATALOGUE_PRICING_NOTICE.en, /exclude 15% VAT/i);
-  assert.match(CATALOGUE_PRICING_NOTICE.ar, /15٪/);
+  assert.ok(byCode.get('11846-B'));
+  assert.equal('price' in byCode.get('10310')!, false);
 });
 
 test('filterAndSortCatalogue separates standard and UV, searches EN/AR/SKU/size, and sorts cleanly', () => {
@@ -259,10 +237,9 @@ test('groupCatalogueByFamily groups all 313 SKUs into 58 families without losing
   assert.ok(allNoteCodes.includes('10302-B(4MT)'));
   assert.ok(allNoteCodes.includes('11414-B'));
 
-  // Spot-check mixed-unit pipes family and single-unit formatting.
+  // Spot-check mixed-unit pipes family and size span formatting.
   const pipes = families.find((f) => f.familyKey === 'pipes-pn20')!;
   assert.equal(pipes.uniformUnit, 'MIXED');
-  assert.match(formatPriceSpan(pipes, 'en'), /MT/);
   assert.match(formatSizeSpan(pipes, 'en'), /20MM/);
 });
 
@@ -360,4 +337,23 @@ test('quote cart adds sibling variants from the same family independently', () =
   cart = removeQuoteItem(cart, v20.id);
   assert.equal(cart.length, 1);
   assert.equal(cart[0].item.code, '10404');
+});
+
+test('buildQuoteCsv exports price-free BOM-prefixed CSV in EN and AR with formula safety', () => {
+  const pipe = CATALOGUE_ITEMS.find((i) => i.code === '10300')!;
+  const cart = upsertQuoteItem([], pipe, 12);
+
+  const csvEn = buildQuoteCsv(cart, 'en', 'GP-RFQ-1001');
+  assert.ok(csvEn.startsWith('\uFEFFReference,SKU Code,Product Name,Size,Category,Quantity'));
+  assert.match(csvEn, /GP-RFQ-1001,10300,/);
+  assert.match(csvEn, /,12$/);
+  assert.doesNotMatch(csvEn, /price|vat|17\.00/i);
+
+  const csvAr = buildQuoteCsv(cart, 'ar', 'GP-RFQ-1001');
+  assert.ok(csvAr.startsWith('\uFEFFالمرجع,رمز الصنف,اسم المنتج,المقاس,القسم,الكمية'));
+  assert.doesNotMatch(csvAr, /السعر|ضريبة|17\.00/i);
+
+  const dangerous = { ...pipe, name: { en: '=SUM(A1)', ar: '+HYPERLINK("x")' } };
+  const csvSafe = buildQuoteCsv(upsertQuoteItem([], dangerous, 1), 'en');
+  assert.match(csvSafe, /'=SUM\(A1\)/);
 });

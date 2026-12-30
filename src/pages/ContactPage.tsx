@@ -5,6 +5,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
   Factory,
   Info,
   Mail,
@@ -23,7 +24,9 @@ import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
 import { InquiryFormData, InquiryFormErrors, InquiryMode, Language, RouteState } from '../types/site';
 import {
   buildMailtoHref,
+  buildQuoteCsv,
   buildQuoteSummaryText,
+  downloadCsvFile,
 } from '../utils/catalogue';
 import { buildHash } from '../utils/router';
 import {
@@ -203,8 +206,8 @@ export function ContactPage({
 
   return (
     <div className="pt-[72px] bg-[#F7F8F5]">
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-20 lg:pt-20 lg:pb-28">
-        <Reveal className="max-w-3xl mb-14">
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-16 lg:pt-20 lg:pb-28">
+        <Reveal className="max-w-3xl mb-10 lg:mb-14">
           <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-4">
             {isAr ? 'التواصل وطلبات التسعير' : 'Contact & Quotation Desk'}
           </p>
@@ -290,7 +293,7 @@ export function ContactPage({
                   </pre>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <a
                     href={buildMailtoHref(
                       COMPANY_INFO.email,
@@ -299,16 +302,30 @@ export function ContactPage({
                         : `Green Pipes ${formData.mode === 'quote' ? 'RFQ' : 'Inquiry'} (${submittedRef})`,
                       preparedSummary
                     )}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors"
                   >
                     <Mail className="w-4 h-4" />
                     <span>{isAr ? 'فتح في تطبيق البريد' : 'Open in Email App'}</span>
                   </a>
 
+                  {quoteItems.length > 0 && formData.mode === 'quote' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const csv = buildQuoteCsv(quoteItems, lang, submittedRef);
+                        downloadCsvFile(`${submittedRef.toLowerCase()}.csv`, csv);
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#064E3B]/35 bg-white text-[#064E3B] text-sm font-semibold hover:border-[#064E3B] transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>{isAr ? 'تحميل CSV' : 'Download CSV'}</span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => handleCopy(preparedSummary, 'rfq-summary')}
-                    className="inline-flex items-center gap-2 px-5 py-3 border border-[#101814]/20 bg-[#F7F8F5] text-[#101814] text-sm font-semibold hover:border-[#064E3B] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#101814]/20 bg-[#F7F8F5] text-[#101814] text-sm font-semibold hover:border-[#064E3B] transition-colors"
                   >
                     {copiedKey === 'rfq-summary' ? (
                       <>
@@ -328,7 +345,7 @@ export function ContactPage({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="px-4 py-3 text-xs font-semibold text-[#5D6A62] hover:text-[#101814]"
+                    className="px-4 py-3 text-xs font-semibold text-[#5D6A62] hover:text-[#101814] text-center"
                   >
                     {isAr ? 'تعديل أو طلب جديد' : 'Start Another Request'}
                   </button>
@@ -621,8 +638,8 @@ export function ContactPage({
                         >
                           <option value="">
                             {isAr
-                              ? '+ أضف صنفاً مباشرة بالرمز (313 صنف)...'
-                              : '+ Quick-add a product SKU (313 items)...'}
+                              ? `+ أضف صنفاً مباشرة بالرمز (${CATALOGUE_ITEMS.length} صنف)...`
+                              : `+ Quick-add a product SKU (${CATALOGUE_ITEMS.length} items)...`}
                           </option>
                           {CATALOGUE_ITEMS.map((item) => (
                             <option key={item.id} value={item.code}>

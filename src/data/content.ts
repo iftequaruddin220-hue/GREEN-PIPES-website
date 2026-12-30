@@ -15,8 +15,8 @@ export function t(text: LocalizedText, lang: Language): string {
 export const COMPANY_INFO = {
   name: { en: 'Green Pipes', ar: 'الأنابيب الخضراء' },
   legalName: {
-    en: 'Green Pipes Company — Green Pipes Factory (GPF)',
-    ar: 'شركة ومصنع الأنابيب الخضراء',
+    en: 'Green Pipes Company',
+    ar: 'شركة الأنابيب الخضراء',
   },
   founder: {
     name: {
@@ -29,7 +29,7 @@ export const COMPANY_INFO = {
     },
     bio: {
       en: 'Trained technically at the Royal Institute and bringing a 27-year career in the government sector at the Ministry of Information, Mohammed established Green Pipes following extensive entrepreneurial leadership across major government projects and commercial agencies in the Kingdom of Saudi Arabia.',
-      ar: 'تأهل تقنياً في المعهد الملكي ويمتلك مسيرة مهنية تمتد لـ 27 عاماً في القطاع الحكومي بوزارة الإعلام، قبل أن يؤسس شركة ومصنع الأنابيب الخضراء امتداداً لخبرته الريادية في تنفيذ المشاريع الحكومية الكبرى والوكالات التجارية داخل المملكة العربية السعودية.',
+      ar: 'تأهل تقنياً في المعهد الملكي ويمتلك مسيرة مهنية تمتد لـ 27 عاماً في القطاع الحكومي بوزارة الإعلام، قبل أن يؤسس شركة الأنابيب الخضراء امتداداً لخبرته الريادية في تنفيذ المشاريع الحكومية الكبرى والوكالات التجارية داخل المملكة العربية السعودية.',
     },
   },
   ceo: {
@@ -40,7 +40,7 @@ export const COMPANY_INFO = {
     role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
     bio: {
       en: 'Leading Green Pipes Company’s operational execution and industrial growth across its Riyadh headquarters and 20,000 m² Al-Kharj manufacturing facility — advancing thermoplastic piping production, SASO and WRAS compliance, and dependable supply for residential, commercial, and infrastructure projects throughout the Kingdom.',
-      ar: 'يقود المسيرة التشغيلية والنمو الصناعي لشركة ومصنع الأنابيب الخضراء انطلاقاً من المقر الرئيسي بالرياض والمنشأة الصناعية بالخرج بمساحة 20,000 م² — مع التركيز على تطوير إنتاج أنظمة الأنابيب الحرارية، والالتزام باعتمادات SASO وWRAS، وضمان الإمداد الموثوق للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة.',
+      ar: 'يقود المسيرة التشغيلية والنمو الصناعي لشركة الأنابيب الخضراء انطلاقاً من المقر الرئيسي بالرياض والمنشأة الصناعية بالخرج بمساحة 20,000 م² — مع التركيز على تطوير إنتاج أنظمة الأنابيب الحرارية، والالتزام باعتمادات SASO وWRAS، وضمان الإمداد الموثوق للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة.',
     },
   },
   boardOfDirectors: [

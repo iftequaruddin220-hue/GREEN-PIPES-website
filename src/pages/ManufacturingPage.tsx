@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO, MANUFACTURING_STEPS, PRESSURE_TEST_STAGES, t } from '../data/content';
+import { ArrowRight, CheckCircle2, MapPin, ShieldCheck } from 'lucide-react';
+import {
+  COMPANY_INFO,
+  FACTORY_GALLERY,
+  MANUFACTURING_STEPS,
+  PRESSURE_TEST_STAGES,
+  t,
+} from '../data/content';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
 import { Reveal } from '../components/Reveal';
@@ -14,18 +20,23 @@ interface ManufacturingPageProps {
 
 export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) {
   const [activeStage, setActiveStage] = useState(1);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const isAr = lang === 'ar';
   const selectedStage =
     PRESSURE_TEST_STAGES.find((s) => s.stage === activeStage) ?? PRESSURE_TEST_STAGES[0];
+  const activePhoto = FACTORY_GALLERY[activePhotoIndex] ?? FACTORY_GALLERY[0];
 
   return (
     <div className="bg-[#101814] text-white">
       {/* Dark Hero */}
-      <section className="relative min-h-[72vh] flex flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.2),_transparent_60%),linear-gradient(135deg,#0B110E_0%,#064E3B_65%,#101814_100%)]">
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative min-h-[68vh] lg:min-h-[72vh] flex flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.2),_transparent_60%),linear-gradient(135deg,#0B110E_0%,#064E3B_65%,#101814_100%)]">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-12 lg:pt-36 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <Reveal className="lg:col-span-7 max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-4">
-              {t(COMPANY_INFO.factory.label, lang)} · 20,000 m²
+            <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-3 sm:mb-4">
+              {t(COMPANY_INFO.factory.label, lang)} ·{' '}
+              <span dir="ltr" className="inline-block font-tabular">
+                20,000 m²
+              </span>
             </p>
             <h1 className="text-[clamp(2.3rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-white">
               {isAr
@@ -38,19 +49,62 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
                 : 'Inside our 20,000 m² Al-Kharj Industrial Area plant, modern extrusion lines operate alongside dedicated physical and mechanical testing laboratories.'}
             </p>
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="bg-white p-5 sm:p-6 border border-white/20 shadow-2xl">
+          <Reveal delay={0.08} className="lg:col-span-5 space-y-2.5">
+            <div className="relative overflow-hidden border border-white/15 bg-[#0C1410] shadow-2xl aspect-[4/3]">
               <SafeImage
-                imageKey="hero"
-                alt={
-                  isAr
-                    ? 'تشكيلة منتجات الأنابيب الخضراء المصنّعة في مصنع الخرج'
-                    : 'Authentic Green Pipes PPR and UV-resistant piping, valves, and brass fittings'
-                }
+                src={activePhoto.src}
+                alt={t(activePhoto.caption, lang)}
                 priority
-                containerClassName="w-full aspect-[4/3] bg-white flex items-center justify-center"
-                className="w-full h-full object-contain"
+                containerClassName="w-full h-full bg-[#0C1410]"
+                className={`w-full h-full object-cover ${activePhoto.objectPosition ?? 'object-center'} transition-transform duration-500`}
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A110E]/92 via-[#0A110E]/50 to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-semibold text-[#6EE7B7] flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    <span>{isAr ? 'المنطقة الصناعية بالخرج' : 'Al-Kharj Industrial Area'}</span>
+                  </p>
+                  <p className="mt-0.5 text-xs sm:text-[13px] font-medium text-white">
+                    {t(activePhoto.caption, lang)}
+                  </p>
+                </div>
+                <span className="text-[11px] font-tabular text-white/70 shrink-0" dir="ltr">
+                  {String(activePhotoIndex + 1).padStart(2, '0')} /{' '}
+                  {String(FACTORY_GALLERY.length).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2" role="tablist" aria-label={isAr ? 'صور مصنع الخرج' : 'Al-Kharj factory views'}>
+              {FACTORY_GALLERY.map((photo, idx) => {
+                const selected = idx === activePhotoIndex;
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-label={t(photo.caption, lang)}
+                    onClick={() => setActivePhotoIndex(idx)}
+                    className={`relative overflow-hidden aspect-[4/3] border transition-all ${
+                      selected
+                        ? 'border-[#34D399] opacity-100'
+                        : 'border-white/15 opacity-55 hover:opacity-90 hover:border-white/40'
+                    }`}
+                  >
+                    <SafeImage
+                      src={photo.src}
+                      alt={t(photo.caption, lang)}
+                      containerClassName="w-full h-full bg-[#0C1410]"
+                      className={`w-full h-full object-cover ${photo.objectPosition ?? 'object-center'}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
           </Reveal>
         </div>

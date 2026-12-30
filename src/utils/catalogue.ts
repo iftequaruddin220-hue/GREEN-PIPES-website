@@ -3,7 +3,6 @@ import {
   CatalogueFilterCategoryId,
   CatalogueItem,
   CatalogueSortOption,
-  CurrencyConfig,
   FilteredProductFamily,
   PriceUnit,
   ProductFamily,
@@ -12,30 +11,9 @@ import {
 } from '../types/catalogue';
 import { InquiryFormData, Language } from '../types/site';
 import { getCatalogueFamilyImage } from '../data/assets';
-import { CATALOGUE_CURRENCY_CONFIG, getCatalogueCategoryMeta } from '../data/productCatalogue';
+import { getCatalogueCategoryMeta } from '../data/productCatalogue';
 
 export const QUOTE_CART_STORAGE_KEY = 'gp_quote_items';
-
-export function formatCataloguePrice(
-  price: number,
-  priceUnit: PriceUnit,
-  lang: Language,
-  currency: CurrencyConfig = CATALOGUE_CURRENCY_CONFIG
-): string {
-  const formattedNumber = price.toFixed(2);
-  const withCurrency = currency.confirmed
-    ? currency.symbol
-      ? `${currency.symbol} ${formattedNumber}`
-      : currency.code
-      ? `${formattedNumber} ${currency.code}`
-      : formattedNumber
-    : formattedNumber;
-
-  if (priceUnit === 'MT') {
-    return lang === 'ar' ? `${withCurrency} / متر` : `${withCurrency} / MT`;
-  }
-  return withCurrency;
-}
 
 export interface CatalogueFilterParams {
   categoryId: CatalogueFilterCategoryId;
@@ -257,6 +235,57 @@ export function buildQuoteSummaryText(
   return lines.join('\n');
 }
 
+function escapeCsvField(value: string | number): string {
+  const str = String(value);
+  // Neutralize spreadsheet formula prefixes and quote special CSV characters.
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  if (/[",\n\r]/.test(safe)) {
+    return `"${safe.replace(/"/g, '""')}"`;
+  }
+  return safe;
+}
+
+export function buildQuoteCsv(
+  quoteItems: readonly QuoteCartEntry[],
+  lang: Language,
+  referenceId?: string
+): string {
+  const isAr = lang === 'ar';
+  const headers = isAr
+    ? ['المرجع', 'رمز الصنف', 'اسم المنتج', 'المقاس', 'القسم', 'الكمية']
+    : ['Reference', 'SKU Code', 'Product Name', 'Size', 'Category', 'Quantity'];
+
+  const rows = quoteItems.map(({ item, quantity }) => {
+    const catMeta = getCatalogueCategoryMeta(item.categoryId);
+    return [
+      referenceId ?? '',
+      item.code,
+      item.name[lang],
+      item.size === '-' ? (isAr ? 'مقاس واحد' : 'Standard') : item.size,
+      catMeta.label[lang],
+      quantity,
+    ]
+      .map(escapeCsvField)
+      .join(',');
+  });
+
+  // Prefix UTF-8 BOM so Microsoft Excel renders Arabic text cleanly.
+  return '\uFEFF' + [headers.map(escapeCsvField).join(','), ...rows].join('\r\n');
+}
+
+export function downloadCsvFile(filename: string, csvContent: string): void {
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function buildMailtoHref(
   email: string,
   subject: string,
@@ -292,14 +321,10 @@ export function groupCatalogueByFamily(
       return diff !== 0 ? diff : a.localeCompare(b);
     });
 
-    let minPrice = first.price;
-    let maxPrice = first.price;
     let uniformUnit: PriceUnit | 'MIXED' = first.priceUnit;
     const sourceNotes: ProductFamilySourceNote[] = [];
 
     for (const v of variants) {
-      if (v.price < minPrice) minPrice = v.price;
-      if (v.price > maxPrice) maxPrice = v.price;
       if (uniformUnit !== 'MIXED' && v.priceUnit !== uniformUnit) {
         uniformUnit = 'MIXED';
       }
@@ -322,8 +347,6 @@ export function groupCatalogueByFamily(
       imageSrc: getCatalogueFamilyImage(first.familyKey),
       variants,
       sizes,
-      minPrice,
-      maxPrice,
       uniformUnit,
       hasSourceNotes: sourceNotes.length > 0,
       sourceNotes,
@@ -472,26 +495,3 @@ export function formatSizeSpan(family: ProductFamily, lang: Language): string {
   }
   return `${realSizes[0]} – ${realSizes[realSizes.length - 1]}`;
 }
-
-export function formatPriceSpan(family: ProductFamily, lang: Language): string {
-  if (family.uniformUnit === 'MIXED') {
-    const minItem = family.variants.reduce((acc, cur) => (cur.price < acc.price ? cur : acc));
-    const maxItem = family.variants.reduce((acc, cur) => (cur.price > acc.price ? cur : acc));
-    const minText = formatCataloguePrice(minItem.price, minItem.priceUnit, lang);
-    const maxText = formatCataloguePrice(maxItem.price, maxItem.priceUnit, lang);
-    const base = minText === maxText ? minText : `${minText} – ${maxText}`;
-    if (base.includes('MT') || base.includes('متر')) {
-      return base;
-    }
-    return lang === 'ar' ? `${base} (يشمل / متر)` : `${base} (incl. / MT)`;
-  }
-
-  const unit = family.uniformUnit;
-  if (family.minPrice === family.maxPrice) {
-    return formatCataloguePrice(family.minPrice, unit, lang);
-  }
-  const minText = formatCataloguePrice(family.minPrice, null, lang);
-  const maxText = formatCataloguePrice(family.maxPrice, unit, lang);
-  return `${minText} – ${maxText}`;
-}
-

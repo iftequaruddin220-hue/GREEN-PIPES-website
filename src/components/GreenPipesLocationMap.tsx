@@ -7,9 +7,9 @@ interface GreenPipesLocationMapProps {
   lang: Language;
 }
 
-type FacilityKey = 'hq' | 'plant';
+export type FacilityKey = 'hq' | 'plant';
 
-const FACILITY_CONFIG: Record<
+export const FACILITY_CONFIG: Record<
   FacilityKey,
   {
     query: string;
@@ -59,12 +59,12 @@ function buildEmbedUrl(facility: FacilityKey, lang: Language): string {
   return `https://maps.google.com/maps?${params.toString()}`;
 }
 
-function buildMapsPlaceUrl(facility: FacilityKey): string {
+export function buildMapsPlaceUrl(facility: FacilityKey): string {
   const { query } = FACILITY_CONFIG[facility];
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-function buildDirectionsUrl(facility: FacilityKey): string {
+export function buildDirectionsUrl(facility: FacilityKey): string {
   const { query } = FACILITY_CONFIG[facility];
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
 }

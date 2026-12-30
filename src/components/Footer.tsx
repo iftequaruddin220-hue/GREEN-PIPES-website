@@ -37,7 +37,7 @@ export function Footer({ lang, onNavigate, onToggleLang }: FooterProps) {
             </a>
             <p className="text-sm text-white/70 leading-relaxed max-w-sm">
               {isAr
-                ? 'شركة ومصنع سعودي متخصص في تصنيع وتوريد أنظمة الأنابيب الحرارية ووصلاتها (PPR / PPRC وHDPE) وفق المواصفات السعودية والأوروبية.'
+                ? 'شركة سعودية متخصصة في تصنيع وتوريد أنظمة الأنابيب الحرارية ووصلاتها (PPR / PPRC وHDPE) وفق المواصفات السعودية والأوروبية.'
                 : 'Saudi manufacturer specializing in PPR/PPRC and HDPE thermoplastic piping systems and fittings engineered to Saudi and European standards.'}
             </p>
             <div className="pt-2">

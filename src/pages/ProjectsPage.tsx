@@ -4,7 +4,6 @@ import { ArrowRight, Info } from 'lucide-react';
 import { APPLICATION_SECTORS, t } from '../data/content';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
-import { FinalCta } from '../components/FinalCta';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -21,8 +20,8 @@ export function ProjectsPage({ lang, onNavigate }: ProjectsPageProps) {
 
   return (
     <div className="pt-[72px] bg-[#F7F8F5]">
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-24">
-        <Reveal className="max-w-3xl mb-14">
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-14 lg:pt-20 lg:pb-24">
+        <Reveal className="max-w-3xl mb-10 lg:mb-14">
           <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-4">
             {isAr ? 'القطاعات والتطبيقات الهندسية' : 'Projects & Applications'}
           </p>
@@ -157,14 +156,12 @@ export function ProjectsPage({ lang, onNavigate }: ProjectsPageProps) {
             </p>
             <p>
               {isAr
-                ? 'التزاماً بالمصداقية المهنية، لا يتم نشر أي شعارات عملاء أو أسماء مشاريع تقديرية. يمكن للجهات الاستشارية والمقاولين طلب ملف سابقة الأعمال الرسمي مباشرة من المقر الرئيسي بالرياض.'
-                : 'Out of respect for accuracy and client confidentiality, this proposal avoids fabricated client logos or unverified project titles. Official project reference lists are available directly from Green Pipes headquarters upon formal request.'}
+                ? 'يمكن للجهات الاستشارية والمقاولين طلب قائمة المشاريع المرجعية المعتمدة وشهادات الإنجاز الرسمية مباشرة من المقر الرئيسي لشركة الأنابيب الخضراء بالرياض.'
+                : 'Official project reference lists and completion records are available directly from Green Pipes Company headquarters in Riyadh upon formal request.'}
             </p>
           </div>
         </div>
       </section>
-
-      <FinalCta lang={lang} onNavigate={onNavigate} />
     </div>
   );
 }

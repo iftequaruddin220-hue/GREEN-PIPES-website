@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildHash, isNavItemActive, parseRoute } from './router';
+import { getRouteMetadata } from './seo';
 
 test('parseRoute resolves home and unknown hashes to home', () => {
   assert.deepEqual(parseRoute(''), { page: 'home' });
@@ -49,4 +50,33 @@ test('isNavItemActive marks products nav active on product detail pages', () => 
   assert.equal(isNavItemActive('product-detail', 'products'), true);
   assert.equal(isNavItemActive('product-detail', 'about'), false);
   assert.equal(isNavItemActive('quality', 'quality'), true);
+});
+
+test('getRouteMetadata returns unique EN and AR titles and descriptions per route', () => {
+  const routes = [
+    { page: 'home' as const },
+    { page: 'about' as const },
+    { page: 'products' as const },
+    { page: 'product-detail' as const, productSlug: 'pprc' as const },
+    { page: 'product-detail' as const, productSlug: 'hdpe' as const },
+    { page: 'product-detail' as const, productSlug: 'valves-fittings' as const },
+    { page: 'manufacturing' as const },
+    { page: 'quality' as const },
+    { page: 'projects' as const },
+    { page: 'contact' as const, inquiryMode: 'quote' as const },
+    { page: 'contact' as const, inquiryMode: 'general' as const },
+  ];
+
+  const enTitles = new Set<string>();
+  const arTitles = new Set<string>();
+  for (const r of routes) {
+    const en = getRouteMetadata(r, 'en');
+    const ar = getRouteMetadata(r, 'ar');
+    assert.ok(en.title.length > 0 && en.description.length > 0);
+    assert.ok(ar.title.length > 0 && ar.description.length > 0);
+    assert.equal(enTitles.has(en.title), false, `Duplicate EN title: ${en.title}`);
+    assert.equal(arTitles.has(ar.title), false, `Duplicate AR title: ${ar.title}`);
+    enTitles.add(en.title);
+    arTitles.add(ar.title);
+  }
 });

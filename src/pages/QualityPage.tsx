@@ -2,18 +2,17 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import { CERTIFICATIONS, PRESSURE_TEST_STAGES, t } from '../data/content';
-import { Language, RouteState } from '../types/site';
+import { Language } from '../types/site';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
 interface QualityPageProps {
   lang: Language;
-  onNavigate: (route: RouteState) => void;
 }
 
 type CertFilter = 'all' | 'management' | 'conformity' | 'origin';
 
-export function QualityPage({ lang, onNavigate }: QualityPageProps) {
+export function QualityPage({ lang }: QualityPageProps) {
   const [filter, setFilter] = useState<CertFilter>('all');
   const isAr = lang === 'ar';
 
@@ -55,7 +54,7 @@ export function QualityPage({ lang, onNavigate }: QualityPageProps) {
 
   return (
     <div className="pt-[72px] bg-[#F7F8F5]">
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-20">
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 pb-14 lg:pt-20 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <Reveal className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-wider text-[#064E3B] mb-4">
@@ -70,7 +69,7 @@ export function QualityPage({ lang, onNavigate }: QualityPageProps) {
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[15.5px] text-[#435048] leading-relaxed">
               {isAr
-                ? 'تُدرج هذه الصفحة الشهادات والاعتمادات الموثقة رسمياً فقط لشركة ومصنع الأنابيب الخضراء، دون إضافة أي شعارات أو شهادات غير مؤكدة.'
+                ? 'تُدرج هذه الصفحة الشهادات والاعتمادات الموثقة رسمياً لشركة الأنابيب الخضراء، والتي تغطي أنظمة الجودة والبيئة والسلامة وملاءمة مياه الشرب والتصنيع الوطني.'
                 : 'Only officially verified certifications and conformity marks held by Green Pipes Company are published here, spanning quality, environment, safety, potable water suitability, and Saudi Made origin.'}
             </p>
           </Reveal>

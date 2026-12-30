@@ -3,19 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { HomePage } from './pages/HomePage';
-import { ManufacturingPage } from './pages/ManufacturingPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { QualityPage } from './pages/QualityPage';
 import { CATALOGUE_ITEMS } from './data/productCatalogue';
 import { CatalogueItem, QuoteCartEntry } from './types/catalogue';
 import { Language, RouteState } from './types/site';
@@ -27,6 +19,20 @@ import {
   upsertQuoteItem,
 } from './utils/catalogue';
 import { buildHash, parseRoute } from './utils/router';
+import { applyRouteMetadata } from './utils/seo';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const ManufacturingPage = lazy(() =>
+  import('./pages/ManufacturingPage').then((m) => ({ default: m.ManufacturingPage }))
+);
+const ProductDetailPage = lazy(() =>
+  import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage }))
+);
+const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
+const QualityPage = lazy(() => import('./pages/QualityPage').then((m) => ({ default: m.QualityPage })));
 
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
@@ -64,18 +70,16 @@ export default function App() {
   };
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title =
-      lang === 'ar'
-        ? 'الأنابيب الخضراء | أنظمة الأنابيب الحرارية — المملكة العربية السعودية'
-        : 'Green Pipes | Thermoplastic Piping Systems — Saudi Arabia';
     try {
       window.localStorage.setItem('gp_lang', lang);
     } catch {
       // ignore storage errors in restricted iframes
     }
   }, [lang]);
+
+  useEffect(() => {
+    applyRouteMetadata(route, lang);
+  }, [route.page, route.productSlug, route.inquiryMode, lang]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -118,7 +122,7 @@ export default function App() {
           />
         );
       case 'about':
-        return <AboutPage lang={lang} onNavigate={navigate} />;
+        return <AboutPage lang={lang} />;
       case 'products':
         return (
           <ProductsPage
@@ -140,7 +144,7 @@ export default function App() {
       case 'manufacturing':
         return <ManufacturingPage lang={lang} onNavigate={navigate} />;
       case 'quality':
-        return <QualityPage lang={lang} onNavigate={navigate} />;
+        return <QualityPage lang={lang} />;
       case 'projects':
         return <ProjectsPage lang={lang} onNavigate={navigate} />;
       case 'contact':
@@ -167,6 +171,10 @@ export default function App() {
         <Navbar
           currentPage={route.page}
           lang={lang}
+          quoteItems={quoteItems}
+          onUpdateQuoteQty={handleUpdateQuoteQty}
+          onRemoveQuoteItem={handleRemoveQuoteItem}
+          onClearQuoteCart={handleClearQuoteCart}
           onNavigate={navigate}
           onToggleLang={toggleLanguage}
         />
@@ -180,7 +188,18 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              {renderPage()}
+              <Suspense
+                fallback={
+                  <div
+                    aria-busy="true"
+                    className="min-h-[60vh] flex items-center justify-center bg-[#F7F8F5]"
+                  >
+                    <div className="w-8 h-8 border-2 border-[#064E3B]/25 border-t-[#064E3B] rounded-full animate-spin" />
+                  </div>
+                }
+              >
+                {renderPage()}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

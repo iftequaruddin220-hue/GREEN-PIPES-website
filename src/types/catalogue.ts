@@ -19,13 +19,6 @@ export type CatalogueSortOption = 'default' | 'name-asc' | 'name-desc';
 
 export type CatalogueViewMode = 'cards' | 'table';
 
-export interface CurrencyConfig {
-  code: string;
-  symbol: string;
-  label: LocalizedText;
-  confirmed: boolean;
-}
-
 export interface CatalogueItem {
   id: string;
   code: string;
@@ -34,7 +27,6 @@ export interface CatalogueItem {
   name: LocalizedText;
   categoryId: CatalogueCategoryId;
   size: string;
-  price: number;
   priceUnit: PriceUnit;
   productRange: ProductRange;
   sourcePage: number;
@@ -81,8 +73,6 @@ export interface ProductFamily {
   imageSrc: string;
   variants: CatalogueItem[];
   sizes: string[];
-  minPrice: number;
-  maxPrice: number;
   uniformUnit: PriceUnit | 'MIXED';
   hasSourceNotes: boolean;
   sourceNotes: ProductFamilySourceNote[];
