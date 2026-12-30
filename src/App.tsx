@@ -179,7 +179,7 @@ export default function App() {
           onToggleLang={toggleLanguage}
         />
 
-        <main className="flex-1">
+        <main className="flex-1 min-h-[100svh]">
           <AnimatePresence mode="wait">
             <motion.div
               key={routeKey}
@@ -192,7 +192,7 @@ export default function App() {
                 fallback={
                   <div
                     aria-busy="true"
-                    className="min-h-[60vh] flex items-center justify-center bg-[#F7F8F5]"
+                    className="min-h-[100svh] flex items-center justify-center bg-[#F7F8F5]"
                   >
                     <div className="w-8 h-8 border-2 border-[#064E3B]/25 border-t-[#064E3B] rounded-full animate-spin" />
                   </div>

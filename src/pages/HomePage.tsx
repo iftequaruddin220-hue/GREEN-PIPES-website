@@ -80,9 +80,8 @@ export function HomePage({
 
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-10 flex-1 flex flex-col items-center justify-center text-center">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-3xl mx-auto"
           >
             <p className="text-xs sm:text-[13px] font-medium text-[#34D399] mb-2.5 rtl:mb-4">
@@ -131,7 +130,7 @@ export function HomePage({
               fallback={
                 <div
                   aria-hidden="true"
-                  className="w-full h-[300px] sm:h-[440px] lg:h-[500px] flex items-center justify-center"
+                  className="w-full h-[588px] sm:h-[550px] lg:h-[500px] flex items-center justify-center"
                 >
                   <div className="w-8 h-8 border-2 border-[#34D399]/30 border-t-[#34D399] rounded-full animate-spin" />
                 </div>

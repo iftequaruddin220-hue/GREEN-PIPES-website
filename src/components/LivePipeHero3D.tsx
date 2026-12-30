@@ -208,7 +208,10 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     const assembly: PipeAssemblyHandle = createPipeAssembly(renderer);
     scene.add(assembly.group);
 
-    if (!isSoftwareGl) {
+    if (isSoftwareGl) {
+      assembly.setFlowEnabled(false);
+      setFlowEnabled(false);
+    } else {
       renderer.compile(scene, camera);
     }
 

@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+/private-backups/
+/docs/GREEN_PIPES_CODE_AUDIT.md
