@@ -105,33 +105,46 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   addSaddle(-1.42, BACK_Z);
   addSaddle(0.88, BACK_Z);
 
-  // Front green PN-20 pipe run
-  const leftPipe = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(2.35, PIPE_OUTER_R, PIPE_INNER_R)), rig.pprPipeMat)
+  // Front green PN-20 pipe run split cleanly at the coupler butt-joint seam (zero interpenetration)
+  const frontStubLeft = c.enableShadows(
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.42, PIPE_OUTER_R, PIPE_INNER_R, 0.018, 48, 'solid')), rig.pprPipeMat)
   );
-  leftPipe.rotation.z = Math.PI / 2;
-  leftPipe.rotation.x = 0.55;
-  leftPipe.position.set(-1.95, MAIN_Y, FRONT_Z);
-  c.group.add(leftPipe);
+  frontStubLeft.rotation.z = Math.PI / 2;
+  frontStubLeft.position.set(-2.90, MAIN_Y, FRONT_Z);
+  c.group.add(frontStubLeft);
 
   const leftBore = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(PIPE_INNER_R - 0.004, PIPE_INNER_R - 0.004, 0.45, 32, 1, true)),
+    c.trackGeom(new THREE.CylinderGeometry(PIPE_INNER_R - 0.01, PIPE_INNER_R - 0.01, 0.36, 32, 1, true)),
     rig.innerBoreMat
   );
   leftBore.rotation.z = Math.PI / 2;
-  leftBore.position.set(-2.9, MAIN_Y, FRONT_Z);
+  leftBore.position.set(-2.90, MAIN_Y, FRONT_Z);
   c.group.add(leftBore);
 
-  // Socket Coupler (10402)
+  const frontRunLeft = c.enableShadows(
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.46, PIPE_OUTER_R, PIPE_INNER_R, 0.018, 48, 'solid')), rig.pprPipeMat)
+  );
+  frontRunLeft.rotation.z = Math.PI / 2;
+  frontRunLeft.position.set(-1.85, MAIN_Y, FRONT_Z);
+  c.group.add(frontRunLeft);
+
+  const frontRunRight = c.enableShadows(
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.50, PIPE_OUTER_R, PIPE_INNER_R, 0.018, 48, 'solid')), rig.pprPipeMat)
+  );
+  frontRunRight.rotation.z = Math.PI / 2;
+  frontRunRight.position.set(-1.31, MAIN_Y, FRONT_Z);
+  c.group.add(frontRunRight);
+
+  // Socket Coupler (10402) centered over the butt-joint seam between frontTee (-2.06) and svL (-1.14)
   const couplerGroup = new THREE.Group();
-  couplerGroup.position.set(-1.86, MAIN_Y, FRONT_Z);
+  couplerGroup.position.set(-1.59, MAIN_Y, FRONT_Z);
   const couplerMesh = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeSocketSleeveGeometry(0.62, SOCKET_OUTER_R, SOCKET_INNER_R)), rig.pprSocketMat)
+    new THREE.Mesh(c.trackGeom(makeSocketSleeveGeometry(0.48, SOCKET_OUTER_R, SOCKET_INNER_R)), rig.pprSocketMat)
   );
   couplerMesh.rotation.z = Math.PI / 2;
   couplerGroup.add(couplerMesh);
   c.group.add(couplerGroup);
-  c.registerExplode(couplerGroup, [0, 0.78, 0], {
+  c.registerExplode(couplerGroup, [0, 0.72, 0], {
     stagger: [0.06, 0.8],
     guideMat: rig.guideLineMat,
   });
@@ -277,12 +290,12 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
     guideMat: rig.guideLineMat,
   });
 
-  // Connecting spool
+  // Connecting spool cleanly spanning between svR (-0.02) and ball valve body (0.50)
   const midSpool = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.62, PIPE_OUTER_R, PIPE_INNER_R)), rig.pprPipeMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.56, PIPE_OUTER_R, PIPE_INNER_R, 0.018, 48, 'solid')), rig.pprPipeMat)
   );
   midSpool.rotation.z = Math.PI / 2;
-  midSpool.position.set(0.19, MAIN_Y, FRONT_Z);
+  midSpool.position.set(0.17, MAIN_Y, FRONT_Z);
   c.group.add(midSpool);
 
   // Union Ball Valve (11920) with hollow-port chrome sphere revealed on explode
@@ -308,8 +321,8 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   bvBallWrap.position.set(bvX, MAIN_Y, FRONT_Z);
   const bvBallSpin = new THREE.Group();
   const bvBallBore = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(0.122, 0.122, 0.36, 28, 1, true)),
-    rig.innerBoreMat
+    c.trackGeom(new THREE.CylinderGeometry(0.12, 0.12, 0.362, 28, 1, true)),
+    rig.ballBoreMat
   );
   bvBallBore.rotation.z = Math.PI / 2;
   bvBallSpin.add(
@@ -328,14 +341,14 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
 
   // Twin Union Nuts + PTFE seals (clean axial X disassembly)
   const unionNutGeo = c.trackGeom(makeHexCollarGeometry(0.415, 0.258, 0.2, 0.024));
-  const unionCollarGeo = c.trackGeom(makeSocketSleeveGeometry(0.28, SOCKET_OUTER_R - 0.015, SOCKET_INNER_R));
+  const unionCollarGeo = c.trackGeom(makeSocketSleeveGeometry(0.22, SOCKET_OUTER_R - 0.015, SOCKET_INNER_R));
   const leftUnion = new THREE.Group();
-  leftUnion.position.set(bvX - 0.42, MAIN_Y, FRONT_Z);
+  leftUnion.position.set(bvX - 0.44, MAIN_Y, FRONT_Z);
   const luNut = c.enableShadows(new THREE.Mesh(unionNutGeo, rig.chromeMat));
   luNut.rotation.y = Math.PI / 2;
   const luCollar = c.enableShadows(new THREE.Mesh(unionCollarGeo, rig.pprSocketMat));
   luCollar.rotation.z = Math.PI / 2;
-  luCollar.position.set(-0.14, 0, 0);
+  luCollar.position.set(-0.13, 0, 0);
   const luPtfe = c.enableShadows(
     new THREE.Mesh(c.trackGeom(new THREE.TorusGeometry(0.24, 0.024, 14, 32)), rig.ptfeMat)
   );
@@ -343,24 +356,24 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   luPtfe.position.set(0.11, 0, 0);
   leftUnion.add(luNut, luCollar, luPtfe);
   c.group.add(leftUnion);
-  c.registerExplode(leftUnion, [-0.26, 0, 0], {
+  c.registerExplode(leftUnion, [-0.22, 0, 0], {
     rotOffset: [-Math.PI * 0.5, 0, 0],
     stagger: [0.08, 0.76],
     guideMat: rig.guideLineMat,
   });
 
   const rightUnion = new THREE.Group();
-  rightUnion.position.set(bvX + 0.42, MAIN_Y, FRONT_Z);
+  rightUnion.position.set(bvX + 0.44, MAIN_Y, FRONT_Z);
   const ruNut = c.enableShadows(new THREE.Mesh(unionNutGeo, rig.chromeMat));
   ruNut.rotation.y = Math.PI / 2;
   const ruCollar = c.enableShadows(new THREE.Mesh(unionCollarGeo, rig.pprSocketMat));
   ruCollar.rotation.z = Math.PI / 2;
-  ruCollar.position.set(0.14, 0, 0);
+  ruCollar.position.set(0.13, 0, 0);
   const ruPtfe = luPtfe.clone();
   ruPtfe.position.set(-0.11, 0, 0);
   rightUnion.add(ruNut, ruCollar, ruPtfe);
   c.group.add(rightUnion);
-  c.registerExplode(rightUnion, [0.34, 0, 0], {
+  c.registerExplode(rightUnion, [0.28, 0, 0], {
     rotOffset: [Math.PI * 0.5, 0, 0],
     stagger: [0.08, 0.76],
     guideMat: rig.guideLineMat,
@@ -389,14 +402,14 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
     guideMat: rig.guideLineMat,
   });
 
-  // Brass Hex Male Transition Adapter
+  // Brass Hex Male Transition Adapter (flush with rightUnion at rest, zero overlap)
   const adapterGroup = new THREE.Group();
-  adapterGroup.position.set(1.92, MAIN_Y, FRONT_Z);
+  adapterGroup.position.set(2.04, MAIN_Y, FRONT_Z);
   const adapterSpool = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.42, PIPE_OUTER_R, PIPE_INNER_R)), rig.pprPipeMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.38, PIPE_OUTER_R, PIPE_INNER_R, 0.018, 48, 'solid')), rig.pprPipeMat)
   );
   adapterSpool.rotation.z = Math.PI / 2;
-  adapterSpool.position.set(-0.22, 0, 0);
+  adapterSpool.position.set(-0.20, 0, 0);
   const hexCollar = c.enableShadows(
     new THREE.Mesh(c.trackGeom(makeHexCollarGeometry(0.39, 0.21, 0.28, 0.025)), rig.pprSocketMat)
   );
@@ -408,51 +421,46 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   brassSh.rotation.y = Math.PI / 2;
   brassSh.position.set(0.24, 0, 0);
   const brassThread = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.42, 0.225, 0.155, 0.015, 56)), rig.brassMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.42, 0.225, 0.155, 0.015, 56, 'thread')), rig.brassMat)
   );
   brassThread.rotation.z = Math.PI / 2;
   brassThread.position.set(0.46, 0, 0);
   const adapterBore = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(0.152, 0.152, 0.45, 28, 1, true)),
+    c.trackGeom(new THREE.CylinderGeometry(0.145, 0.145, 0.39, 28, 1, true)),
     rig.innerBoreMat
   );
   adapterBore.rotation.z = Math.PI / 2;
-  adapterBore.position.set(0.45, 0, 0);
+  adapterBore.position.set(0.46, 0, 0);
   const adapterGasket = c.enableShadows(
     new THREE.Mesh(c.trackGeom(new THREE.TorusGeometry(0.23, 0.024, 14, 32)), rig.gasketMat)
   );
   adapterGasket.rotation.y = Math.PI / 2;
-  adapterGasket.position.set(-0.42, 0, 0);
+  adapterGasket.position.set(-0.40, 0, 0);
   adapterGroup.add(adapterSpool, hexCollar, brassSh, brassThread, adapterBore, adapterGasket);
   c.group.add(adapterGroup);
-  c.registerExplode(adapterGroup, [0.92, 0.0, 0.0], {
+  c.registerExplode(adapterGroup, [0.88, 0.0, 0.0], {
     rotOffset: [Math.PI * 0.65, 0, 0],
     stagger: [0.06, 0.78],
     guideMat: rig.guideAccentMat,
   });
 
-  // Back UV pipe run
+  // Back UV pipe run anchored firmly on both rear saddle clamps
   const uvPipeGroup = new THREE.Group();
   uvPipeGroup.position.set(-0.55, MAIN_Y, BACK_Z);
   const uvMesh = c.enableShadows(
     new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(4.55, PIPE_OUTER_R, PIPE_INNER_R)), rig.uvPipeMat)
   );
   uvMesh.rotation.z = Math.PI / 2;
-  uvMesh.rotation.x = 0.65;
   const uvBore = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(PIPE_INNER_R - 0.004, PIPE_INNER_R - 0.004, 0.42, 32, 1, true)),
+    c.trackGeom(new THREE.CylinderGeometry(PIPE_INNER_R - 0.01, PIPE_INNER_R - 0.01, 0.38, 32, 1, true)),
     rig.innerBoreMat
   );
   uvBore.rotation.z = Math.PI / 2;
-  uvBore.position.set(-2.12, 0, 0);
+  uvBore.position.set(-2.08, 0, 0);
   uvPipeGroup.add(uvMesh, uvBore);
   c.group.add(uvPipeGroup);
-  c.registerExplode(uvPipeGroup, [0, 0, -0.56], {
-    stagger: [0.04, 0.8],
-    guideMat: rig.guideLineMat,
-  });
 
-  // Swept 90° elbow + brass female crown
+  // Swept 90° elbow + brass female crown sliding coaxially along +X off the UV pipe
   const elbowGroup = new THREE.Group();
   elbowGroup.position.set(1.68, MAIN_Y, BACK_Z);
   const bendRadius = 0.56;
@@ -474,17 +482,17 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   );
   eC2.position.set(bendRadius, bendRadius + 0.06, 0);
   const brassCrown = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.24, 0.245, 0.165, 0.016, 48)), rig.brassMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.24, 0.245, 0.165, 0.016, 48, 'thread')), rig.brassMat)
   );
   brassCrown.position.set(bendRadius, bendRadius + 0.28, 0);
   const crownInner = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(0.162, 0.162, 0.25, 28, 1, true)),
+    c.trackGeom(new THREE.CylinderGeometry(0.155, 0.155, 0.22, 28, 1, true)),
     rig.innerBoreMat
   );
-  crownInner.position.set(bendRadius, bendRadius + 0.26, 0);
+  crownInner.position.set(bendRadius, bendRadius + 0.28, 0);
   elbowGroup.add(elbowMesh, eC1, eC2, brassCrown, crownInner);
   c.group.add(elbowGroup);
-  c.registerExplode(elbowGroup, [0.68, 0, -0.56], {
+  c.registerExplode(elbowGroup, [0.72, 0, 0], {
     stagger: [0.1, 0.84],
     guideMat: rig.guideLineMat,
   });
@@ -593,8 +601,16 @@ export function createPipeAssembly(
         color: 0x06100b,
         roughness: 0.92,
         metalness: 0.0,
-        side: THREE.DoubleSide,
+        side: THREE.BackSide,
         clippingPlanes: [cutPlane],
+      })
+    ),
+    ballBoreMat: trackShared(
+      new THREE.MeshStandardMaterial({
+        color: 0x06100b,
+        roughness: 0.92,
+        metalness: 0.0,
+        side: THREE.BackSide,
       })
     ),
     chromeMat: trackShared(

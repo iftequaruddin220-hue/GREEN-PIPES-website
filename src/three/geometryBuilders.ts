@@ -1,59 +1,211 @@
 import * as THREE from 'three';
 
-/** Builds a hollow cylinder/pipe centered on local Y axis with beveled chamfers. */
+export type PipeUvMode = 'pipe' | 'thread' | 'solid';
+
+/**
+ * Builds a clean revolved hollow/solid profile with split sharp normals per segment
+ * and undistorted cylindrical UVs on the outer barrel (eliminates LatheGeometry
+ * corner-normal smearing and squeezed vertex-index UV banding).
+ */
+function buildCreasedLathe(
+  profile: Array<{ r: number; y: number }>,
+  radialSegments: number,
+  options?: {
+    /** Index of segment [i -> i+1] representing the primary cylindrical outer barrel. */
+    barrelSegIndex?: number;
+    uvMode?: PipeUvMode;
+    barrelLength?: number;
+    barrelHalfY?: number;
+    /** Cosine threshold above which adjacent segment normals blend smoothly. */
+    smoothDot?: number;
+  }
+): THREE.BufferGeometry {
+  const segCount = profile.length - 1;
+  const barrelIdx = options?.barrelSegIndex ?? -1;
+  const uvMode = options?.uvMode ?? 'pipe';
+  const barrelLen = options?.barrelLength ?? 1;
+  const barrelHalf = options?.barrelHalfY ?? barrelLen / 2;
+  const smoothDot = options?.smoothDot ?? 0.92;
+
+  // Precompute outward 2D face normals in (r, y) space for each profile segment.
+  // Going +y on outer wall gives outward normal (+1, 0).
+  const segNormals: Array<{ nr: number; ny: number; len: number }> = [];
+  let totalLen = 0;
+  for (let s = 0; s < segCount; s++) {
+    const dr = profile[s + 1].r - profile[s].r;
+    const dy = profile[s + 1].y - profile[s].y;
+    const len = Math.hypot(dr, dy) || 1e-6;
+    segNormals.push({ nr: dy / len, ny: -dr / len, len });
+    totalLen += len;
+  }
+
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+
+  // Build each segment as its own ring strip so sharp creases never bleed across faces.
+  let vCursor = 0;
+  let vertOffset = 0;
+
+  for (let s = 0; s < segCount; s++) {
+    const p0 = profile[s];
+    const p1 = profile[s + 1];
+    const nCur = segNormals[s];
+    const nPrev = s > 0 ? segNormals[s - 1] : null;
+    const nNext = s < segCount - 1 ? segNormals[s + 1] : null;
+
+    // Blend normal only across genuinely smooth curvature (e.g. dome caps, sphere arcs).
+    let n0r = nCur.nr;
+    let n0y = nCur.ny;
+    if (nPrev && nPrev.nr * nCur.nr + nPrev.ny * nCur.ny >= smoothDot) {
+      const br = nPrev.nr + nCur.nr;
+      const by = nPrev.ny + nCur.ny;
+      const bl = Math.hypot(br, by) || 1;
+      n0r = br / bl;
+      n0y = by / bl;
+    }
+
+    let n1r = nCur.nr;
+    let n1y = nCur.ny;
+    if (nNext && nNext.nr * nCur.nr + nNext.ny * nCur.ny >= smoothDot) {
+      const br = nNext.nr + nCur.nr;
+      const by = nNext.ny + nCur.ny;
+      const bl = Math.hypot(br, by) || 1;
+      n1r = br / bl;
+      n1y = by / bl;
+    }
+
+    const isBarrel = s === barrelIdx;
+    const vStart = vCursor / totalLen;
+    const vEnd = (vCursor + nCur.len) / totalLen;
+    vCursor += nCur.len;
+
+    const ringVerts = radialSegments + 1;
+    for (let j = 0; j <= radialSegments; j++) {
+      const frac = j / radialSegments;
+      const phi = frac * Math.PI * 2;
+      const sinP = Math.sin(phi);
+      const cosP = Math.cos(phi);
+
+      // Vertex 0 (p0)
+      positions.push(p0.r * sinP, p0.y, p0.r * cosP);
+      normals.push(n0r * sinP, n0y, n0r * cosP);
+
+      // Vertex 1 (p1)
+      positions.push(p1.r * sinP, p1.y, p1.r * cosP);
+      normals.push(n1r * sinP, n1y, n1r * cosP);
+
+      if (isBarrel && uvMode !== 'solid') {
+        if (uvMode === 'pipe') {
+          // Pipes rotate +PI/2 around Z so local +Y becomes -X (left) and -Y becomes +X (right).
+          // Map U left->right along pipe axis, V around circumference so text reads upright on +Z/+Y.
+          const u0 = (barrelHalf - p0.y) / barrelLen;
+          const u1 = (barrelHalf - p1.y) / barrelLen;
+          const vCirc = frac + 0.5;
+          uvs.push(u0, vCirc);
+          uvs.push(u1, vCirc);
+        } else {
+          // Threads: V spans 0..1 across full barrel length so all bump teeth stay sharp and parallel.
+          const v0 = (p0.y + barrelHalf) / barrelLen;
+          const v1 = (p1.y + barrelHalf) / barrelLen;
+          uvs.push(frac, v0);
+          uvs.push(frac, v1);
+        }
+      } else if (uvMode === 'pipe' || uvMode === 'solid') {
+        // Non-degenerate UVs inside the clean base-color strip (never 0-derivative, never hits text band).
+        uvs.push(frac, 0.02 + vStart * 0.09);
+        uvs.push(frac, 0.02 + vEnd * 0.09);
+      } else {
+        // Sockets, caps, threads non-barrel, and hollow balls get full continuous [0..1] cylindrical UVs.
+        uvs.push(frac, vStart);
+        uvs.push(frac, vEnd);
+      }
+    }
+
+    for (let j = 0; j < radialSegments; j++) {
+      const a = vertOffset + j * 2;
+      const b = a + 1;
+      const c = a + 2;
+      const d = a + 3;
+      // Outward CCW winding matching Three.js LatheGeometry convention (s upward -> outward normal)
+      indices.push(a, c, b);
+      indices.push(b, c, d);
+    }
+
+    vertOffset += ringVerts * 2;
+  }
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geom.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geom.setIndex(indices);
+  geom.computeBoundingSphere();
+  return geom;
+}
+
+/** Builds a hollow cylinder/pipe centered on local Y axis with crisp beveled chamfers and clean UVs. */
 export function makeHollowPipeGeometry(
   length: number,
   outerR: number,
   innerR: number,
   chamfer = 0.018,
-  radialSegments = 48
-): THREE.LatheGeometry {
+  radialSegments = 48,
+  uvMode: PipeUvMode = 'pipe'
+): THREE.BufferGeometry {
   const half = length / 2;
-  const pts: THREE.Vector2[] = [
-    new THREE.Vector2(innerR, -half + chamfer),
-    new THREE.Vector2(innerR + chamfer * 0.7, -half),
-    new THREE.Vector2(outerR - chamfer, -half),
-    new THREE.Vector2(outerR, -half + chamfer),
-    new THREE.Vector2(outerR, half - chamfer),
-    new THREE.Vector2(outerR - chamfer, half),
-    new THREE.Vector2(innerR + chamfer * 0.7, half),
-    new THREE.Vector2(innerR, half - chamfer),
-    new THREE.Vector2(innerR, -half + chamfer),
+  const ch = Math.min(chamfer, (outerR - innerR) * 0.4, length * 0.2);
+  const profile = [
+    { r: innerR, y: -half + ch },
+    { r: innerR + ch * 0.7, y: -half },
+    { r: outerR - ch, y: -half },
+    { r: outerR, y: -half + ch },
+    { r: outerR, y: half - ch },
+    { r: outerR - ch, y: half },
+    { r: innerR + ch * 0.7, y: half },
+    { r: innerR, y: half - ch },
+    { r: innerR, y: -half + ch },
   ];
-  const geom = new THREE.LatheGeometry(pts, radialSegments);
-  geom.computeVertexNormals();
-  return geom;
+  return buildCreasedLathe(profile, radialSegments, {
+    barrelSegIndex: 3, // segment from (outerR, -half+ch) -> (outerR, half-ch)
+    uvMode,
+    barrelLength: Math.max(0.001, length - ch * 2),
+    barrelHalfY: half - ch,
+    smoothDot: 0.99,
+  });
 }
 
-/** Builds a chamfered socket fusion sleeve with a raised center stop ring. */
+/** Builds a chamfered socket fusion sleeve with a raised center stop ring and crisp creases. */
 export function makeSocketSleeveGeometry(
   length: number,
   outerR: number,
   innerR: number,
   radialSegments = 48
-): THREE.LatheGeometry {
+): THREE.BufferGeometry {
   const h = length / 2;
   const ringR = outerR + 0.032;
   const ringH = Math.min(0.065, h * 0.26);
-  const ch = 0.024;
-  const pts: THREE.Vector2[] = [
-    new THREE.Vector2(innerR, -h + ch),
-    new THREE.Vector2(innerR + ch * 0.7, -h),
-    new THREE.Vector2(outerR - ch, -h),
-    new THREE.Vector2(outerR, -h + ch),
-    new THREE.Vector2(outerR, -ringH - 0.018),
-    new THREE.Vector2(ringR, -ringH),
-    new THREE.Vector2(ringR, ringH),
-    new THREE.Vector2(outerR, ringH + 0.018),
-    new THREE.Vector2(outerR, h - ch),
-    new THREE.Vector2(outerR - ch, h),
-    new THREE.Vector2(innerR + ch * 0.7, h),
-    new THREE.Vector2(innerR, h - ch),
-    new THREE.Vector2(innerR, -h + ch),
+  const ch = Math.min(0.022, (outerR - innerR) * 0.35, h * 0.2);
+  const profile = [
+    { r: innerR, y: -h + ch },
+    { r: innerR + ch * 0.7, y: -h },
+    { r: outerR - ch, y: -h },
+    { r: outerR, y: -h + ch },
+    { r: outerR, y: -ringH - 0.018 },
+    { r: ringR, y: -ringH },
+    { r: ringR, y: ringH },
+    { r: outerR, y: ringH + 0.018 },
+    { r: outerR, y: h - ch },
+    { r: outerR - ch, y: h },
+    { r: innerR + ch * 0.7, y: h },
+    { r: innerR, y: h - ch },
+    { r: innerR, y: -h + ch },
   ];
-  const geom = new THREE.LatheGeometry(pts, radialSegments);
-  geom.computeVertexNormals();
-  return geom;
+  return buildCreasedLathe(profile, radialSegments, {
+    uvMode: 'thread',
+    smoothDot: 0.99,
+  });
 }
 
 /** Builds a domed weld end cap oriented along local Y (+Y is rounded dome). */
@@ -61,18 +213,19 @@ export function makeEndCapGeometry(
   outerR: number,
   length = 0.42,
   radialSegments = 44
-): THREE.LatheGeometry {
-  const pts: THREE.Vector2[] = [
-    new THREE.Vector2(outerR * 0.74, 0),
-    new THREE.Vector2(outerR, 0.02),
-    new THREE.Vector2(outerR, length * 0.56),
-    new THREE.Vector2(outerR * 0.88, length * 0.8),
-    new THREE.Vector2(outerR * 0.58, length * 0.96),
-    new THREE.Vector2(0.004, length),
+): THREE.BufferGeometry {
+  const profile = [
+    { r: outerR * 0.74, y: 0 },
+    { r: outerR, y: 0.02 },
+    { r: outerR, y: length * 0.56 },
+    { r: outerR * 0.88, y: length * 0.8 },
+    { r: outerR * 0.58, y: length * 0.96 },
+    { r: 0.004, y: length },
   ];
-  const geom = new THREE.LatheGeometry(pts, radialSegments);
-  geom.computeVertexNormals();
-  return geom;
+  return buildCreasedLathe(profile, radialSegments, {
+    uvMode: 'thread',
+    smoothDot: 0.72,
+  });
 }
 
 /** Builds a rounded hex nut/collar extruded along local Z with central bore. */
@@ -202,26 +355,27 @@ export function makeSaddleClampGeometry(
   return geom;
 }
 
-/** Builds a hollow-port ball valve sphere (smooth chrome ball with visible bore tunnel). */
-export function makeHollowBallGeometry(outerR: number, boreR: number): THREE.LatheGeometry {
-  // Revolve partial arc around Y so a real through-hole exists along Y, then rotate Z=PI/2 to align bore with X
+/** Builds a hollow-port ball valve sphere with crisp machined port rims (bore aligned along X). */
+export function makeHollowBallGeometry(outerR: number, boreR: number): THREE.BufferGeometry {
   const halfAngle = Math.asin(Math.min(0.95, boreR / outerR));
-  const pts: THREE.Vector2[] = [];
-  const segs = 28;
-  // Inner bore wall bottom->top
   const halfH = Math.cos(halfAngle) * outerR;
-  pts.push(new THREE.Vector2(boreR, -halfH));
-  // Outer spherical profile bottom->top
+  const profile: Array<{ r: number; y: number }> = [];
+  const segs = 28;
+  profile.push({ r: boreR, y: -halfH });
   for (let i = 0; i <= segs; i++) {
     const t = i / segs;
     const phi = -Math.PI / 2 + halfAngle + t * (Math.PI - 2 * halfAngle);
-    pts.push(new THREE.Vector2(Math.cos(phi) * outerR, Math.sin(phi) * outerR));
+    profile.push({ r: Math.cos(phi) * outerR, y: Math.sin(phi) * outerR });
   }
-  pts.push(new THREE.Vector2(boreR, halfH));
-  pts.push(new THREE.Vector2(boreR, -halfH));
-  const geom = new THREE.LatheGeometry(pts, 44);
+  profile.push({ r: boreR, y: halfH });
+  profile.push({ r: boreR, y: -halfH });
+
+  const geom = buildCreasedLathe(profile, 44, {
+    uvMode: 'thread',
+    smoothDot: 0.85,
+  });
   geom.rotateZ(Math.PI / 2);
-  geom.computeVertexNormals();
+  geom.computeBoundingSphere();
   return geom;
 }
 

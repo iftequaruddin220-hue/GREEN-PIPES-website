@@ -77,9 +77,9 @@ export const MODEL_OPTIONS: ModelOption[] = [
     hasValveAction: true,
     presets: {
       hero: { position: [5.65, 3.55, 6.95], target: [-0.14, 0.54, -0.06] },
-      valve: { position: [1.7, 2.1, 3.25], target: [-0.55, 0.95, 0.48] },
-      detail: { position: [3.35, 1.35, 2.65], target: [1.85, 0.54, 0.52] },
-      top: { position: [-0.12, 7.2, 2.2], target: [-0.15, 0.38, -0.08] },
+      valve: { position: [2.85, 3.15, 5.45], target: [-0.45, 1.15, 0.35] },
+      detail: { position: [4.35, 1.95, 4.35], target: [1.65, 0.58, 0.45] },
+      top: { position: [-0.12, 7.6, 2.2], target: [-0.15, 0.38, -0.08] },
     },
   },
   {
@@ -93,8 +93,8 @@ export const MODEL_OPTIONS: ModelOption[] = [
     hasValveAction: true,
     presets: {
       hero: { position: [6.2, 4.05, 7.25], target: [-0.08, 1.48, 0.0] },
-      valve: { position: [2.65, 3.55, 3.85], target: [0.0, 1.9, 0.0] },
-      detail: { position: [3.15, 1.55, 3.4], target: [0.0, 0.95, 0.0] },
+      valve: { position: [2.95, 3.85, 4.65], target: [0.0, 1.9, 0.0] },
+      detail: { position: [4.25, 2.15, 4.85], target: [0.0, 1.25, 0.0] },
       top: { position: [0.0, 6.8, 2.0], target: [0.0, 1.05, 0.0] },
     },
   },
@@ -109,8 +109,8 @@ export const MODEL_OPTIONS: ModelOption[] = [
     hasValveAction: true,
     presets: {
       hero: { position: [5.85, 3.45, 6.65], target: [-0.1, 1.08, 0.0] },
-      valve: { position: [2.6, 2.65, 3.6], target: [0.0, 1.15, 0.0] },
-      detail: { position: [3.1, 1.35, 3.4], target: [0.15, 0.72, 0.0] },
+      valve: { position: [2.95, 2.95, 4.45], target: [0.0, 1.2, 0.0] },
+      detail: { position: [4.45, 1.95, 5.15], target: [0.15, 0.85, 0.0] },
       top: { position: [0.0, 6.9, 2.0], target: [0.0, 0.72, 0.0] },
     },
   },
@@ -125,8 +125,8 @@ export const MODEL_OPTIONS: ModelOption[] = [
     hasValveAction: false,
     presets: {
       hero: { position: [5.5, 3.35, 6.15], target: [-0.08, 1.02, 0.0] },
-      valve: { position: [2.35, 2.65, 3.65], target: [0.0, 1.25, 0.0] },
-      detail: { position: [3.6, 1.5, 2.95], target: [1.15, 0.7, 0.0] },
+      valve: { position: [2.75, 2.95, 4.45], target: [0.0, 1.25, 0.0] },
+      detail: { position: [4.45, 2.05, 4.45], target: [0.85, 0.82, 0.0] },
       top: { position: [0.0, 6.6, 1.95], target: [0.0, 0.65, 0.0] },
     },
   },

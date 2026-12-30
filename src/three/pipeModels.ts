@@ -31,6 +31,7 @@ export interface SharedMaterialRig {
   uvPipeMat: THREE.MeshPhysicalMaterial;
   uvFittingMat: THREE.MeshPhysicalMaterial;
   innerBoreMat: THREE.MeshStandardMaterial;
+  ballBoreMat: THREE.MeshStandardMaterial;
   chromeMat: THREE.MeshPhysicalMaterial;
   brassMat: THREE.MeshPhysicalMaterial;
   brassSmoothMat: THREE.MeshPhysicalMaterial;
@@ -324,7 +325,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
 
   // Left & Right explodable pipe stubs with visible chamfered bore
   const stubGeo = c.trackGeom(makeHollowPipeGeometry(0.95, pipeR, innerR));
-  const boreGeo = c.trackGeom(new THREE.CylinderGeometry(innerR - 0.004, innerR - 0.004, 0.55, 32, 1, true));
+  const boreGeo = c.trackGeom(new THREE.CylinderGeometry(innerR - 0.01, innerR - 0.01, 0.50, 32, 1, true));
   const leftStub = new THREE.Group();
   leftStub.position.set(-1.12, axisY, 0);
   const lsMesh = c.enableShadows(new THREE.Mesh(stubGeo, rig.pprPipeMat));
@@ -357,7 +358,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   const seatGroup = new THREE.Group();
   seatGroup.position.set(0, axisY + 0.56, 0);
   const seatRing = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.16, 0.25, 0.145, 0.015)), rig.brassMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.16, 0.25, 0.145, 0.015, 48, 'thread')), rig.brassMat)
   );
   seatGroup.add(seatRing);
   const seatOring = c.enableShadows(
@@ -547,8 +548,8 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
     new THREE.Mesh(c.trackGeom(makeHollowBallGeometry(0.32, 0.185)), rig.chromeMat)
   );
   const ballDarkBore = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(0.181, 0.181, 0.52, 32, 1, true)),
-    rig.innerBoreMat
+    c.trackGeom(new THREE.CylinderGeometry(0.175, 0.175, 0.522, 32, 1, true)),
+    rig.ballBoreMat
   );
   ballDarkBore.rotation.z = Math.PI / 2;
   ballSpinPivot.add(hollowBall, ballDarkBore);
@@ -611,7 +612,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
     cm.rotation.z = Math.PI / 2;
     collar.add(cm);
     const stub = c.enableShadows(
-      new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.48, pipeR, innerR)), rig.pprPipeMat)
+      new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.48, pipeR, innerR, 0.018, 48, 'solid')), rig.pprPipeMat)
     );
     stub.rotation.z = Math.PI / 2;
     stub.position.set(dir * 0.34, 0, 0);
@@ -784,11 +785,11 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
   const brassMale = new THREE.Group();
   brassMale.position.set(1.26, axisY, 0);
   const threadSleeve = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.54, 0.285, 0.19, 0.018, 56)), rig.brassMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.54, 0.285, 0.19, 0.018, 56, 'thread')), rig.brassMat)
   );
   threadSleeve.rotation.z = Math.PI / 2;
   const bore = new THREE.Mesh(
-    c.trackGeom(new THREE.CylinderGeometry(0.186, 0.186, 0.56, 32, 1, true)),
+    c.trackGeom(new THREE.CylinderGeometry(0.178, 0.178, 0.50, 32, 1, true)),
     rig.innerBoreMat
   );
   bore.rotation.z = Math.PI / 2;
@@ -820,7 +821,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
   );
   crownHex.rotation.x = Math.PI / 2;
   const crownThread = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.32, 0.305, 0.205, 0.015, 56)), rig.brassMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.32, 0.305, 0.205, 0.015, 56, 'thread')), rig.brassMat)
   );
   crownThread.position.set(0, 0.14, 0);
   femaleCrown.add(crownHex, crownThread);
@@ -896,7 +897,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
   );
   flangeHex.rotation.y = Math.PI / 2;
   const brassInlet = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.46, 0.3, 0.21, 0.016, 52)), rig.brassMat)
+    new THREE.Mesh(c.trackGeom(makeHollowPipeGeometry(0.46, 0.3, 0.21, 0.016, 52, 'thread')), rig.brassMat)
   );
   brassInlet.rotation.z = Math.PI / 2;
   brassInlet.position.set(-0.28, 0, 0);
@@ -924,10 +925,10 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
 
   // 5 Symmetrical Branch Tees + Risers + Brass Unions + Mini Stop Valve Handwheels
   const teeSleeveGeo = c.trackGeom(makeSocketSleeveGeometry(0.56, headerR + 0.085, headerR - 0.01));
-  const branchNeckGeo = c.trackGeom(makeHollowPipeGeometry(0.44, 0.165, 0.11));
+  const branchNeckGeo = c.trackGeom(makeHollowPipeGeometry(0.44, 0.165, 0.11, 0.018, 48, 'solid'));
   const unionHexGeo = c.trackGeom(makeHexCollarGeometry(0.24, 0.11, 0.14, 0.018));
   const miniWheelGeo = c.trackGeom(makeHandwheelGeometry(0.68));
-  const outletGeo = c.trackGeom(makeHollowPipeGeometry(0.32, 0.12, 0.075, 0.012, 40));
+  const outletGeo = c.trackGeom(makeHollowPipeGeometry(0.32, 0.12, 0.075, 0.012, 40, 'thread'));
 
   const branchXs = [-1.6, -0.8, 0.0, 0.8, 1.6];
   branchXs.forEach((bx, idx) => {

@@ -24,23 +24,27 @@ function makePipePrintTexture(
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle longitudinal extrusion sheen streaks
-  for (let i = 0; i < 64; i++) {
-    const y = (i / 64) * canvas.height;
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.03)';
-    ctx.fillRect(0, y, canvas.width, 4);
+  // Subtle longitudinal extrusion sheen streaks along U (pipe axis)
+  for (let i = 0; i < 48; i++) {
+    const y = (i / 48) * canvas.height;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.018)' : 'rgba(0,0,0,0.022)';
+    ctx.fillRect(0, y, canvas.width, 5);
   }
 
-  // Printed manufacturer stripe running down the pipe
-  ctx.fillStyle = accentHex;
-  ctx.fillRect(0, 224, canvas.width, 6);
-  ctx.fillRect(0, 286, canvas.width, 4);
+  // Draw markings at both top/front (+Z/+Y) and opposite side of pipe circumference
+  const bands = [128, 384];
+  for (const cy of bands) {
+    ctx.fillStyle = accentHex;
+    ctx.fillRect(0, cy - 22, canvas.width, 3);
+    ctx.fillRect(0, cy + 19, canvas.width, 3);
 
-  ctx.fillStyle = inkHex;
-  ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(label, 38, 258);
-  ctx.fillText(label, 550, 258);
+    ctx.fillStyle = inkHex;
+    ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 256, cy);
+    ctx.fillText(label, 768, cy);
+  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -57,14 +61,16 @@ function makeThreadBumpTexture(maxAnisotropy: number): THREE.CanvasTexture {
   canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
 
+  // Sharp sawtooth V-thread profile along V so all 16 machined grooves read crisply
+  const teeth = 16;
   const grad = ctx.createLinearGradient(0, 0, 0, 256);
-  const teeth = 20;
-  for (let i = 0; i <= teeth; i++) {
-    const p = i / teeth;
-    grad.addColorStop(Math.min(1, p), '#090909');
-    if (i < teeth) {
-      grad.addColorStop(Math.min(1, p + 0.45 / teeth), '#ffffff');
-    }
+  for (let i = 0; i < teeth; i++) {
+    const p0 = i / teeth;
+    const pPeak = Math.min(1, p0 + 0.45 / teeth);
+    const pNext = Math.min(1, (i + 1) / teeth - 0.001);
+    grad.addColorStop(p0, '#050505');
+    grad.addColorStop(pPeak, '#ffffff');
+    grad.addColorStop(pNext, '#080808');
   }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
@@ -89,7 +95,7 @@ function makeMicroGrainRoughnessTexture(maxAnisotropy: number): THREE.CanvasText
     return (seed - 1) / 2147483646;
   };
   for (let i = 0; i < img.data.length; i += 4) {
-    const v = 110 + Math.floor(rand() * 34);
+    const v = 104 + Math.floor(rand() * 34);
     img.data[i] = v;
     img.data[i + 1] = v;
     img.data[i + 2] = v;
@@ -129,16 +135,16 @@ export function createPipeTextures(renderer: THREE.WebGLRenderer): ProceduralTex
 
   const pprPipeMap = makePipePrintTexture(
     '#077040',
-    'rgba(4, 24, 14, 0.78)',
-    'rgba(3, 30, 17, 0.42)',
+    'rgba(220, 252, 231, 0.72)',
+    'rgba(4, 34, 19, 0.36)',
     'GREEN PIPES · PN-20 · SASO · KSA',
     maxAnisotropy
   );
 
   const uvPipeMap = makePipePrintTexture(
     '#181c20',
-    'rgba(220, 232, 226, 0.65)',
-    'rgba(165, 180, 175, 0.24)',
+    'rgba(226, 238, 233, 0.68)',
+    'rgba(148, 163, 158, 0.24)',
     'GREEN PIPES · UV-RESISTANT · SASO',
     maxAnisotropy
   );
