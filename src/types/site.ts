@@ -12,13 +12,9 @@ export type PageId =
 
 export type ProductSlug = 'pprc' | 'hdpe' | 'valves-fittings';
 
-export type InquiryMode = 'quote' | 'general';
-
 export interface RouteState {
   page: PageId;
   productSlug?: ProductSlug;
-  preselectedProduct?: string;
-  inquiryMode?: InquiryMode;
 }
 
 export interface LocalizedText {
@@ -80,14 +76,9 @@ export interface ApplicationSector {
 }
 
 export interface InquiryFormData {
-  mode: InquiryMode;
   fullName: string;
-  companyName: string;
   email: string;
   phone: string;
-  city: string;
-  productSystem: string;
-  projectType: string;
   message: string;
 }
 
@@ -96,5 +87,4 @@ export interface InquiryFormErrors {
   email?: string;
   phone?: string;
   message?: string;
-  productSystem?: string;
 }

@@ -13,13 +13,12 @@ import {
   clampPanOffset,
   getDistinctFamiliesInCategory,
   getFamilySiblings,
-  getQuoteItemCount,
   resolveItemByCode,
   validateHotspotBounds,
 } from './productStory';
 
-test('all 6 storytelling product families resolve to real local assets and valid SKUs', () => {
-  assert.equal(STORY_PRODUCT_FAMILIES.length, 6);
+test('all 5 storytelling product families resolve to real local assets and valid SKUs', () => {
+  assert.equal(STORY_PRODUCT_FAMILIES.length, 5);
   for (const family of STORY_PRODUCT_FAMILIES) {
     const diskPath = path.join(process.cwd(), 'public', family.imageSrc.replace(/^\//, ''));
     assert.equal(fs.existsSync(diskPath), true, `Missing asset: ${family.imageSrc}`);
@@ -55,10 +54,10 @@ test('detail gallery items resolve to existing local images and real SKUs when d
   }
 });
 
-test('story chapters cover overview through section 05 quote builder', () => {
+test('story chapters cover overview through section 04', () => {
   assert.deepEqual(
     STORY_CHAPTERS.map((c) => c.id),
-    ['ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5']
+    ['ch0', 'ch1', 'ch2', 'ch3', 'ch4']
   );
 });
 
@@ -69,11 +68,9 @@ test('distinct families helper groups catalogue categories cleanly', () => {
   assert.equal(totalCount, 99);
 });
 
-test('pan clamping and quote item totals behave accurately', () => {
+test('pan clamping behaves accurately', () => {
   assert.equal(clampPanOffset(50, 1, 600), 0);
   assert.equal(clampPanOffset(500, 2, 600), 300);
   assert.equal(clampPanOffset(-500, 2, 600), -300);
   assert.equal(clampPanOffset(120, 2, 600), 120);
-  assert.equal(getQuoteItemCount([{ quantity: 2 }, { quantity: 5 }]), 7);
-  assert.equal(getQuoteItemCount([]), 0);
 });

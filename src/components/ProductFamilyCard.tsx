@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Check, Info, Plus } from 'lucide-react';
+import { ArrowUpRight, Info } from 'lucide-react';
 import { getCatalogueCategoryMeta } from '../data/productCatalogue';
 import { t } from '../data/content';
-import { CatalogueItem, FilteredProductFamily } from '../types/catalogue';
+import { FilteredProductFamily } from '../types/catalogue';
 import { Language } from '../types/site';
 import { formatSizeSpan } from '../utils/catalogue';
 import { SafeImage } from './SafeImage';
@@ -12,17 +12,13 @@ const MAX_SIZE_CHIPS = 4;
 interface ProductFamilyCardProps {
   entry: FilteredProductFamily;
   lang: Language;
-  quoteQtyById: Map<string, number>;
   onViewSpecifications: (entry: FilteredProductFamily) => void;
-  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
 }
 
 export function ProductFamilyCard({
   entry,
   lang,
-  quoteQtyById,
   onViewSpecifications,
-  onAddToQuote,
 }: ProductFamilyCardProps) {
   const { family, matchingVariantIds, matchedByVariantFilter } = entry;
   const isAr = lang === 'ar';
@@ -55,12 +51,6 @@ export function ProductFamilyCard({
 
   const activeVariant =
     previewVariants.find((v) => v.id === activeVariantId) ?? previewVariants[0];
-  const activeQty = activeVariant ? quoteQtyById.get(activeVariant.id) ?? 0 : 0;
-
-  const selectedInFamilyCount = family.variants.reduce(
-    (sum, variant) => sum + (quoteQtyById.has(variant.id) ? 1 : 0),
-    0
-  );
 
   const variantCountLabel = isAr
     ? variantCount === 1
@@ -106,19 +96,7 @@ export function ProductFamilyCard({
           className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
 
-        {/* Quiet Corner Indicators Only When Meaningful */}
-        {selectedInFamilyCount > 0 && (
-          <span
-            className={`absolute top-3 ${
-              isAr ? 'left-3' : 'right-3'
-            } inline-flex items-center gap-1 px-2 py-0.5 bg-[#064E3B] text-white text-[11px] font-medium font-tabular`}
-          >
-            <Check className="w-3 h-3 text-[#34D399]" />
-            <span>
-              {isAr ? `${selectedInFamilyCount} مضاف` : `${selectedInFamilyCount} in quote`}
-            </span>
-          </span>
-        )}
+        {/* Quiet Corner Indicator Only When Meaningful */}
 
         {family.hasSourceNotes && (
           <span
@@ -210,7 +188,6 @@ export function ProductFamilyCard({
             {previewVariants.map((variant) => {
               const selected = activeVariant?.id === variant.id;
               const isMatch = matchedByVariantFilter && matchingVariantIds.has(variant.id);
-              const inQuote = quoteQtyById.has(variant.id);
               const baseSize = variant.size === '-' ? (isAr ? 'قياسي' : 'Standard') : variant.size;
               const codeSuffixMatch = variant.code.match(/\(([^)]+)\)/);
               const hasDuplicateSize =
@@ -234,8 +211,6 @@ export function ProductFamilyCard({
                         : 'bg-[#064E3B] text-white border-[#064E3B]'
                       : isMatch
                       ? 'bg-[#10B981]/10 text-[#064E3B] border-[#10B981]/45 hover:border-[#064E3B]'
-                      : inQuote
-                      ? 'bg-[#F0FDF4] text-[#064E3B] border-[#064E3B]/40 hover:border-[#064E3B]'
                       : 'bg-[#F7F8F5] text-[#435048] border-[#101814]/12 hover:border-[#101814]/35 hover:text-[#101814]'
                   }`}
                 >
@@ -255,54 +230,23 @@ export function ProductFamilyCard({
             )}
           </div>
 
-          {/* Selected Variant Code & One-Click Quote Bar */}
+          {/* Selected Variant Code Readout */}
           {activeVariant && (
             <div className="mt-3 pt-3 border-t border-[#101814]/8 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[10.5px] text-[#5D6A62] leading-none">
-                  {isAr ? 'رمز الصنف' : 'Product Code'}
-                </p>
-                <div className="mt-1 flex items-center gap-1.5">
-                  <span
-                    dir="ltr"
-                    className="font-mono text-[13px] font-semibold text-[#101814] font-tabular"
-                  >
-                    {activeVariant.code}
-                  </span>
-                  {activeVariant.priceUnit === 'MT' && (
-                    <span className="text-[11px] text-[#5D6A62]">/ MT</span>
-                  )}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onAddToQuote(activeVariant, 1)}
-                aria-label={
-                  isAr
-                    ? `إضافة ${activeVariant.code} (${activeVariant.size}) إلى قائمة التسعير`
-                    : `Add ${activeVariant.code} (${activeVariant.size}) to quote list`
-                }
-                className={`inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
-                  activeQty > 0
-                    ? 'bg-[#064E3B] text-white border-[#064E3B] hover:bg-[#0A5F49]'
-                    : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B] hover:text-[#064E3B]'
-                }`}
-              >
-                {activeQty > 0 ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
-                    <span className="font-tabular">
-                      {isAr ? `مضاف (${activeQty})` : `Added (${activeQty})`}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>{isAr ? 'إضافة للتسعير' : 'Add to Quote'}</span>
-                  </>
+              <p className="text-[11px] text-[#5D6A62] leading-none">
+                {isAr ? 'رمز الصنف' : 'Product Code'}
+              </p>
+              <div className="flex items-center gap-1.5">
+                <span
+                  dir="ltr"
+                  className="font-mono text-[13px] font-semibold text-[#101814] font-tabular"
+                >
+                  {activeVariant.code}
+                </span>
+                {activeVariant.priceUnit === 'MT' && (
+                  <span className="text-[11px] text-[#5D6A62]">/ MT</span>
                 )}
-              </button>
+              </div>
             </div>
           )}
 

@@ -76,7 +76,7 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 11,
     hasValveAction: true,
     presets: {
-      hero: { position: [5.45, 3.25, 6.45], target: [-0.24, 0.34, -0.04] },
+      hero: { position: [5.65, 3.55, 6.95], target: [-0.14, 0.54, -0.06] },
       valve: { position: [1.7, 2.1, 3.25], target: [-0.55, 0.95, 0.48] },
       detail: { position: [3.35, 1.35, 2.65], target: [1.85, 0.54, 0.52] },
       top: { position: [-0.12, 7.2, 2.2], target: [-0.15, 0.38, -0.08] },
@@ -92,8 +92,8 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 10,
     hasValveAction: true,
     presets: {
-      hero: { position: [6.05, 4.1, 6.95], target: [-0.1, 1.62, 0.0] },
-      valve: { position: [2.65, 3.55, 3.85], target: [0.0, 2.0, 0.0] },
+      hero: { position: [6.2, 4.05, 7.25], target: [-0.08, 1.48, 0.0] },
+      valve: { position: [2.65, 3.55, 3.85], target: [0.0, 1.9, 0.0] },
       detail: { position: [3.15, 1.55, 3.4], target: [0.0, 0.95, 0.0] },
       top: { position: [0.0, 6.8, 2.0], target: [0.0, 1.05, 0.0] },
     },
@@ -240,8 +240,8 @@ export function getAssemblyPalette(finish: AssemblyFinish): AssemblyPalette {
       uvBodyHex: 0x067441,
       handwheelHex: 0xc91b22,
       leverHex: 0x155d9c,
-      brassHex: 0xc9a04c,
-      chromeHex: 0xdbe2e5,
+      brassHex: 0xc99a3e,
+      chromeHex: 0x9aa6ad,
     };
   }
   if (finish === 'uv') {
@@ -251,8 +251,8 @@ export function getAssemblyPalette(finish: AssemblyFinish): AssemblyPalette {
       uvBodyHex: 0x181d21,
       handwheelHex: 0xc91b22,
       leverHex: 0x1863a8,
-      brassHex: 0xc9a04c,
-      chromeHex: 0xdbe2e5,
+      brassHex: 0xc99a3e,
+      chromeHex: 0x9aa6ad,
     };
   }
   return {
@@ -261,8 +261,8 @@ export function getAssemblyPalette(finish: AssemblyFinish): AssemblyPalette {
     uvBodyHex: 0x1a1f24,
     handwheelHex: 0xc91b22,
     leverHex: 0x155d9c,
-    brassHex: 0xc9a04c,
-    chromeHex: 0xdbe2e5,
+    brassHex: 0xc99a3e,
+    chromeHex: 0x9aa6ad,
   };
 }
 

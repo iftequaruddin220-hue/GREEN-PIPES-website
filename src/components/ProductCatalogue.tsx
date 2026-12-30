@@ -1,13 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowRight,
-  Check,
-  FilePlus2,
   Info,
   PackageSearch,
-  ShoppingBag,
   SlidersHorizontal,
-  Trash2,
   X,
 } from 'lucide-react';
 import {
@@ -18,13 +13,11 @@ import {
 import { t } from '../data/content';
 import {
   CatalogueFilterCategoryId,
-  CatalogueItem,
   CatalogueSortOption,
   CatalogueViewMode,
   FilteredProductFamily,
-  QuoteCartEntry,
 } from '../types/catalogue';
-import { Language, RouteState } from '../types/site';
+import { Language } from '../types/site';
 import {
   filterAndSortProductFamilies,
   formatSizeSpan,
@@ -33,7 +26,6 @@ import {
   getCategoryFamilyCounts,
   groupCatalogueByFamily,
 } from '../utils/catalogue';
-import { CustomManifoldsSection } from './CustomManifoldsSection';
 import { ProductCatalogueSearch } from './ProductCatalogueSearch';
 import { ProductCategoryFilter } from './ProductCategoryFilter';
 import { ProductFamilyCard } from './ProductFamilyCard';
@@ -45,19 +37,9 @@ const FAMILY_PAGE_SIZE = 12;
 
 interface ProductCatalogueProps {
   lang: Language;
-  quoteItems: QuoteCartEntry[];
-  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
-  onClearQuoteCart: () => void;
-  onNavigate: (route: RouteState) => void;
 }
 
-export function ProductCatalogue({
-  lang,
-  quoteItems,
-  onAddToQuote,
-  onClearQuoteCart,
-  onNavigate,
-}: ProductCatalogueProps) {
+export function ProductCatalogue({ lang }: ProductCatalogueProps) {
   const isAr = lang === 'ar';
 
   const [selectedCategory, setSelectedCategory] = useState<CatalogueFilterCategoryId>('all');
@@ -71,18 +53,7 @@ export function ProductCatalogue({
   const allFamilies = useMemo(() => groupCatalogueByFamily(CATALOGUE_ITEMS), []);
   const familyCounts = useMemo(() => getCategoryFamilyCounts(allFamilies), [allFamilies]);
   const skuCounts = useMemo(() => getCategoryCounts(CATALOGUE_ITEMS), []);
-  const standardLineCount = useMemo(
-    () => CATALOGUE_CATEGORIES.filter((c) => c.id !== 'custom-manifolds').length,
-    []
-  );
-
-  const quoteQtyById = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const entry of quoteItems) {
-      map.set(entry.item.id, entry.quantity);
-    }
-    return map;
-  }, [quoteItems]);
+  const productLineCount = CATALOGUE_CATEGORIES.length;
 
   const availableSizes = useMemo(
     () => getAvailableSizes(CATALOGUE_ITEMS, selectedCategory),
@@ -152,16 +123,6 @@ export function ProductCatalogue({
     setVisibleCount(FAMILY_PAGE_SIZE);
   };
 
-  const handleOpenQuotationForm = () => {
-    setSelectedFamilyId(null);
-    onNavigate({
-      page: 'contact',
-      inquiryMode: 'quote',
-      preselectedProduct: 'catalogue-rfq',
-    });
-  };
-
-  const isCustomOnly = selectedCategory === 'custom-manifolds';
   const selectedCategoryMeta =
     selectedCategory !== 'all' ? getCatalogueCategoryMeta(selectedCategory) : null;
 
@@ -185,8 +146,8 @@ export function ProductCatalogue({
               </h1>
               <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#435048] leading-relaxed max-w-2xl">
                 {isAr
-                  ? 'مصنّعة في منشأة الخرج وفق معايير SASO وWRAS وISO، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف وإعداد طلب التسعير.'
-                  : 'Manufactured at our Al-Kharj facility to SASO, WRAS, and European standards — organized by product family for rapid specification review and quotation requests.'}
+                  ? 'مصنّعة في منشأة الخرج وفق معايير SASO وWRAS وISO، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف والمواصفات الفنية.'
+                  : 'Manufactured at our Al-Kharj facility to SASO, WRAS, and European standards — organized by product family for rapid specification review and product code lookup.'}
               </p>
             </div>
 
@@ -211,29 +172,13 @@ export function ProductCatalogue({
                 </div>
                 <div className="ps-5 sm:ps-6">
                   <dd className="text-[28px] sm:text-[32px] font-bold leading-none tracking-tight text-[#101814] font-tabular">
-                    {standardLineCount}
+                    {productLineCount}
                   </dd>
                   <dt className="mt-1.5 text-[11.5px] font-medium text-[#5D6A62] whitespace-nowrap">
                     {isAr ? 'خطوط إنتاج' : 'Product Lines'}
                   </dt>
                 </div>
               </dl>
-
-              {quoteItems.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleOpenQuotationForm}
-                  className="inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#34D399]" />
-                  <span>
-                    {isAr
-                      ? `متابعة التسعير (${quoteItems.length})`
-                      : `Review Quote (${quoteItems.length})`}
-                  </span>
-                  <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-                </button>
-              )}
             </div>
           </Reveal>
         </div>
@@ -255,7 +200,7 @@ export function ProductCatalogue({
         </div>
 
         {/* Category Context Summary */}
-        {selectedCategoryMeta && !isCustomOnly && (
+        {selectedCategoryMeta && (
           <div className="mb-5 py-2.5 px-4 bg-white border border-[#101814]/10 text-xs sm:text-[13.5px]">
             <p className="text-[#435048] leading-relaxed">
               {t(selectedCategoryMeta.description, lang)}
@@ -263,13 +208,8 @@ export function ProductCatalogue({
           </div>
         )}
 
-        {isCustomOnly ? (
-          <div className="mt-6">
-            <CustomManifoldsSection lang={lang} onNavigate={onNavigate} />
-          </div>
-        ) : (
-          <>
-            {/* C. Unified Search, Size Filter, Sort & View Toolbar */}
+        <>
+          {/* C. Unified Search, Size Filter, Sort & View Toolbar */}
             <div className="mb-4">
               <ProductCatalogueSearch
                 searchQuery={searchQuery}
@@ -383,9 +323,7 @@ export function ProductCatalogue({
                     key={entry.family.id}
                     entry={entry}
                     lang={lang}
-                    quoteQtyById={quoteQtyById}
                     onViewSpecifications={(selected) => setSelectedFamilyId(selected.family.id)}
-                    onAddToQuote={onAddToQuote}
                   />
                 ))}
               </div>
@@ -410,7 +348,7 @@ export function ProductCatalogue({
                         {isAr ? 'رموز المنتجات' : 'Code Range'}
                       </th>
                       <th className="py-3.5 px-4 text-end">
-                        {isAr ? 'الإجراءات' : 'Actions'}
+                        {isAr ? 'المواصفات' : 'Specifications'}
                       </th>
                     </tr>
                   </thead>
@@ -420,8 +358,6 @@ export function ProductCatalogue({
                       const isUv = family.productRange === 'uv-resistant';
                       const catMeta = getCatalogueCategoryMeta(family.categoryId);
                       const isSingle = family.variants.length === 1;
-                      const singleItem = isSingle ? family.variants[0] : null;
-                      const singleQty = singleItem ? quoteQtyById.get(singleItem.id) ?? 0 : 0;
                       const firstCode = family.variants[0]?.code ?? '—';
                       const lastCode =
                         family.variants[family.variants.length - 1]?.code ?? firstCode;
@@ -525,32 +461,6 @@ export function ProductCatalogue({
                           </td>
                           <td className="py-3.5 px-4">
                             <div className="flex items-center justify-end gap-2">
-                              {isSingle && singleItem ? (
-                                <button
-                                  type="button"
-                                  onClick={() => onAddToQuote(singleItem, 1)}
-                                  className={`inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold border whitespace-nowrap transition-colors ${
-                                    singleQty > 0
-                                      ? 'bg-[#064E3B] text-white border-[#064E3B]'
-                                      : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B] hover:text-[#064E3B]'
-                                  }`}
-                                >
-                                  {singleQty > 0 ? (
-                                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
-                                  ) : (
-                                    <FilePlus2 className="w-3.5 h-3.5" />
-                                  )}
-                                  <span>
-                                    {singleQty > 0
-                                      ? isAr
-                                        ? `مضاف (${singleQty})`
-                                        : `Added (${singleQty})`
-                                      : isAr
-                                      ? 'إضافة'
-                                      : 'Quote'}
-                                  </span>
-                                </button>
-                              ) : null}
                               <button
                                 type="button"
                                 onClick={() => setSelectedFamilyId(family.id)}
@@ -567,15 +477,6 @@ export function ProductCatalogue({
                   </tbody>
                 </table>
               </div>
-            )}
-
-            {/* Quotation Note (No prices shown on website) */}
-            {filteredFamilies.length > 0 && (
-              <p className="mt-6 text-[12px] text-[#5D6A62]">
-                {isAr
-                  ? 'اطلب عرض سعر رسمي للحصول على أسعار المشاريع والخصومات والاعتمادات الفنية مباشرة من فريق المبيعات.'
-                  : 'Request a formal quotation to receive current project pricing, discounts, and technical submittals directly from our sales team.'}
-              </p>
             )}
 
             {/* Progressive Family Pagination */}
@@ -603,72 +504,14 @@ export function ProductCatalogue({
                 </button>
               </div>
             )}
-
-            {/* Custom Manifolds Showcase Always Accessible Beneath All Products */}
-            {selectedCategory === 'all' && !searchQuery.trim() && (
-              <div className="mt-16">
-                <CustomManifoldsSection lang={lang} onNavigate={onNavigate} />
-              </div>
-            )}
-          </>
-        )}
+        </>
       </div>
-
-      {/* Persistent Quote Selection Bar */}
-      {quoteItems.length > 0 && (
-        <div className="fixed bottom-4 inset-x-4 z-40 max-w-[920px] mx-auto bg-[#101814] text-white border border-[#10B981]/40 shadow-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-sm">
-            <span className="w-8 h-8 flex items-center justify-center bg-[#064E3B] text-[#34D399] font-mono font-bold text-xs font-tabular">
-              {quoteItems.length}
-            </span>
-            <div>
-              <p className="font-semibold leading-tight">
-                {isAr
-                  ? `${quoteItems.length} ${
-                      quoteItems.length === 1 ? 'صنف محدد' : 'أصناف محددة'
-                    } لطلب التسعير`
-                  : `${quoteItems.length} ${
-                      quoteItems.length === 1 ? 'item' : 'items'
-                    } selected for quotation`}
-              </p>
-              <p className="text-[11px] text-white/60">
-                {isAr
-                  ? 'جاهزة للإرسال للحصول على عرض سعر رسمي'
-                  : 'Ready to submit for an official quotation'}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onClearQuoteCart}
-              aria-label={isAr ? 'تفريغ قائمة التسعير' : 'Clear quote list'}
-              className="w-9 h-9 flex items-center justify-center border border-white/20 text-white/75 hover:text-white hover:border-white/50 transition-colors"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleOpenQuotationForm}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#10B981] text-[#0B110E] text-xs sm:text-sm font-semibold hover:bg-[#34D399] transition-colors whitespace-nowrap"
-            >
-              <span>{isAr ? 'طلب عرض السعر' : 'Go to Quotation Form'}</span>
-              <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Family Specifications Modal */}
       <ProductFamilyModal
         entry={activeModalEntry}
         lang={lang}
-        quoteQtyById={quoteQtyById}
-        totalQuoteItemsCount={quoteItems.length}
         onClose={() => setSelectedFamilyId(null)}
-        onAddToQuote={onAddToQuote}
-        onGoToQuotationForm={handleOpenQuotationForm}
       />
     </section>
   );

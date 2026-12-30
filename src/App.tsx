@@ -8,16 +8,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
-import { CATALOGUE_ITEMS } from './data/productCatalogue';
-import { CatalogueItem, QuoteCartEntry } from './types/catalogue';
 import { Language, RouteState } from './types/site';
-import {
-  loadQuoteCart,
-  removeQuoteItem,
-  saveQuoteCart,
-  setQuoteItemQuantity,
-  upsertQuoteItem,
-} from './utils/catalogue';
 import { buildHash, parseRoute } from './utils/router';
 import { applyRouteMetadata } from './utils/seo';
 
@@ -45,29 +36,14 @@ export default function App() {
   });
 
   const [route, setRoute] = useState<RouteState>(() => parseRoute(window.location.hash));
-  const [quoteItems, setQuoteItems] = useState<QuoteCartEntry[]>(() =>
-    loadQuoteCart(CATALOGUE_ITEMS)
-  );
 
   useEffect(() => {
-    saveQuoteCart(quoteItems);
-  }, [quoteItems]);
-
-  const handleAddToQuote = (item: CatalogueItem, quantity = 1) => {
-    setQuoteItems((prev) => upsertQuoteItem(prev, item, quantity));
-  };
-
-  const handleUpdateQuoteQty = (itemId: string, quantity: number) => {
-    setQuoteItems((prev) => setQuoteItemQuantity(prev, itemId, quantity));
-  };
-
-  const handleRemoveQuoteItem = (itemId: string) => {
-    setQuoteItems((prev) => removeQuoteItem(prev, itemId));
-  };
-
-  const handleClearQuoteCart = () => {
-    setQuoteItems([]);
-  };
+    try {
+      window.localStorage.removeItem('gp_quote_items');
+    } catch {
+      // ignore storage errors in restricted iframes
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -79,7 +55,7 @@ export default function App() {
 
   useEffect(() => {
     applyRouteMetadata(route, lang);
-  }, [route.page, route.productSlug, route.inquiryMode, lang]);
+  }, [route.page, route.productSlug, lang]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -111,28 +87,11 @@ export default function App() {
   const renderPage = () => {
     switch (route.page) {
       case 'home':
-        return (
-          <HomePage
-            lang={lang}
-            quoteItems={quoteItems}
-            onAddToQuote={handleAddToQuote}
-            onUpdateQuoteQty={handleUpdateQuoteQty}
-            onRemoveQuoteItem={handleRemoveQuoteItem}
-            onNavigate={navigate}
-          />
-        );
+        return <HomePage lang={lang} onNavigate={navigate} />;
       case 'about':
         return <AboutPage lang={lang} />;
       case 'products':
-        return (
-          <ProductsPage
-            lang={lang}
-            quoteItems={quoteItems}
-            onAddToQuote={handleAddToQuote}
-            onClearQuoteCart={handleClearQuoteCart}
-            onNavigate={navigate}
-          />
-        );
+        return <ProductsPage lang={lang} />;
       case 'product-detail':
         return (
           <ProductDetailPage
@@ -148,19 +107,7 @@ export default function App() {
       case 'projects':
         return <ProjectsPage lang={lang} onNavigate={navigate} />;
       case 'contact':
-        return (
-          <ContactPage
-            lang={lang}
-            initialMode={route.inquiryMode ?? 'quote'}
-            preselectedProduct={route.preselectedProduct}
-            quoteItems={quoteItems}
-            onAddToQuote={handleAddToQuote}
-            onUpdateQuoteQty={handleUpdateQuoteQty}
-            onRemoveQuoteItem={handleRemoveQuoteItem}
-            onClearQuoteCart={handleClearQuoteCart}
-            onNavigate={navigate}
-          />
-        );
+        return <ContactPage lang={lang} />;
     }
   };
 
@@ -171,10 +118,6 @@ export default function App() {
         <Navbar
           currentPage={route.page}
           lang={lang}
-          quoteItems={quoteItems}
-          onUpdateQuoteQty={handleUpdateQuoteQty}
-          onRemoveQuoteItem={handleRemoveQuoteItem}
-          onClearQuoteCart={handleClearQuoteCart}
           onNavigate={navigate}
           onToggleLang={toggleLanguage}
         />

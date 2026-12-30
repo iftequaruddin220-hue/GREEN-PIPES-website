@@ -180,8 +180,8 @@ export function applyExplodeAndGuides(
   guideAccentMat: THREE.LineDashedMaterial
 ) {
   const showLines = showGuides && explode > 0.015;
-  guideMat.opacity = showLines ? THREE.MathUtils.clamp(explode * 0.9, 0, 0.72) : 0;
-  guideAccentMat.opacity = showLines ? THREE.MathUtils.clamp(explode * 0.95, 0, 0.85) : 0;
+  guideMat.opacity = showLines ? THREE.MathUtils.clamp(explode * 1.0, 0, 0.85) : 0;
+  guideAccentMat.opacity = showLines ? THREE.MathUtils.clamp(explode * 1.1, 0, 0.95) : 0;
 
   for (let i = 0; i < guideLines.length; i++) {
     guideLines[i].visible = showLines;
@@ -367,7 +367,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   seatOring.position.set(0, 0.06, 0);
   seatGroup.add(seatOring);
   c.group.add(seatGroup);
-  c.registerExplode(seatGroup, [0, 0.24, 0], {
+  c.registerExplode(seatGroup, [0, 0.18, 0], {
     stagger: [0.22, 0.88],
     guideMat: rig.guideAccentMat,
   });
@@ -384,7 +384,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   brassCarrier.position.set(0, 0.058, 0);
   discGroup.add(rubberDisc, brassCarrier);
   c.group.add(discGroup);
-  c.registerExplode(discGroup, [0, 0.46, 0], {
+  c.registerExplode(discGroup, [0, 0.36, 0], {
     stagger: [0.18, 0.82],
     guideMat: rig.guideAccentMat,
   });
@@ -397,7 +397,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   );
   ptfeGroup.add(ptfeWasher);
   c.group.add(ptfeGroup);
-  c.registerExplode(ptfeGroup, [0, 0.68, 0], {
+  c.registerExplode(ptfeGroup, [0, 0.52, 0], {
     stagger: [0.14, 0.78],
     guideMat: rig.guideLineMat,
   });
@@ -420,7 +420,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   risingStem.position.set(0, 0.44, 0);
   bonnetGroup.add(bonnetHex, chromeBarrel, risingStem);
   c.group.add(bonnetGroup);
-  c.registerExplode(bonnetGroup, [0, 0.88, 0], {
+  c.registerExplode(bonnetGroup, [0, 0.70, 0], {
     rotOffset: [0, Math.PI * 0.75, 0],
     stagger: [0.08, 0.74],
     guideMat: rig.guideLineMat,
@@ -435,7 +435,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   glandNut.rotation.x = Math.PI / 2;
   glandGroup.add(glandNut);
   c.group.add(glandGroup);
-  c.registerExplode(glandGroup, [0, 1.16, 0], {
+  c.registerExplode(glandGroup, [0, 0.94, 0], {
     rotOffset: [0, -Math.PI * 0.65, 0],
     stagger: [0.04, 0.68],
     guideMat: rig.guideLineMat,
@@ -454,7 +454,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   wheelPivot.add(wheelBody);
   c.handwheels.push(wheelBody);
   c.group.add(wheelPivot);
-  c.registerExplode(wheelPivot, [0, 1.34, 0], {
+  c.registerExplode(wheelPivot, [0, 1.12, 0], {
     rotOffset: [0, Math.PI * 0.55, 0],
     stagger: [0.0, 0.62],
     guideMat: rig.guideLineMat,
@@ -472,7 +472,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   capBolt.position.set(0, 0.05, 0);
   capGroup.add(capDisc, capBolt);
   c.group.add(capGroup);
-  c.registerExplode(capGroup, [0, 1.62, 0], {
+  c.registerExplode(capGroup, [0, 1.36, 0], {
     rotOffset: [0, -Math.PI, 0],
     stagger: [0.0, 0.52],
     guideMat: rig.guideAccentMat,
@@ -942,7 +942,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
     const rnMesh = c.enableShadows(new THREE.Mesh(branchNeckGeo, rig.pprSocketMat));
     riser.add(rnMesh);
     c.group.add(riser);
-    c.registerExplode(riser, [0, 0.36, 0], {
+    c.registerExplode(riser, [0, 0.32, 0], {
       stagger: [0.04 + idx * 0.04, 0.76 + idx * 0.04],
       guideMat: rig.guideLineMat,
     });
@@ -954,7 +954,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
     bnMesh.rotation.x = Math.PI / 2;
     bNut.add(bnMesh);
     c.group.add(bNut);
-    c.registerExplode(bNut, [0, 0.72, 0], {
+    c.registerExplode(bNut, [0, 0.62, 0], {
       rotOffset: [0, Math.PI * 0.65, 0],
       stagger: [0.06 + idx * 0.04, 0.72 + idx * 0.04],
       guideMat: rig.guideAccentMat,
@@ -973,7 +973,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
     miniWheel.add(wheelRot);
     c.handwheels.push(wheelRot);
     c.group.add(miniWheel);
-    c.registerExplode(miniWheel, [0, 1.08, 0], {
+    c.registerExplode(miniWheel, [0, 0.92, 0], {
       rotOffset: [0, -Math.PI * 0.5, 0],
       stagger: [0.0, 0.62 + idx * 0.04],
       guideMat: rig.guideLineMat,
@@ -986,7 +986,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
     nzMesh.rotation.x = Math.PI / 2;
     nozzle.add(nzMesh);
     c.group.add(nozzle);
-    c.registerExplode(nozzle, [0, 0.36, 0.52], {
+    c.registerExplode(nozzle, [0, 0, 0.58], {
       stagger: [0.1, 0.85],
       guideMat: rig.guideAccentMat,
     });

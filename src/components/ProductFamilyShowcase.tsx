@@ -58,8 +58,8 @@ export function ProductFamilyShowcase({
             </p>
             <h2 className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-tight text-[#101814]">
               {isAr
-                ? 'ست عائلات هندسية. منظومة أنابيب متكاملة.'
-                : 'Six Engineered Families. One Unified System.'}
+                ? 'خمس عائلات هندسية. منظومة أنابيب متكاملة.'
+                : 'Five Engineered Families. One Unified System.'}
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
@@ -78,11 +78,11 @@ export function ProductFamilyShowcase({
           </Reveal>
         </div>
 
-        {/* Interactive 6-family selector rail */}
+        {/* Interactive 5-family selector rail */}
         <div
           role="tablist"
           aria-label={isAr ? 'فئات منتجات الأنابيب الخضراء' : 'Green Pipes product families'}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-y border-[#101814]/12 mb-10"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 border-y border-[#101814]/12 mb-10"
         >
           {STORY_PRODUCT_FAMILIES.map((family) => {
             const active = family.categoryId === selectedId;
@@ -105,11 +105,7 @@ export function ProductFamilyShowcase({
                     {family.code}
                   </span>
                   <span className="text-[#5D6A62]">
-                    {family.isMadeToOrder
-                      ? isAr
-                        ? 'حسب الطلب'
-                        : 'Custom'
-                      : `${skuCount} ${isAr ? 'صنف' : 'SKUs'}`}
+                    {`${skuCount} ${isAr ? 'صنف' : 'SKUs'}`}
                   </span>
                 </div>
                 <span className="block text-xs sm:text-[13px] font-semibold leading-snug">
@@ -139,11 +135,7 @@ export function ProductFamilyShowcase({
                     : `Family ${activeFamily.code}`}
                 </span>
                 <span>
-                  {activeFamily.isMadeToOrder
-                    ? isAr
-                      ? 'تصنيع حسب المخطط'
-                      : 'Made to order'
-                    : `${counts[activeFamily.categoryId]} ${isAr ? 'رمز صنف موثق' : 'verified SKUs'}`}
+                  {`${counts[activeFamily.categoryId]} ${isAr ? 'رمز صنف موثق' : 'verified SKUs'}`}
                 </span>
               </div>
 
@@ -227,37 +219,16 @@ export function ProductFamilyShowcase({
               </div>
 
               <div className="mt-8 pt-6 border-t border-[#101814]/10 flex flex-wrap items-center gap-5">
-                {activeFamily.isMadeToOrder ? (
-                  <a
-                    href={buildHash({
-                      page: 'contact',
-                      inquiryMode: 'quote',
-                      preselectedProduct: 'custom-manifolds',
-                    })}
-                    onClick={(e) =>
-                      go(e, {
-                        page: 'contact',
-                        inquiryMode: 'quote',
-                        preselectedProduct: 'custom-manifolds',
-                      })
-                    }
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-                  >
-                    <span>{isAr ? 'اطلب تصنيع شبكة مخصصة' : 'Request Custom Manifold'}</span>
-                    <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-                  </a>
-                ) : (
-                  <a
-                    href={buildHash({ page: 'products' })}
-                    onClick={(e) => go(e, { page: 'products' })}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-                  >
-                    <span>
-                      {isAr ? 'استعراض جميع المنتجات' : 'View All Products'}
-                    </span>
-                    <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-                  </a>
-                )}
+                <a
+                  href={buildHash({ page: 'products' })}
+                  onClick={(e) => go(e, { page: 'products' })}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
+                >
+                  <span>
+                    {isAr ? 'استعراض جميع المنتجات' : 'View All Products'}
+                  </span>
+                  <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
+                </a>
 
                 {activeFamily.relatedSystemSlug && (
                   <a

@@ -394,8 +394,8 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
       },
     ],
     submittalNote: {
-      en: 'Exact SDR classes, outside diameters, fusion parameters, and project datasheets are issued directly by our technical team upon RFQ submission.',
-      ar: 'يتم إصدار فئات SDR والأقطار الخارجية ومعايير اللحام والنشرات الفنية الخاصة بكل مشروع مباشرة عبر فريقنا الفني عند تقديم طلب التسعير.',
+      en: 'Exact SDR classes, outside diameters, fusion parameters, and project datasheets are provided directly by our technical team upon enquiry.',
+      ar: 'يتم تزويد المهتمين بفئات SDR والأقطار الخارجية ومعايير اللحام والنشرات الفنية مباشرة عبر فريقنا الفني عند التواصل.',
     },
   },
   {
@@ -421,8 +421,8 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
         ar: 'تعتمد موثوقية أي شبكة أنابيب على كفاءة وصلاتها ومكونات التحكم بها، لذا توفر الأنابيب الخضراء صمامات ووصلات مخددة متوافقة مع أنظمتها الأساسية لضمان تكامل الأداء.',
       },
       {
-        en: 'Whether specifying residential plumbing isolation or commercial mechanical room manifolds, our supply team coordinates compatible assemblies matched to your project drawings.',
-        ar: 'سواء لمشاريع السباكة السكنية أو غرف الميكانيك في المباني التجارية، يعمل فريق التوريد على مواءمة المكونات والوصلات وفق مخططات المشروع.',
+        en: 'Designed for residential plumbing isolation and commercial mechanical room installations, these components are documented for compatibility with standard project drawings.',
+        ar: 'صُممت هذه المكونات لعزل شبكات السباكة السكنية وغرف الميكانيك في المباني التجارية مع توثيق فني يضمن توافقها مع مخططات المشاريع.',
       },
     ],
     imageKey: 'infrastructure',
@@ -435,8 +435,8 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
     ],
     features: [
       {
-        en: 'Single-supplier coordination with PPR/PPRC and HDPE orders',
-        ar: 'توريد متكامل من مصدر واحد مع طلبات أنظمة PPR وHDPE',
+        en: 'Single-source compatibility with PPR/PPRC and HDPE piping systems',
+        ar: 'توافق متكامل من مصدر واحد مع أنظمة أنابيب PPR وHDPE',
       },
       {
         en: 'Verified supply compatibility for commercial & infrastructure contractors',
@@ -457,20 +457,20 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
         value: { en: 'Green Pipes PPR/PPRC and HDPE piping networks', ar: 'شبكات الأنابيب الخضراء من أنظمة PPR وHDPE' },
       },
       {
-        label: { en: 'Supply Model', ar: 'آلية التوريد' },
-        value: { en: 'Bill-of-quantities (BOQ) takeoff & project coordination', ar: 'توريد حسب جداول الكميات (BOQ) ومواصفات المشروع' },
+        label: { en: 'Documentation Model', ar: 'التوثيق الفني' },
+        value: { en: 'Project-matched technical documentation & coordination', ar: 'توثيق وتنسيق فني مطابق لمواصفات المشروع' },
       },
       {
         label: { en: 'Technical Documentation', ar: 'الوثائق الفنية' },
         value: {
-          en: 'Issued upon request with BOQ specification',
-          ar: 'تُزوَّد للعميل مباشرة عند إرسال جدول الكميات',
+          en: 'Available directly upon general enquiry',
+          ar: 'متاحة مباشرة عند التواصل العام',
         },
       },
     ],
     submittalNote: {
-      en: 'Share your project BOQ or mechanical schedule through our quotation form to receive verified fitting availability and lead times.',
-      ar: 'شارك جدول الكميات (BOQ) أو المخطط الميكانيكي عبر نموذج طلب التسعير للحصول على قائمة الوصلات المتوفرة ومواعيد التوريد.',
+      en: 'Reach out through our contact page to request technical documentation and verified product information.',
+      ar: 'تواصل معنا عبر صفحة التواصل للحصول على الوثائق الفنية والمعلومات الموثقة عن المنتجات.',
     },
   },
 ];
@@ -792,8 +792,8 @@ export const VALUE_PROPOSITIONS: {
     code: '06',
     title: { en: 'Direct Engineering Support', ar: 'دعم هندسي وفني مباشر' },
     description: {
-      en: 'From initial BOQ review to technical submittals and site testing coordination, our Riyadh headquarters works directly with consultants and contractors.',
-      ar: 'من مراجعة جداول الكميات وإصدار الاعتمادات الفنية وحتى تنسيق الفحوصات الميدانية، يتواصل مكتبنا بالرياض مباشرة مع الاستشاريين والمقاولين.',
+      en: 'From technical documentation to product specifications and site testing coordination, our Riyadh headquarters works directly with consultants and contractors.',
+      ar: 'من الوثائق والنشرات الفنية وحتى مواصفات المنتجات وتنسيق الفحوصات الميدانية، يتواصل مكتبنا بالرياض مباشرة مع الاستشاريين والمقاولين.',
     },
   },
 ];

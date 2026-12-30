@@ -1,16 +1,15 @@
 import { ArrowRight, Info, ShieldCheck } from 'lucide-react';
 import { CATALOGUE_BADGES } from '../data/assets';
-import { Language, RouteState } from '../types/site';
+import { Language } from '../types/site';
 import { buildHash } from '../utils/router';
 import { Reveal } from './Reveal';
 import { SafeImage } from './SafeImage';
 
 interface CatalogueWarrantySectionProps {
   lang: Language;
-  onNavigate: (route: RouteState) => void;
 }
 
-export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarrantySectionProps) {
+export function CatalogueWarrantySection({ lang }: CatalogueWarrantySectionProps) {
   const isAr = lang === 'ar';
 
   const benefits = [
@@ -95,22 +94,10 @@ export function CatalogueWarrantySection({ lang, onNavigate }: CatalogueWarranty
 
             <div className="pt-1 flex flex-wrap items-center gap-4">
               <a
-                href={buildHash({
-                  page: 'contact',
-                  inquiryMode: 'general',
-                  preselectedProduct: 'warranty-info',
-                })}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({
-                    page: 'contact',
-                    inquiryMode: 'general',
-                    preselectedProduct: 'warranty-info',
-                  });
-                }}
+                href={buildHash({ page: 'contact' })}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#10B981] text-[#0B110E] text-sm font-semibold hover:bg-[#34D399] transition-colors whitespace-nowrap"
               >
-                <span>{isAr ? 'طلب معلومات الضمان' : 'Request Warranty Information'}</span>
+                <span>{isAr ? 'تواصل معنا للتفاصيل' : 'Contact Us for Details'}</span>
                 <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
               </a>
             </div>

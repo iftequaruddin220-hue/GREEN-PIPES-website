@@ -1,15 +1,11 @@
 import { useEffect } from 'react';
 import {
-  ArrowRight,
-  Check,
   Info,
-  Plus,
-  ShoppingBag,
   X,
 } from 'lucide-react';
 import { getCatalogueCategoryMeta } from '../data/productCatalogue';
 import { t } from '../data/content';
-import { CatalogueItem, FilteredProductFamily } from '../types/catalogue';
+import { FilteredProductFamily } from '../types/catalogue';
 import { Language } from '../types/site';
 import { formatSizeSpan } from '../utils/catalogue';
 import { SafeImage } from './SafeImage';
@@ -17,21 +13,13 @@ import { SafeImage } from './SafeImage';
 interface ProductFamilyModalProps {
   entry: FilteredProductFamily | null;
   lang: Language;
-  quoteQtyById: Map<string, number>;
-  totalQuoteItemsCount: number;
   onClose: () => void;
-  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
-  onGoToQuotationForm: () => void;
 }
 
 export function ProductFamilyModal({
   entry,
   lang,
-  quoteQtyById,
-  totalQuoteItemsCount,
   onClose,
-  onAddToQuote,
-  onGoToQuotationForm,
 }: ProductFamilyModalProps) {
   const isAr = lang === 'ar';
 
@@ -234,19 +222,17 @@ export function ProductFamilyModal({
             </div>
 
             <div className="bg-white border border-[#101814]/12 overflow-x-auto">
-              <table className="w-full text-start border-collapse min-w-[500px]">
+              <table className="w-full text-start border-collapse min-w-[380px]">
                 <thead>
                   <tr className="bg-[#F2F4EF] border-b border-[#101814]/12 text-[11.5px] font-semibold text-[#435048]">
                     <th className="py-3 px-4 text-start">{isAr ? 'المقاس' : 'Size'}</th>
                     <th className="py-3 px-4 text-start">{isAr ? 'رمز المنتج' : 'Product Code'}</th>
                     <th className="py-3 px-4 text-center">{isAr ? 'الوحدة' : 'Unit'}</th>
-                    <th className="py-3 px-4 text-end">{isAr ? 'الإجراء' : 'Quote Action'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#101814]/8 text-sm">
                   {family.variants.map((variant) => {
                     const isMatch = matchedByVariantFilter && matchingVariantIds.has(variant.id);
-                    const qtyInQuote = quoteQtyById.get(variant.id) ?? 0;
 
                     return (
                       <tr
@@ -283,32 +269,6 @@ export function ProductFamilyModal({
                         <td className="py-3 px-4 text-center text-xs text-[#5D6A62]">
                           {variant.priceUnit === 'MT' ? (isAr ? 'متر (MT)' : 'MT') : '—'}
                         </td>
-                        <td className="py-3 px-4 text-end">
-                          <button
-                            type="button"
-                            onClick={() => onAddToQuote(variant, 1)}
-                            className={`inline-flex items-center justify-center gap-1.5 h-8 px-3 text-xs font-semibold border transition-colors whitespace-nowrap ${
-                              qtyInQuote > 0
-                                ? 'bg-[#064E3B] text-white border-[#064E3B] hover:bg-[#0A5F49]'
-                                : 'bg-white text-[#101814] border-[#101814]/20 hover:border-[#064E3B] hover:text-[#064E3B]'
-                            }`}
-                          >
-                            {qtyInQuote > 0 ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
-                                <span className="font-tabular">
-                                  {isAr ? `مضاف (${qtyInQuote})` : `Added (${qtyInQuote})`}
-                                </span>
-                                <Plus className="w-3 h-3 shrink-0 opacity-75" />
-                              </>
-                            ) : (
-                              <>
-                                <Plus className="w-3.5 h-3.5 shrink-0" />
-                                <span>{isAr ? 'إضافة للتسعير' : 'Add to Quote'}</span>
-                              </>
-                            )}
-                          </button>
-                        </td>
                       </tr>
                     );
                   })}
@@ -322,34 +282,17 @@ export function ProductFamilyModal({
         <div className="shrink-0 px-6 sm:px-8 py-4 bg-white border-t border-[#101814]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-[12px] text-[#5D6A62] leading-snug max-w-lg">
             {isAr
-              ? 'يُؤكَّد عرض السعر الرسمي والاعتمادات الفنية مباشرة من فريق المبيعات.'
-              : 'Official quotations and technical submittals are supplied directly by our sales team.'}
+              ? 'تتوفر الوثائق الفنية الرسمية عبر صفحة تواصل معنا.'
+              : 'Official technical documentation is available via our Contact Us page.'}
           </p>
 
           <div className="flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[#101814]/15 bg-[#F7F8F5] text-xs font-semibold text-[#101814] hover:border-[#064E3B] transition-colors"
+              className="px-5 py-2 bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#0A5F49] transition-colors"
             >
               {isAr ? 'إغلاق' : 'Close'}
-            </button>
-            <button
-              type="button"
-              onClick={onGoToQuotationForm}
-              className="inline-flex items-center gap-2 px-5 py-2 bg-[#064E3B] text-white text-xs font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#34D399]" />
-              <span>
-                {totalQuoteItemsCount > 0
-                  ? isAr
-                    ? `متابعة التسعير (${totalQuoteItemsCount})`
-                    : `Review Quote (${totalQuoteItemsCount})`
-                  : isAr
-                  ? 'نموذج التسعير'
-                  : 'Quotation Form'}
-              </span>
-              <ArrowRight className={`w-3.5 h-3.5 ${isAr ? 'rotate-180' : ''}`} />
             </button>
           </div>
         </div>

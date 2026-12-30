@@ -1,4 +1,4 @@
-import { InquiryMode, PageId, ProductSlug, RouteState } from '../types/site';
+import { PageId, ProductSlug, RouteState } from '../types/site';
 
 const VALID_PRODUCT_SLUGS: ProductSlug[] = ['pprc', 'hdpe', 'valves-fittings'];
 
@@ -12,9 +12,8 @@ export function parseRoute(rawHash: string): RouteState {
     return { page: 'home' };
   }
 
-  const [pathPart, queryPart] = cleaned.split('?');
+  const [pathPart] = cleaned.split('?');
   const normalizedPath = pathPart.replace(/^\/+|\/+$/g, '').toLowerCase();
-  const params = new URLSearchParams(queryPart ?? '');
 
   if (normalizedPath === 'about') {
     return { page: 'about' };
@@ -39,10 +38,7 @@ export function parseRoute(rawHash: string): RouteState {
     return { page: 'projects' };
   }
   if (normalizedPath === 'contact') {
-    const modeParam = params.get('mode');
-    const inquiryMode: InquiryMode = modeParam === 'general' ? 'general' : 'quote';
-    const preselectedProduct = params.get('product') ?? undefined;
-    return { page: 'contact', inquiryMode, preselectedProduct };
+    return { page: 'contact' };
   }
 
   return { page: 'home' };
@@ -64,17 +60,8 @@ export function buildHash(route: RouteState): string {
       return '#/quality';
     case 'projects':
       return '#/projects';
-    case 'contact': {
-      const params = new URLSearchParams();
-      if (route.inquiryMode) {
-        params.set('mode', route.inquiryMode);
-      }
-      if (route.preselectedProduct) {
-        params.set('product', route.preselectedProduct);
-      }
-      const query = params.toString();
-      return query ? `#/contact?${query}` : '#/contact';
-    }
+    case 'contact':
+      return '#/contact';
   }
 }
 

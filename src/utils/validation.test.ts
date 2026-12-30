@@ -5,14 +5,9 @@ import { generateReferenceId, hasFormErrors, validateInquiryForm } from './valid
 test('validateInquiryForm catches missing required fields in English', () => {
   const errors = validateInquiryForm(
     {
-      mode: 'quote',
       fullName: 'A',
-      companyName: '',
       email: 'invalid-email',
       phone: '123',
-      city: '',
-      productSystem: '',
-      projectType: '',
       message: 'short',
     },
     'en'
@@ -21,48 +16,47 @@ test('validateInquiryForm catches missing required fields in English', () => {
   assert.ok(errors.fullName);
   assert.ok(errors.email);
   assert.ok(errors.phone);
-  assert.ok(errors.productSystem);
   assert.ok(errors.message);
 });
 
-test('validateInquiryForm passes valid quote submission', () => {
-  const errors = validateInquiryForm(
+test('validateInquiryForm passes valid general enquiry submission with and without optional phone', () => {
+  const withPhone = validateInquiryForm(
     {
-      mode: 'quote',
       fullName: 'Tariq Al-Mansoor',
-      companyName: 'Riyadh Contracting',
       email: 'tariq@company.sa',
       phone: '+966 55 123 4567',
-      city: 'Riyadh',
-      productSystem: 'pprc',
-      projectType: 'Commercial',
-      message: 'Requesting quotation for residential tower PPR piping package.',
+      message: 'General enquiry regarding product documentation and factory location.',
     },
     'en'
   );
-  assert.equal(hasFormErrors(errors), false);
+  assert.equal(hasFormErrors(withPhone), false);
+
+  const withoutPhone = validateInquiryForm(
+    {
+      fullName: 'Tariq Al-Mansoor',
+      email: 'tariq@company.sa',
+      phone: '',
+      message: 'General enquiry regarding product documentation and factory location.',
+    },
+    'en'
+  );
+  assert.equal(hasFormErrors(withoutPhone), false);
 });
 
-test('validateInquiryForm localizes errors in Arabic and allows general mode without product', () => {
+test('validateInquiryForm localizes errors in Arabic and rejects invalid non-empty phone', () => {
   const errors = validateInquiryForm(
     {
-      mode: 'general',
       fullName: 'محمد الحربي',
-      companyName: '',
       email: 'bad',
-      phone: '+966 11 249 4654',
-      city: 'الرياض',
-      productSystem: '',
-      projectType: '',
-      message: 'استفسار عن مواعيد التوريد الرسمية لمشروع جديد.',
+      phone: '12',
+      message: 'استفسار عام عن أوقات العمل وموقع المقر الرئيسي.',
     },
     'ar'
   );
-  assert.equal(errors.productSystem, undefined);
   assert.match(errors.email ?? '', /بريد إلكتروني/);
+  assert.ok(errors.phone);
 });
 
-test('generateReferenceId formats quote and general prefixes cleanly', () => {
-  assert.equal(generateReferenceId('quote', 173500123456), 'GP-RFQ-123456');
-  assert.equal(generateReferenceId('general', 173500654321), 'GP-INQ-654321');
+test('generateReferenceId formats general enquiry reference cleanly', () => {
+  assert.equal(generateReferenceId(173500654321), 'GP-INQ-654321');
 });

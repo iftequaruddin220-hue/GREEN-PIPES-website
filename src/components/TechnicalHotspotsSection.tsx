@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, FilePlus2, Info } from 'lucide-react';
+import { ArrowRight, Info } from 'lucide-react';
 import { getCatalogueFamilyImage, SITE_IMAGES } from '../data/assets';
 import { t } from '../data/content';
 import {
@@ -8,7 +8,7 @@ import {
   getCatalogueCategoryMeta,
 } from '../data/productCatalogue';
 import { STAGE_HOTSPOTS, StageHotspot } from '../data/productStory';
-import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
+import { CatalogueItem } from '../types/catalogue';
 import { Language } from '../types/site';
 import { getFamilySiblings, resolveItemByCode } from '../utils/productStory';
 import { InteractiveProductStage } from './InteractiveProductStage';
@@ -17,21 +17,16 @@ import { SafeImage } from './SafeImage';
 
 interface TechnicalHotspotsSectionProps {
   lang: Language;
-  quoteItems: QuoteCartEntry[];
-  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
   onInspectItem: (item: CatalogueItem) => void;
 }
 
 export function TechnicalHotspotsSection({
   lang,
-  quoteItems,
-  onAddToQuote,
   onInspectItem,
 }: TechnicalHotspotsSectionProps) {
   const isAr = lang === 'ar';
   const [activeSpot, setActiveSpot] = useState<StageHotspot>(STAGE_HOTSPOTS[0]);
   const [selectedSkuId, setSelectedSkuId] = useState<string>('');
-  const [justAdded, setJustAdded] = useState(false);
 
   const primaryItem = useMemo(
     () => resolveItemByCode(CATALOGUE_ITEMS, activeSpot.skuCode) ?? CATALOGUE_ITEMS[0],
@@ -45,20 +40,12 @@ export function TechnicalHotspotsSection({
 
   useEffect(() => {
     setSelectedSkuId(primaryItem.id);
-    setJustAdded(false);
   }, [primaryItem.id]);
 
   const activeItem =
     sizeOptions.find((entry) => entry.id === selectedSkuId) ?? primaryItem;
 
   const categoryMeta = getCatalogueCategoryMeta(activeItem.categoryId);
-  const isAlreadyInQuote = quoteItems.some((entry) => entry.item.id === activeItem.id);
-
-  const handleAdd = () => {
-    onAddToQuote(activeItem, 1);
-    setJustAdded(true);
-    window.setTimeout(() => setJustAdded(false), 1800);
-  };
 
   return (
     <section
@@ -80,7 +67,7 @@ export function TechnicalHotspotsSection({
           </Reveal>
           <Reveal delay={0.08} className="max-w-sm text-sm text-[#435048] leading-relaxed">
             {isAr
-              ? 'اضغط على أي رقم فوق صورة المنتجات الحقيقية لاستعراض رمز الصنف والمقاسات المتاحة وإضافته مباشرة لقائمة الطلب.'
+              ? 'اضغط على أي رقم فوق صورة المنتجات الحقيقية لاستعراض رمز الصنف والمقاسات المتاحة والمواصفات الكاملة.'
               : 'Select any numbered pin on the real Green Pipes hardware assembly to inspect exact SKUs and available sizes.'}
           </Reveal>
         </div>
@@ -221,41 +208,16 @@ export function TechnicalHotspotsSection({
                   <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#064E3B]" />
                   <span>
                     {isAr
-                      ? 'أضف القطع والمقاسات المطلوبة للحصول على عرض سعر رسمي من فريق المبيعات.'
-                      : 'Add components and sizes to your list to receive an official quotation from our sales team.'}
+                      ? 'اختر أي مقاس متاح أعلاه لعرض رمز الصنف الدقيق وتفاصيل المواصفات.'
+                      : 'Select any available size above to inspect its exact SKU code and specification details.'}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={handleAdd}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#064E3B] text-white text-xs sm:text-[13px] font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
-                  >
-                    {justAdded ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        <span>{isAr ? 'تمت الإضافة' : 'Added to List'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <FilePlus2 className="w-4 h-4" />
-                        <span>
-                          {isAlreadyInQuote
-                            ? isAr
-                              ? 'إضافة وحدة أخرى'
-                              : 'Add Another Unit'
-                            : isAr
-                            ? 'إضافة لقائمة التسعير'
-                            : 'Add to Quote List'}
-                        </span>
-                      </>
-                    )}
-                  </button>
+                <div>
                   <button
                     type="button"
                     onClick={() => onInspectItem(activeItem)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-[#101814]/20 text-[#101814] text-xs sm:text-[13px] font-semibold hover:border-[#064E3B] hover:text-[#064E3B] transition-colors whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#064E3B] text-white text-xs sm:text-[13px] font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
                   >
                     <span>{isAr ? 'كامل التفاصيل' : 'Full Specifications'}</span>
                     <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />

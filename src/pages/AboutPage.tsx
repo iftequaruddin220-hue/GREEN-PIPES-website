@@ -408,8 +408,8 @@ export function AboutPage({ lang }: AboutPageProps) {
               </p>
               <p className="text-xs text-[#5D6A62]">
                 {isAr
-                  ? 'المبيعات، الاعتمادات الهندسية، طلبات التسعير، وتنسيق المشاريع.'
-                  : 'Commercial management, technical submittals, BOQ quotations, and client coordination.'}
+                  ? 'الإدارة العامة، المعلومات الفنية، والتواصل مع الجهات والعملاء.'
+                  : 'Corporate administration, technical documentation, and general enquiries.'}
               </p>
             </div>
             <div className="pt-4 border-t border-[#101814]/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">

@@ -6,12 +6,11 @@ export type CatalogueCategoryId =
   | 'threaded-fittings'
   | 'valves-components'
   | 'tools-equipment'
-  | 'uv-resistant'
-  | 'custom-manifolds';
+  | 'uv-resistant';
 
 export type CatalogueFilterCategoryId = 'all' | CatalogueCategoryId;
 
-export type ProductRange = 'standard' | 'uv-resistant' | 'custom';
+export type ProductRange = 'standard' | 'uv-resistant';
 
 export type PriceUnit = 'MT' | null;
 
@@ -43,11 +42,6 @@ export interface CatalogueCategoryMeta {
   productRange: ProductRange;
   sourcePages: number[];
   imageKey: SiteImageKey;
-}
-
-export interface QuoteCartEntry {
-  item: CatalogueItem;
-  quantity: number;
 }
 
 export interface CatalogueCredentialItem {

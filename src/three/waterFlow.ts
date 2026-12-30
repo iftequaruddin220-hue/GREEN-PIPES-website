@@ -26,7 +26,8 @@ export interface ModelFlowRig {
     upstreamOpacity: number,
     downstreamOpacity: number,
     blockedByValve: boolean,
-    cutawayFactor: number
+    cutawayFactor: number,
+    explodeFactor?: number
   ) => void;
 }
 
@@ -649,11 +650,15 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     upstreamOpacity: number,
     downstreamOpacity: number,
     blockedByValve: boolean,
-    cutawayFactor: number
+    cutawayFactor: number,
+    explodeFactor = 0
   ) => {
     simTimeUp += dt * upstreamSpeed;
     simTimeDown += dt * downstreamSpeed;
     pulsePhase += dt * 5.2;
+
+    // Gracefully shut off water visualization as joints pull apart during exploded view
+    const sealedFactor = 1 - THREE.MathUtils.smoothstep(explodeFactor, 0.04, 0.28);
 
     // Vivid luminous clarity at all times, boosted even higher inside cutaway cross-section
     const boost = 0.92 + cutawayFactor * 0.22;
@@ -662,7 +667,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
       const seg = segments[i];
       const isUp = seg.role === 'upstream';
       const speed = isUp ? upstreamSpeed : downstreamSpeed;
-      const op = isUp ? upstreamOpacity : downstreamOpacity;
+      const op = (isUp ? upstreamOpacity : downstreamOpacity) * sealedFactor;
       const isBlocked = isUp && blockedByValve;
       const worldVelocity = 1.9 * speed * (isBlocked ? 0.16 : 1.0);
 
@@ -705,11 +710,12 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     }
 
     if (barrierRing) {
-      const showBarrier = blockedByValve && upstreamOpacity > 0.05 && cutawayFactor > 0.15;
+      const showBarrier =
+        blockedByValve && upstreamOpacity * sealedFactor > 0.05 && cutawayFactor > 0.15;
       barrierRing.visible = showBarrier;
       if (showBarrier) {
         const mat = barrierRing.material as THREE.MeshBasicMaterial;
-        mat.opacity = 0.62 + 0.34 * Math.sin(pulsePhase);
+        mat.opacity = (0.62 + 0.34 * Math.sin(pulsePhase)) * sealedFactor;
       }
     }
   };

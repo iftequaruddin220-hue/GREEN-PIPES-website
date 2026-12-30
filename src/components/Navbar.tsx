@@ -1,20 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ClipboardList, Globe, Menu, X } from 'lucide-react';
+import { ArrowRight, Globe, Menu, X } from 'lucide-react';
 import { COMPANY_INFO, NAV_ITEMS, t } from '../data/content';
-import { QuoteCartEntry } from '../types/catalogue';
 import { Language, PageId, RouteState } from '../types/site';
 import { buildHash, isNavItemActive } from '../utils/router';
 import { BrandLogo } from './BrandMark';
-import { QuoteBasketDrawer } from './QuoteBasketDrawer';
 
 interface NavbarProps {
   currentPage: PageId;
   lang: Language;
-  quoteItems: QuoteCartEntry[];
-  onUpdateQuoteQty: (itemId: string, quantity: number) => void;
-  onRemoveQuoteItem: (itemId: string) => void;
-  onClearQuoteCart: () => void;
   onNavigate: (route: RouteState) => void;
   onToggleLang: () => void;
 }
@@ -22,16 +16,11 @@ interface NavbarProps {
 export function Navbar({
   currentPage,
   lang,
-  quoteItems,
-  onUpdateQuoteQty,
-  onRemoveQuoteItem,
-  onClearQuoteCart,
   onNavigate,
   onToggleLang,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [basketOpen, setBasketOpen] = useState(false);
   const isAr = lang === 'ar';
 
   useEffect(() => {
@@ -122,38 +111,6 @@ export function Navbar({
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => setBasketOpen(true)}
-              aria-label={
-                isAr
-                  ? `قائمة طلب التسعير (${quoteItems.length})`
-                  : `Open quotation list (${quoteItems.length})`
-              }
-              className={`relative inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 h-9 sm:h-10 text-[12px] sm:text-[13px] font-medium border transition-colors whitespace-nowrap shrink-0 ${
-                quoteItems.length > 0
-                  ? overDarkHero
-                    ? 'border-[#10B981]/60 bg-[#10B981]/15 text-white hover:bg-[#10B981]/25'
-                    : 'border-[#064E3B] bg-[#064E3B] text-white hover:bg-[#0A5F49]'
-                  : overDarkHero
-                  ? 'border-white/25 text-white/90 hover:bg-white/10'
-                  : 'border-[#101814]/15 text-[#101814] hover:border-[#064E3B] hover:text-[#064E3B]'
-              }`}
-            >
-              <ClipboardList className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">{isAr ? 'التسعير' : 'RFQ'}</span>
-              <span
-                className={`font-tabular text-[11px] font-bold leading-none ${
-                  quoteItems.length > 0
-                    ? 'text-[#6EE7B7]'
-                    : overDarkHero
-                    ? 'text-white/60'
-                    : 'text-[#5D6A62]'
-                }`}
-              >
-                {quoteItems.length}
-              </span>
-            </button>
 
             <button
               type="button"
@@ -185,17 +142,6 @@ export function Navbar({
           </div>
         </div>
       </header>
-
-      <QuoteBasketDrawer
-        open={basketOpen}
-        lang={lang}
-        quoteItems={quoteItems}
-        onClose={() => setBasketOpen(false)}
-        onUpdateQty={onUpdateQuoteQty}
-        onRemoveItem={onRemoveQuoteItem}
-        onClearAll={onClearQuoteCart}
-        onNavigate={onNavigate}
-      />
 
       <AnimatePresence>
         {mobileOpen && (
@@ -270,22 +216,6 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => {
-                    setMobileOpen(false);
-                    setBasketOpen(true);
-                  }}
-                  className="w-full py-3 px-4 border border-[#34D399]/35 bg-[#064E3B]/45 text-white text-sm font-medium flex items-center justify-between gap-2 hover:bg-[#064E3B]/75 transition-colors"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <ClipboardList className="w-4 h-4 text-[#6EE7B7]" />
-                    <span>{isAr ? 'قائمة طلب التسعير' : 'Quotation List (RFQ)'}</span>
-                  </span>
-                  <span className="font-tabular text-xs font-bold text-[#6EE7B7]">
-                    {quoteItems.length}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
                     onToggleLang();
                     setMobileOpen(false);
                   }}
@@ -295,11 +225,11 @@ export function Navbar({
                   <span>{isAr ? 'Switch to English' : 'التبديل إلى العربية'}</span>
                 </button>
                 <a
-                  href={buildHash({ page: 'contact', inquiryMode: 'quote' })}
-                  onClick={(e) => handleLinkClick(e, { page: 'contact', inquiryMode: 'quote' })}
+                  href={buildHash({ page: 'contact' })}
+                  onClick={(e) => handleLinkClick(e, { page: 'contact' })}
                   className="w-full py-3.5 px-4 bg-[#10B981] text-[#0B110E] text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#34D399] transition-colors"
                 >
-                  <span>{isAr ? 'اطلب عرض سعر' : 'Request a Quote'}</span>
+                  <span>{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
                   <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
                 </a>
                 <p className="pt-2 text-xs text-white/50 text-center" dir="ltr">

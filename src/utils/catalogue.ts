@@ -7,13 +7,10 @@ import {
   PriceUnit,
   ProductFamily,
   ProductFamilySourceNote,
-  QuoteCartEntry,
 } from '../types/catalogue';
 import { InquiryFormData, Language } from '../types/site';
 import { getCatalogueFamilyImage } from '../data/assets';
 import { getCatalogueCategoryMeta } from '../data/productCatalogue';
-
-export const QUOTE_CART_STORAGE_KEY = 'gp_quote_items';
 
 export interface CatalogueFilterParams {
   categoryId: CatalogueFilterCategoryId;
@@ -101,7 +98,6 @@ export function getCategoryCounts(
     'valves-components': 0,
     'tools-equipment': 0,
     'uv-resistant': 0,
-    'custom-manifolds': 0,
   };
   for (const item of items) {
     counts[item.categoryId] += 1;
@@ -109,181 +105,30 @@ export function getCategoryCounts(
   return counts;
 }
 
-export function upsertQuoteItem(
-  entries: readonly QuoteCartEntry[],
-  item: CatalogueItem,
-  quantityToAdd = 1
-): QuoteCartEntry[] {
-  const safeQty = Math.max(1, Math.floor(quantityToAdd) || 1);
-  const idx = entries.findIndex((entry) => entry.item.id === item.id);
-  if (idx === -1) {
-    return [...entries, { item, quantity: safeQty }];
-  }
-  return entries.map((entry, i) =>
-    i === idx ? { ...entry, quantity: entry.quantity + safeQty } : entry
-  );
-}
-
-export function setQuoteItemQuantity(
-  entries: readonly QuoteCartEntry[],
-  itemId: string,
-  quantity: number
-): QuoteCartEntry[] {
-  const safeQty = Math.max(1, Math.floor(quantity) || 1);
-  return entries.map((entry) =>
-    entry.item.id === itemId ? { ...entry, quantity: safeQty } : entry
-  );
-}
-
-export function removeQuoteItem(
-  entries: readonly QuoteCartEntry[],
-  itemId: string
-): QuoteCartEntry[] {
-  return entries.filter((entry) => entry.item.id !== itemId);
-}
-
-export function loadQuoteCart(itemsLookup: readonly CatalogueItem[]): QuoteCartEntry[] {
-  try {
-    const raw = window.localStorage.getItem(QUOTE_CART_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as Array<{ id: string; quantity: number }>;
-    if (!Array.isArray(parsed)) return [];
-    const byId = new Map(itemsLookup.map((it) => [it.id, it]));
-    const restored: QuoteCartEntry[] = [];
-    for (const row of parsed) {
-      const found = byId.get(row?.id);
-      if (found) {
-        restored.push({
-          item: found,
-          quantity: Math.max(1, Math.floor(Number(row.quantity) || 1)),
-        });
-      }
-    }
-    return restored;
-  } catch {
-    return [];
-  }
-}
-
-export function saveQuoteCart(entries: readonly QuoteCartEntry[]): void {
-  try {
-    const compact = entries.map((entry) => ({
-      id: entry.item.id,
-      quantity: entry.quantity,
-    }));
-    window.localStorage.setItem(QUOTE_CART_STORAGE_KEY, JSON.stringify(compact));
-  } catch {
-    // ignore storage errors in restricted iframes
-  }
-}
-
-export function buildQuoteSummaryText(
+export function buildInquirySummaryText(
   referenceId: string,
   formData: InquiryFormData,
-  quoteItems: readonly QuoteCartEntry[],
   lang: Language
 ): string {
   const isAr = lang === 'ar';
   const lines: string[] = [
     isAr
-      ? `طلب تسعير / استفسار — الأنابيب الخضراء (${referenceId})`
-      : `Green Pipes Quotation / Inquiry (${referenceId})`,
+      ? `استفسار عام — الأنابيب الخضراء (${referenceId})`
+      : `Green Pipes General Enquiry (${referenceId})`,
     '----------------------------------------',
-    `${isAr ? 'نوع الطلب' : 'Inquiry Type'}: ${
-      formData.mode === 'quote'
-        ? isAr
-          ? 'طلب عرض سعر (RFQ)'
-          : 'Request a Quote (RFQ)'
-        : isAr
-        ? 'استفسار عام'
-        : 'General Inquiry'
-    }`,
-    `${isAr ? 'الاسم الكامل' : 'Full Name'}: ${formData.fullName}`,
+    `${isAr ? 'الاسم الكامل' : 'Full Name'}: ${formData.fullName.trim()}`,
+    `${isAr ? 'البريد الإلكتروني' : 'Email'}: ${formData.email.trim()}`,
   ];
 
-  if (formData.companyName.trim()) {
-    lines.push(`${isAr ? 'الشركة / الجهة' : 'Company'}: ${formData.companyName.trim()}`);
-  }
-  lines.push(`${isAr ? 'البريد الإلكتروني' : 'Email'}: ${formData.email}`);
-  lines.push(`${isAr ? 'الهاتف' : 'Phone'}: ${formData.phone}`);
-  if (formData.city.trim()) {
-    lines.push(`${isAr ? 'المدينة / المنطقة' : 'City / Region'}: ${formData.city.trim()}`);
-  }
-  if (formData.mode === 'quote' && formData.productSystem) {
-    lines.push(`${isAr ? 'النظام / القسم' : 'System / Category'}: ${formData.productSystem}`);
-  }
-
-  if (formData.mode === 'quote' && quoteItems.length > 0) {
-    lines.push('');
-    lines.push(isAr ? 'المنتجات المختارة:' : 'Selected Products:');
-    quoteItems.forEach(({ item, quantity }, idx) => {
-      const catMeta = getCatalogueCategoryMeta(item.categoryId);
-      lines.push(
-        `${idx + 1}. [${item.code}] ${item.name[lang]} | ${
-          isAr ? 'المقاس' : 'Size'
-        }: ${item.size} | ${isAr ? 'القسم' : 'Category'}: ${catMeta.label[lang]} | ${
-          isAr ? 'الكمية' : 'Qty'
-        }: ${quantity}`
-      );
-    });
+  if (formData.phone.trim()) {
+    lines.push(`${isAr ? 'الهاتف' : 'Phone'}: ${formData.phone.trim()}`);
   }
 
   lines.push('');
-  lines.push(isAr ? 'الرسالة / التفاصيل:' : 'Message / Scope:');
+  lines.push(isAr ? 'الرسالة:' : 'Message:');
   lines.push(formData.message.trim());
 
   return lines.join('\n');
-}
-
-function escapeCsvField(value: string | number): string {
-  const str = String(value);
-  // Neutralize spreadsheet formula prefixes and quote special CSV characters.
-  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
-  if (/[",\n\r]/.test(safe)) {
-    return `"${safe.replace(/"/g, '""')}"`;
-  }
-  return safe;
-}
-
-export function buildQuoteCsv(
-  quoteItems: readonly QuoteCartEntry[],
-  lang: Language,
-  referenceId?: string
-): string {
-  const isAr = lang === 'ar';
-  const headers = isAr
-    ? ['المرجع', 'رمز الصنف', 'اسم المنتج', 'المقاس', 'القسم', 'الكمية']
-    : ['Reference', 'SKU Code', 'Product Name', 'Size', 'Category', 'Quantity'];
-
-  const rows = quoteItems.map(({ item, quantity }) => {
-    const catMeta = getCatalogueCategoryMeta(item.categoryId);
-    return [
-      referenceId ?? '',
-      item.code,
-      item.name[lang],
-      item.size === '-' ? (isAr ? 'مقاس واحد' : 'Standard') : item.size,
-      catMeta.label[lang],
-      quantity,
-    ]
-      .map(escapeCsvField)
-      .join(',');
-  });
-
-  // Prefix UTF-8 BOM so Microsoft Excel renders Arabic text cleanly.
-  return '\uFEFF' + [headers.map(escapeCsvField).join(','), ...rows].join('\r\n');
-}
-
-export function downloadCsvFile(filename: string, csvContent: string): void {
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.style.display = 'none';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function buildMailtoHref(
@@ -365,7 +210,6 @@ export function getCategoryFamilyCounts(
     'valves-components': 0,
     'tools-equipment': 0,
     'uv-resistant': 0,
-    'custom-manifolds': 0,
   };
   for (const family of families) {
     counts[family.categoryId] += 1;

@@ -71,7 +71,6 @@ export function ProductCategoryFilter({
         {CATALOGUE_CATEGORIES.map((category) => {
           const active = selectedCategory === category.id;
           const isUv = category.id === 'uv-resistant';
-          const isCustom = category.id === 'custom-manifolds';
           const count = counts[category.id];
           const skuCount = skuCounts?.[category.id];
 
@@ -83,7 +82,7 @@ export function ProductCategoryFilter({
               aria-selected={active}
               onClick={() => onSelectCategory(category.id)}
               title={
-                !isCustom && skuCount !== undefined
+                skuCount !== undefined
                   ? isAr
                     ? `${count} مجموعة منتجات · ${skuCount} صنف`
                     : `${count} product families · ${skuCount} SKUs`
@@ -96,19 +95,17 @@ export function ProductCategoryFilter({
               }`}
             >
               <span>{t(category.shortLabel, lang)}</span>
-              {!isCustom && (
-                <span
-                  className={`text-[11px] font-mono font-tabular ${
-                    active
-                      ? isUv
-                        ? 'text-[#101814] font-semibold'
-                        : 'text-[#064E3B] font-semibold'
-                      : 'text-[#5D6A62]/75'
-                  }`}
-                >
-                  {count}
-                </span>
-              )}
+              <span
+                className={`text-[11px] font-mono font-tabular ${
+                  active
+                    ? isUv
+                      ? 'text-[#101814] font-semibold'
+                      : 'text-[#064E3B] font-semibold'
+                    : 'text-[#5D6A62]/75'
+                }`}
+              >
+                {count}
+              </span>
               {active && (
                 <span
                   aria-hidden="true"

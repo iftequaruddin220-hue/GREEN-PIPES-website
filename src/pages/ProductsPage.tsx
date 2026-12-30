@@ -1,5 +1,4 @@
-import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
-import { Language, RouteState } from '../types/site';
+import { Language } from '../types/site';
 import { CatalogueCredentialsStrip } from '../components/CatalogueCredentialsStrip';
 import { CatalogueWarrantySection } from '../components/CatalogueWarrantySection';
 import { ProductCatalogue } from '../components/ProductCatalogue';
@@ -7,32 +6,16 @@ import { TestingSupervisionSection } from '../components/TestingSupervisionSecti
 
 interface ProductsPageProps {
   lang: Language;
-  quoteItems: QuoteCartEntry[];
-  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
-  onClearQuoteCart: () => void;
-  onNavigate: (route: RouteState) => void;
 }
 
-export function ProductsPage({
-  lang,
-  quoteItems,
-  onAddToQuote,
-  onClearQuoteCart,
-  onNavigate,
-}: ProductsPageProps) {
+export function ProductsPage({ lang }: ProductsPageProps) {
   return (
     <div className="pt-[72px] bg-[#F7F8F5]">
-      <ProductCatalogue
-        lang={lang}
-        quoteItems={quoteItems}
-        onAddToQuote={onAddToQuote}
-        onClearQuoteCart={onClearQuoteCart}
-        onNavigate={onNavigate}
-      />
+      <ProductCatalogue lang={lang} />
 
       <TestingSupervisionSection lang={lang} />
 
-      <CatalogueWarrantySection lang={lang} onNavigate={onNavigate} />
+      <CatalogueWarrantySection lang={lang} />
 
       <CatalogueCredentialsStrip lang={lang} />
     </div>

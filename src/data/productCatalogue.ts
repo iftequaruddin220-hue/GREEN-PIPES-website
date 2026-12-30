@@ -75,19 +75,6 @@ export const CATALOGUE_CATEGORIES: CatalogueCategoryMeta[] = [
     sourcePages: [6, 7],
     imageKey: 'hdpe',
   },
-  {
-    id: 'custom-manifolds',
-    code: 'F',
-    label: { en: 'Custom Manifolds', ar: 'تصميم الشبكات حسب الطلب' },
-    shortLabel: { en: 'Custom Manifolds', ar: 'الشبكات المخصصة' },
-    description: {
-      en: 'Custom manifold design and fabrication tailored to project drawings, tank headers, and mechanical room layouts.',
-      ar: 'تصميم وتصنيع شبكات التوزيع والتجميع (البطاريات) حسب الطلب وفق مخططات ومتطلبات المشروع.',
-    },
-    productRange: 'custom',
-    sourcePages: [7],
-    imageKey: 'infrastructure',
-  },
 ];
 
 export const CATALOGUE_CREDENTIALS: CatalogueCredentialItem[] = [
@@ -165,36 +152,6 @@ export const CATALOGUE_CREDENTIALS: CatalogueCredentialItem[] = [
   },
 ];
 
-export const CUSTOM_MANIFOLDS_INFO = {
-  title: {
-    en: 'Manifolds Design and Fabrication',
-    ar: 'تصميم الشبكات حسب الطلب',
-  },
-  subtitle: {
-    en: 'Custom-built distribution headers for rooftop tanks, mechanical rooms, and multi-line plumbing networks.',
-    ar: 'شبكات توزيع وتجميع مصممة ومصنّعة حسب الطلب للخزانات وغرف الميكانيك والمشاريع المتعددة الخطوط.',
-  },
-  description: {
-    en: 'Green Pipes designs and fabricates custom thermoplastic manifolds—in both standard green PPR and black UV-resistant configurations—built precisely to customer requirements, outlet counts, and site drawings.',
-    ar: 'تقدم الأنابيب الخضراء خدمة تصميم وتصنيع الشبكات والبطاريات الحرارية حسب الطلب — بنوعيها القياسي الأخضر (PPR) والمقاوم للأشعة فوق البنفسجية الأسود (UV) — وفق متطلبات العميل وعدد المخارج ومخططات الموقع.',
-  },
-  highlights: [
-    {
-      en: 'Available in standard PPR and black UV-resistant builds',
-      ar: 'متوفرة بنظام PPR القياسي والنظام الأسود المقاوم للأشعة فوق البنفسجية',
-    },
-    {
-      en: 'Fabricated to project-specific outlet counts, diameters, and valve arrangements',
-      ar: 'تُصنّع حسب أقطار ومخارج المشروع وترتيب المحابس المطلوبة',
-    },
-    {
-      en: 'Quoted directly by the engineering & sales team based on submitted specifications',
-      ar: 'يتم التسعير مباشرة من الفريق الهندسي والمبيعات بناءً على المواصفات المقدمة',
-    },
-  ],
-  sourcePage: 7,
-};
-
 type RawTuple = readonly [
   code: string,
   size: string,
@@ -241,8 +198,8 @@ const FOUR_MT_NOTE: LocalizedText = {
 };
 
 const UV_MALE_ADAPTER_NOTE: LocalizedText = {
-  en: 'Listed with size "50 - 1\\""; please confirm thread size with our sales team before ordering.',
-  ar: 'مدرج بمقاس "50 - 1\\""؛ يرجى تأكيد مقاس السن مع فريق المبيعات قبل الطلب.',
+  en: 'Listed with size "50 - 1\\""; refer to official technical documentation to verify exact thread specifications.',
+  ar: 'مدرج بمقاس "50 - 1\\""؛ يرجى مراجعة النشرات الفنية الرسمية للتحقق من مقاس السن الدقيق.',
 };
 
 const CATALOGUE_FAMILIES: readonly FamilyDefinition[] = [

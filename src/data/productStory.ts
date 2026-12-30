@@ -1,6 +1,5 @@
 import { CatalogueCategoryId } from '../types/catalogue';
 import { LocalizedText, ProductSlug } from '../types/site';
-import { MANIFOLD_IMAGES } from './assets';
 
 export interface StoryChapter {
   id: string;
@@ -19,7 +18,6 @@ export interface StoryProductFamily {
   featuredSkus: string[];
   sourcePages: number[];
   relatedSystemSlug?: ProductSlug;
-  isMadeToOrder?: boolean;
   highlights: LocalizedText[];
 }
 
@@ -50,7 +48,6 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   { id: 'ch2', code: '02', label: { en: 'Product', ar: 'المنتج' } },
   { id: 'ch3', code: '03', label: { en: 'Details', ar: 'التفاصيل' } },
   { id: 'ch4', code: '04', label: { en: 'Craft', ar: 'الدقة' } },
-  { id: 'ch5', code: '05', label: { en: 'Quote', ar: 'التسعير' } },
 ];
 
 export const STORY_PRODUCT_FAMILIES: StoryProductFamily[] = [
@@ -196,35 +193,6 @@ export const STORY_PRODUCT_FAMILIES: StoryProductFamily[] = [
       { en: '4MT and 5.8MT UV-resistant pipes', ar: 'أنابيب مقاومة للأشعة بطول 4 متر و5.8 متر' },
       { en: 'Matching UV elbows, tees, reducers & caps', ar: 'أكواع وقسامات ونقاصات وسدادات مقاومة للأشعة' },
       { en: 'UV stop, ball & union ball valves', ar: 'محابس عادية وسكين وشد وصل مقاومة للأشعة' },
-    ],
-  },
-  {
-    categoryId: 'custom-manifolds',
-    code: '06',
-    title: {
-      en: 'Custom Manifolds',
-      ar: 'تصميم الشبكات حسب الطلب',
-    },
-    subtitle: {
-      en: 'Made-to-order tank headers & valve banks',
-      ar: 'تصميم وتنفيذ بطاريات التوزيع وفق المخططات',
-    },
-    description: {
-      en: 'Project-specific manifold assemblies fabricated in both green PPR and black UV-resistant configurations to match approved plumbing layouts.',
-      ar: 'تجميعات توزيع مخصصة باللون الأخضر أو الأسود المقاوم للأشعة حسب مخططات السباكة المعتمدة للمشروع.',
-    },
-    imageSrc: MANIFOLD_IMAGES.greenPpr,
-    imageAlt: {
-      en: 'Green Pipes custom fabricated green PPR valve manifold',
-      ar: 'شبكة توزيع PPR خضراء مخصصة من الأنابيب الخضراء',
-    },
-    featuredSkus: [],
-    sourcePages: [7],
-    isMadeToOrder: true,
-    highlights: [
-      { en: 'Fabricated in standard PPR or UV-resistant black', ar: 'تصنيع بالـ PPR القياسي أو الأسود المقاوم للأشعة' },
-      { en: 'Multi-outlet headers with integrated valves', ar: 'بطاريات متعددة المخارج مع محابس مدمجة' },
-      { en: 'Quoted directly from project drawings', ar: 'تسعير مباشر حسب مخططات ومواصفات المشروع' },
     ],
   },
 ];
@@ -469,16 +437,17 @@ export const DETAIL_GALLERY_ITEMS: DetailGalleryItem[] = [
     sourcePage: 6,
   },
   {
-    id: 'detail-custom-manifold',
-    imageSrc: MANIFOLD_IMAGES.multiPortBlack,
+    id: 'detail-uv-union-ball-valve',
+    skuCode: '11932-B',
+    imageSrc: '/assets/catalogue/uv-union-ball-valve.jpg',
     title: {
-      en: 'Multi-Outlet Header',
-      ar: 'بطارية توزيع متعددة المخارج',
+      en: 'UV Union Ball Valve',
+      ar: 'محبس سكين شد وصل مقاوم للأشعة',
     },
-    categoryLabel: { en: 'Custom Manifolds', ar: 'شبكات مخصصة' },
+    categoryLabel: { en: 'UV-Resistant', ar: 'مقاومة للأشعة' },
     fact: {
-      en: 'Shop-welded black UV header built to project outlet counts.',
-      ar: 'بطارية توزيع سوداء مجمّعة مسبقاً حسب عدد المخارج المطلوبة للمشروع.',
+      en: 'Outdoor-stabilized isolation valve with integrated serviceable unions.',
+      ar: 'محبس عزل مقاوم للأشعة مزود بصواميل شد وصل لتسهيل الصيانة.',
     },
     sourcePage: 7,
   },

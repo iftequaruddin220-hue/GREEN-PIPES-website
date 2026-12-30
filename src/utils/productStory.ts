@@ -83,7 +83,3 @@ export function clampPanOffset(offset: number, zoom: number, containerSize: numb
   if (offset < -limit) return -limit;
   return offset;
 }
-
-export function getQuoteItemCount(entries: ReadonlyArray<{ quantity: number }>): number {
-  return entries.reduce((sum, entry) => sum + Math.max(0, entry.quantity), 0);
-}

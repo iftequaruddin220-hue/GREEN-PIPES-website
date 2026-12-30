@@ -3,7 +3,7 @@ import { t } from '../data/content';
 import { CATALOGUE_ITEMS } from '../data/productCatalogue';
 import { DETAIL_GALLERY_ITEMS } from '../data/productStory';
 import { CatalogueItem } from '../types/catalogue';
-import { Language, RouteState } from '../types/site';
+import { Language } from '../types/site';
 import { resolveItemByCode } from '../utils/productStory';
 import { Reveal } from './Reveal';
 import { SafeImage } from './SafeImage';
@@ -11,13 +11,11 @@ import { SafeImage } from './SafeImage';
 interface DetailGallerySectionProps {
   lang: Language;
   onInspectItem: (item: CatalogueItem) => void;
-  onNavigate: (route: RouteState) => void;
 }
 
 export function DetailGallerySection({
   lang,
   onInspectItem,
-  onNavigate,
 }: DetailGallerySectionProps) {
   const isAr = lang === 'ar';
 
@@ -55,12 +53,6 @@ export function DetailGallerySection({
             const handleOpen = () => {
               if (linkedItem) {
                 onInspectItem(linkedItem);
-              } else {
-                onNavigate({
-                  page: 'contact',
-                  inquiryMode: 'quote',
-                  preselectedProduct: 'custom-manifolds',
-                });
               }
             };
 
@@ -69,6 +61,7 @@ export function DetailGallerySection({
                 <button
                   type="button"
                   onClick={handleOpen}
+                  disabled={!linkedItem}
                   className="group w-full h-full text-start bg-white border border-[#101814]/10 hover:border-[#064E3B]/45 hover:shadow-[0_18px_40px_-24px_rgba(6,78,59,0.28)] transition-all duration-300 flex flex-col justify-between overflow-hidden"
                 >
                   <div>
@@ -83,10 +76,12 @@ export function DetailGallerySection({
                     <div className="p-5">
                       <div className="flex items-center gap-1.5 text-[11px] text-[#5D6A62] font-tabular mb-2">
                         <span>{t(entry.categoryLabel, lang)}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono">
-                          {entry.skuCode ? entry.skuCode : isAr ? 'حسب الطلب' : 'Custom'}
-                        </span>
+                        {entry.skuCode && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono">{entry.skuCode}</span>
+                          </>
+                        )}
                       </div>
                       <h3 className="text-[15.5px] font-bold text-[#101814] group-hover:text-[#064E3B] transition-colors leading-snug">
                         {t(entry.title, lang)}
@@ -97,15 +92,7 @@ export function DetailGallerySection({
                     </div>
                   </div>
                   <div className="px-5 pb-4 pt-2 flex items-center justify-between text-xs font-semibold text-[#064E3B]">
-                    <span>
-                      {linkedItem
-                        ? isAr
-                          ? 'عرض المواصفات'
-                          : 'Inspect SKU'
-                        : isAr
-                        ? 'طلب تصنيع'
-                        : 'Request Quote'}
-                    </span>
+                    <span>{isAr ? 'عرض المواصفات' : 'Inspect SKU'}</span>
                     <ArrowRight
                       className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-1 ${
                         isAr ? 'rotate-180 group-hover:-translate-x-1' : ''

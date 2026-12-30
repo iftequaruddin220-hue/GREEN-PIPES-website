@@ -14,8 +14,7 @@ import {
   CATALOGUE_ITEMS,
 } from '../data/productCatalogue';
 import {
-  buildQuoteCsv,
-  buildQuoteSummaryText,
+  buildInquirySummaryText,
   filterAndSortCatalogue,
   filterAndSortProductFamilies,
   formatSizeSpan,
@@ -23,9 +22,6 @@ import {
   getCategoryCounts,
   getCategoryFamilyCounts,
   groupCatalogueByFamily,
-  removeQuoteItem,
-  setQuoteItemQuantity,
-  upsertQuoteItem,
 } from './catalogue';
 
 test('catalogue extracts all 313 SKUs across pages 2–7 with exact category counts', () => {
@@ -36,8 +32,7 @@ test('catalogue extracts all 313 SKUs across pages 2–7 with exact category cou
   assert.equal(counts['valves-components'], 60);
   assert.equal(counts['tools-equipment'], 14);
   assert.equal(counts['uv-resistant'], 85);
-  assert.equal(counts['custom-manifolds'], 0);
-  assert.equal(CATALOGUE_CATEGORIES.length, 6);
+  assert.equal(CATALOGUE_CATEGORIES.length, 5);
   assert.equal(CATALOGUE_CREDENTIALS.length, 8);
 });
 
@@ -133,43 +128,37 @@ test('filterAndSortCatalogue separates standard and UV, searches EN/AR/SKU/size,
   assert.equal(sizes[sizes.length - 1], '-');
 });
 
-test('quote cart helpers add, increment, update quantity, remove, and generate summary text', () => {
-  const pipe = CATALOGUE_ITEMS.find((i) => i.code === '10300')!;
-  const valve = CATALOGUE_ITEMS.find((i) => i.code === '11826-B')!;
-
-  let cart = upsertQuoteItem([], pipe, 2);
-  cart = upsertQuoteItem(cart, pipe, 3);
-  cart = upsertQuoteItem(cart, valve, 1);
-  assert.equal(cart.length, 2);
-  assert.equal(cart[0].quantity, 5);
-
-  cart = setQuoteItemQuantity(cart, valve.id, 4);
-  assert.equal(cart[1].quantity, 4);
-
-  const summary = buildQuoteSummaryText(
-    'GP-RFQ-123456',
+test('buildInquirySummaryText formats a general enquiry without commercial RFQ or pricing fields', () => {
+  const summary = buildInquirySummaryText(
+    'GP-INQ-123456',
     {
-      mode: 'quote',
       fullName: 'Tariq Al-Mansoor',
-      companyName: 'Al-Riyadh Contracting',
       email: 'tariq@company.sa',
       phone: '+966 55 123 4567',
-      city: 'Riyadh',
-      productSystem: 'catalogue-rfq',
-      projectType: '',
-      message: 'Please send final quote with delivery schedule.',
+      message: 'General question about product documentation and company contact hours.',
     },
-    cart,
     'en'
   );
-  assert.match(summary, /\[10300\]/);
-  assert.match(summary, /\[11826-B\]/);
-  assert.doesNotMatch(summary, /Base Price/i);
-  assert.doesNotMatch(summary, /15% VAT/i);
+  assert.match(summary, /GP-INQ-123456/);
+  assert.match(summary, /Tariq Al-Mansoor/);
+  assert.match(summary, /tariq@company\.sa/);
+  assert.match(summary, /\+966 55 123 4567/);
+  assert.match(summary, /General question about product documentation/);
+  assert.doesNotMatch(summary, /RFQ|quotation|Base Price|15% VAT/i);
 
-  cart = removeQuoteItem(cart, pipe.id);
-  assert.equal(cart.length, 1);
-  assert.equal(cart[0].item.code, '11826-B');
+  const summaryWithoutPhone = buildInquirySummaryText(
+    'GP-INQ-654321',
+    {
+      fullName: 'محمد الحربي',
+      email: 'mohammed@example.sa',
+      phone: '',
+      message: 'استفسار عام عن مواقع الشركة وأوقات العمل.',
+    },
+    'ar'
+  );
+  assert.match(summaryWithoutPhone, /GP-INQ-654321/);
+  assert.match(summaryWithoutPhone, /محمد الحربي/);
+  assert.doesNotMatch(summaryWithoutPhone, /تسعير|عرض سعر|ضريبة/i);
 });
 
 test('all 313 catalogue SKUs, site images, badges, and manifolds resolve to existing extracted PDF assets', () => {
@@ -212,7 +201,6 @@ test('groupCatalogueByFamily groups all 313 SKUs into 58 families without losing
   assert.equal(familyCounts['valves-components'], 13);
   assert.equal(familyCounts['tools-equipment'], 6);
   assert.equal(familyCounts['uv-resistant'], 18);
-  assert.equal(familyCounts['custom-manifolds'], 0);
 
   // Ensure standard and UV variants never share a family object and every sourceNote is kept.
   const allNoteCodes: string[] = [];
@@ -319,41 +307,4 @@ test('filterAndSortProductFamilies highlights SKU/size matches while preserving 
       'ar'
     ) >= 0
   );
-});
-
-test('quote cart adds sibling variants from the same family independently', () => {
-  const v20 = CATALOGUE_ITEMS.find((i) => i.code === '10402')!;
-  const v25 = CATALOGUE_ITEMS.find((i) => i.code === '10404')!;
-  assert.equal(v20.familyKey, v25.familyKey);
-
-  let cart = upsertQuoteItem([], v20, 2);
-  cart = upsertQuoteItem(cart, v25, 1);
-  assert.equal(cart.length, 2);
-  assert.equal(cart[0].item.code, '10402');
-  assert.equal(cart[0].quantity, 2);
-  assert.equal(cart[1].item.code, '10404');
-  assert.equal(cart[1].quantity, 1);
-
-  cart = removeQuoteItem(cart, v20.id);
-  assert.equal(cart.length, 1);
-  assert.equal(cart[0].item.code, '10404');
-});
-
-test('buildQuoteCsv exports price-free BOM-prefixed CSV in EN and AR with formula safety', () => {
-  const pipe = CATALOGUE_ITEMS.find((i) => i.code === '10300')!;
-  const cart = upsertQuoteItem([], pipe, 12);
-
-  const csvEn = buildQuoteCsv(cart, 'en', 'GP-RFQ-1001');
-  assert.ok(csvEn.startsWith('\uFEFFReference,SKU Code,Product Name,Size,Category,Quantity'));
-  assert.match(csvEn, /GP-RFQ-1001,10300,/);
-  assert.match(csvEn, /,12$/);
-  assert.doesNotMatch(csvEn, /price|vat|17\.00/i);
-
-  const csvAr = buildQuoteCsv(cart, 'ar', 'GP-RFQ-1001');
-  assert.ok(csvAr.startsWith('\uFEFFالمرجع,رمز الصنف,اسم المنتج,المقاس,القسم,الكمية'));
-  assert.doesNotMatch(csvAr, /السعر|ضريبة|17\.00/i);
-
-  const dangerous = { ...pipe, name: { en: '=SUM(A1)', ar: '+HYPERLINK("x")' } };
-  const csvSafe = buildQuoteCsv(upsertQuoteItem([], dangerous, 1), 'en');
-  assert.match(csvSafe, /'=SUM\(A1\)/);
 });

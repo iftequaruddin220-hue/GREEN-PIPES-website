@@ -16,26 +16,22 @@ export function validateInquiryForm(data: InquiryFormData, lang: Language): Inqu
   if (!EMAIL_PATTERN.test(data.email.trim())) {
     errors.email = isAr
       ? 'يرجى إدخال بريد إلكتروني صحيح.'
-      : 'Please enter a valid business or personal email address.';
+      : 'Please enter a valid email address.';
   }
 
-  const digits = data.phone.match(PHONE_DIGIT_PATTERN)?.length ?? 0;
-  if (digits < 8 || digits > 15) {
-    errors.phone = isAr
-      ? 'يرجى إدخال رقم هاتف صحيح (من 8 إلى 15 رقماً).'
-      : 'Please enter a valid phone number (8 to 15 digits).';
-  }
-
-  if (data.mode === 'quote' && !data.productSystem.trim()) {
-    errors.productSystem = isAr
-      ? 'يرجى اختيار نظام الأنابيب المطلوب.'
-      : 'Please select a piping system for your quotation request.';
+  if (data.phone.trim().length > 0) {
+    const digits = data.phone.match(PHONE_DIGIT_PATTERN)?.length ?? 0;
+    if (digits < 8 || digits > 15) {
+      errors.phone = isAr
+        ? 'يرجى إدخال رقم هاتف صحيح (من 8 إلى 15 رقماً).'
+        : 'Please enter a valid phone number (8 to 15 digits).';
+    }
   }
 
   if (data.message.trim().length < 10) {
     errors.message = isAr
-      ? 'يرجى كتابة نبذة عن المشروع أو الاستفسار (10 أحرف على الأقل).'
-      : 'Please provide brief project details or inquiry notes (at least 10 characters).';
+      ? 'يرجى كتابة رسالتك أو استفسارك العام (10 أحرف على الأقل).'
+      : 'Please enter your general enquiry message (at least 10 characters).';
   }
 
   return errors;
@@ -45,8 +41,7 @@ export function hasFormErrors(errors: InquiryFormErrors): boolean {
   return Object.values(errors).some((value) => Boolean(value));
 }
 
-export function generateReferenceId(mode: 'quote' | 'general', timestamp = Date.now()): string {
-  const prefix = mode === 'quote' ? 'GP-RFQ' : 'GP-INQ';
+export function generateReferenceId(timestamp = Date.now()): string {
   const suffix = String(timestamp).slice(-6);
-  return `${prefix}-${suffix}`;
+  return `GP-INQ-${suffix}`;
 }

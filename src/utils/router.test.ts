@@ -21,16 +21,12 @@ test('parseRoute resolves product detail slugs and falls back on invalid slug', 
   assert.deepEqual(parseRoute('#/products/unknown-pipe'), { page: 'products' });
 });
 
-test('parseRoute parses contact query parameters', () => {
+test('parseRoute maps contact and legacy quote query parameters to the general contact page', () => {
   assert.deepEqual(parseRoute('#/contact?mode=quote&product=hdpe'), {
     page: 'contact',
-    inquiryMode: 'quote',
-    preselectedProduct: 'hdpe',
   });
   assert.deepEqual(parseRoute('#/contact?mode=general'), {
     page: 'contact',
-    inquiryMode: 'general',
-    preselectedProduct: undefined,
   });
 });
 
@@ -40,10 +36,7 @@ test('buildHash generates symmetric route hashes', () => {
     buildHash({ page: 'product-detail', productSlug: 'valves-fittings' }),
     '#/products/valves-fittings'
   );
-  assert.equal(
-    buildHash({ page: 'contact', inquiryMode: 'quote', preselectedProduct: 'pprc' }),
-    '#/contact?mode=quote&product=pprc'
-  );
+  assert.equal(buildHash({ page: 'contact' }), '#/contact');
 });
 
 test('isNavItemActive marks products nav active on product detail pages', () => {
@@ -63,8 +56,7 @@ test('getRouteMetadata returns unique EN and AR titles and descriptions per rout
     { page: 'manufacturing' as const },
     { page: 'quality' as const },
     { page: 'projects' as const },
-    { page: 'contact' as const, inquiryMode: 'quote' as const },
-    { page: 'contact' as const, inquiryMode: 'general' as const },
+    { page: 'contact' as const },
   ];
 
   const enTitles = new Set<string>();

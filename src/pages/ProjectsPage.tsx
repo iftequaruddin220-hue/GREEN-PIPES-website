@@ -120,14 +120,14 @@ export function ProjectsPage({ lang, onNavigate }: ProjectsPageProps) {
 
               <div className="mt-8 pt-6 border-t border-[#101814]/10 flex flex-wrap items-center gap-4">
                 <a
-                  href={buildHash({ page: 'contact', inquiryMode: 'quote' })}
+                  href={buildHash({ page: 'contact' })}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate({ page: 'contact', inquiryMode: 'quote' });
+                    onNavigate({ page: 'contact' });
                   }}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors"
                 >
-                  <span>{isAr ? 'مناقشة متطلبات مشروعك' : 'Discuss Project Supply'}</span>
+                  <span>{isAr ? 'تواصل مع فريقنا' : 'Contact Our Team'}</span>
                   <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
                 </a>
                 <a

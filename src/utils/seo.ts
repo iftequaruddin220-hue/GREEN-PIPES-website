@@ -40,12 +40,12 @@ export function getRouteMetadata(route: RouteState, lang: Language): RouteMetada
         ? {
             title: 'كتالوج المنتجات | الأنابيب الخضراء',
             description:
-              'تصفح 313 صنفاً من أنابيب PPR، الوصلات المسننة، الصمامات، أدوات اللحام، المنتجات المقاومة للأشعة فوق البنفسجية، وتجميعات الشبكات حسب الطلب.',
+              'تصفح 313 صنفاً من أنابيب PPR، الوصلات المسننة، الصمامات، أدوات اللحام، والمنتجات المقاومة للأشعة فوق البنفسجية.',
           }
         : {
             title: 'Product Catalogue | Green Pipes Company',
             description:
-              'Browse 313 verified SKUs across PN-20 PPR piping, brass-threaded fittings, valves, welding equipment, UV-resistant systems, and custom manifolds.',
+              'Browse 313 verified SKUs across PN-20 PPR piping, brass-threaded fittings, valves, welding equipment, and UV-resistant systems.',
           };
 
     case 'product-detail': {
@@ -130,29 +130,17 @@ export function getRouteMetadata(route: RouteState, lang: Language): RouteMetada
           };
 
     case 'contact':
-      return route.inquiryMode === 'general'
-        ? isAr
-          ? {
-              title: 'تواصل معنا | الأنابيب الخضراء',
-              description:
-                'معلومات الاتصال ومواقع مقر الرياض ومصنع الخرج لإرسال الاستفسارات العامة وطلبات الدعم الفني.',
-            }
-          : {
-              title: 'Contact Us | Green Pipes Company',
-              description:
-                'Contact Green Pipes Company for technical inquiries, Riyadh headquarters details, and Al-Kharj factory directions.',
-            }
-        : isAr
-          ? {
-              title: 'طلب عرض سعر (RFQ) | الأنابيب الخضراء',
-              description:
-                'أرسل قائمة الكميات (BOQ) وطلب عرض السعر مباشرة إلى فريق المبيعات في شركة الأنابيب الخضراء.',
-            }
-          : {
-              title: 'Request a Quote (RFQ) | Green Pipes Company',
-              description:
-                'Prepare and export your Bill of Quantities (BOQ) to request an official quotation from the Green Pipes sales team.',
-            };
+      return isAr
+        ? {
+            title: 'تواصل معنا | الأنابيب الخضراء',
+            description:
+              'معلومات الاتصال ومواقع مقر الرياض ومصنع الخرج لإرسال الاستفسارات العامة.',
+          }
+        : {
+            title: 'Contact Us | Green Pipes Company',
+            description:
+              'Contact Green Pipes Company for general enquiries, Riyadh headquarters details, and Al-Kharj factory directions.',
+          };
   }
 }
 

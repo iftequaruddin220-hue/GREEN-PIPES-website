@@ -218,11 +218,11 @@ export function WarrantyGuaranteeBand({ lang, onNavigate }: WarrantyGuaranteeBan
                 <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
               </a>
               <a
-                href={buildHash({ page: 'contact', inquiryMode: 'general' })}
-                onClick={(e) => go(e, { page: 'contact', inquiryMode: 'general' })}
+                href={buildHash({ page: 'contact' })}
+                onClick={(e) => go(e, { page: 'contact' })}
                 className="text-xs font-medium text-[#5D6A62] hover:text-[#101814] transition-colors whitespace-nowrap"
               >
-                {isAr ? 'جدولة اختبار ضغط' : 'Schedule Pressure Test'}
+                {isAr ? 'تواصل معنا' : 'Contact Us'}
               </a>
             </div>
           </Reveal>

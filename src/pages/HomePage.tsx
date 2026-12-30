@@ -8,13 +8,12 @@ import {
   t,
 } from '../data/content';
 import { CATALOGUE_ITEMS } from '../data/productCatalogue';
-import { CatalogueItem, QuoteCartEntry } from '../types/catalogue';
+import { CatalogueItem } from '../types/catalogue';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
 import { CatalogueDetailModal } from '../components/CatalogueDetailModal';
 import { ChapterNav } from '../components/ChapterNav';
 import { DetailGallerySection } from '../components/DetailGallerySection';
-import { InlineQuoteBuilder } from '../components/InlineQuoteBuilder';
 import { ProductFamilyShowcase } from '../components/ProductFamilyShowcase';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
@@ -28,21 +27,10 @@ const LivePipeHero3D = lazy(() =>
 
 interface HomePageProps {
   lang: Language;
-  quoteItems: QuoteCartEntry[];
-  onAddToQuote: (item: CatalogueItem, quantity?: number) => void;
-  onUpdateQuoteQty: (itemId: string, quantity: number) => void;
-  onRemoveQuoteItem: (itemId: string) => void;
   onNavigate: (route: RouteState) => void;
 }
 
-export function HomePage({
-  lang,
-  quoteItems,
-  onAddToQuote,
-  onUpdateQuoteQty,
-  onRemoveQuoteItem,
-  onNavigate,
-}: HomePageProps) {
+export function HomePage({ lang, onNavigate }: HomePageProps) {
   const isAr = lang === 'ar';
   const [inspectedItem, setInspectedItem] = useState<CatalogueItem | null>(null);
 
@@ -53,15 +41,6 @@ export function HomePage({
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const handleGoToQuoteFromModal = (item: CatalogueItem, quantity: number) => {
-    onAddToQuote(item, quantity);
-    onNavigate({
-      page: 'contact',
-      inquiryMode: 'quote',
-      preselectedProduct: 'catalogue-rfq',
-    });
   };
 
   return (
@@ -233,18 +212,20 @@ export function HomePage({
                 <div className="flex items-center justify-between text-[11.5px] font-medium text-[#435048] bg-[#F7F8F5] border-b border-[#101814]/8 px-6 py-3">
                   <span>
                     {isAr
-                      ? 'تجميعات شبكات التوزيع حسب الطلب'
-                      : 'Custom Welded Manifolds'}
+                      ? 'تجميعات شبكات التوزيع'
+                      : 'Distribution Header Assemblies'}
                   </span>
-                  <span className="font-mono font-tabular text-[#064E3B]">{isAr ? 'حسب الطلب' : 'Made to Order'}</span>
+                  <span className="font-mono font-tabular text-[#064E3B]">
+                    {isAr ? 'PPR & UV' : 'PPR & UV'}
+                  </span>
                 </div>
                 <div className="p-6 sm:p-7">
                   <SafeImage
                     src="/assets/catalogue/manifolds-banner.jpg"
                     alt={
                       isAr
-                        ? 'تشكيلة بطاريات وشبكات التوزيع المصنعة حسب الطلب'
-                        : 'Authentic Green Pipes custom fabricated manifold assemblies'
+                        ? 'تشكيلة بطاريات وشبكات التوزيع من الأنابيب الخضراء'
+                        : 'Green Pipes welded manifold header assemblies'
                     }
                     containerClassName="w-full h-[125px] sm:h-[150px] bg-white flex items-center justify-center overflow-hidden"
                     className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -309,8 +290,6 @@ export function HomePage({
       {/* SECTION 03 — TECHNICAL DETAILS (INTERACTIVE HOTSPOTS & SIZE INSPECTOR) */}
       <TechnicalHotspotsSection
         lang={lang}
-        quoteItems={quoteItems}
-        onAddToQuote={onAddToQuote}
         onInspectItem={setInspectedItem}
       />
 
@@ -318,17 +297,6 @@ export function HomePage({
       <DetailGallerySection
         lang={lang}
         onInspectItem={setInspectedItem}
-        onNavigate={onNavigate}
-      />
-
-      {/* SECTION 05 — MAKE IT YOURS (INLINE QUOTATION BUILDER) */}
-      <InlineQuoteBuilder
-        lang={lang}
-        quoteItems={quoteItems}
-        onAddToQuote={onAddToQuote}
-        onUpdateQuoteQty={onUpdateQuoteQty}
-        onRemoveQuoteItem={onRemoveQuoteItem}
-        onNavigate={onNavigate}
       />
 
       {/* 3-STAGE COMPLIMENTARY SUPERVISION & PRESSURE TESTING */}
@@ -341,14 +309,7 @@ export function HomePage({
       <CatalogueDetailModal
         item={inspectedItem}
         lang={lang}
-        isInQuote={
-          inspectedItem
-            ? quoteItems.some((entry) => entry.item.id === inspectedItem.id)
-            : false
-        }
         onClose={() => setInspectedItem(null)}
-        onAddToQuote={onAddToQuote}
-        onGoToQuote={handleGoToQuoteFromModal}
       />
     </div>
   );

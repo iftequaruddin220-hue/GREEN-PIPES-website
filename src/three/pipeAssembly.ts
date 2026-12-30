@@ -131,7 +131,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   couplerMesh.rotation.z = Math.PI / 2;
   couplerGroup.add(couplerMesh);
   c.group.add(couplerGroup);
-  c.registerExplode(couplerGroup, [-0.25, 0.34, 0.42], {
+  c.registerExplode(couplerGroup, [0, 0.78, 0], {
     stagger: [0.06, 0.8],
     guideMat: rig.guideLineMat,
   });
@@ -212,7 +212,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   discRing.position.set(0, 0.08, 0);
   svSeatGroup.add(discRing);
   c.group.add(svSeatGroup);
-  c.registerExplode(svSeatGroup, [0, 0.24, 0], {
+  c.registerExplode(svSeatGroup, [0, 0.22, 0], {
     stagger: [0.22, 0.88],
     guideMat: rig.guideAccentMat,
   });
@@ -244,7 +244,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   ptfe.rotation.x = Math.PI / 2;
   bonnetGroup.add(packNut, cSleeve, glandNut, stem, ptfe);
   c.group.add(bonnetGroup);
-  c.registerExplode(bonnetGroup, [0, 0.56, 0], {
+  c.registerExplode(bonnetGroup, [0, 0.48, 0], {
     rotOffset: [0, Math.PI * 0.65, 0],
     stagger: [0.08, 0.72],
     guideMat: rig.guideLineMat,
@@ -271,7 +271,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   hwPivot.add(hwInner);
   c.handwheels.push(hwInner);
   c.group.add(hwPivot);
-  c.registerExplode(hwPivot, [0, 1.0, 0], {
+  c.registerExplode(hwPivot, [0, 0.80, 0], {
     rotOffset: [0, -Math.PI * 0.45, 0],
     stagger: [0.0, 0.6],
     guideMat: rig.guideLineMat,
@@ -307,20 +307,26 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   const bvBallWrap = new THREE.Group();
   bvBallWrap.position.set(bvX, MAIN_Y, FRONT_Z);
   const bvBallSpin = new THREE.Group();
+  const bvBallBore = new THREE.Mesh(
+    c.trackGeom(new THREE.CylinderGeometry(0.122, 0.122, 0.36, 28, 1, true)),
+    rig.innerBoreMat
+  );
+  bvBallBore.rotation.z = Math.PI / 2;
   bvBallSpin.add(
     c.enableShadows(
       new THREE.Mesh(c.trackGeom(makeHollowBallGeometry(0.22, 0.125)), rig.chromeMat)
-    )
+    ),
+    bvBallBore
   );
   bvBallWrap.add(bvBallSpin);
   c.valveBalls.push(bvBallSpin);
   c.group.add(bvBallWrap);
-  c.registerExplode(bvBallWrap, [0, 0.2, 0.72], {
+  c.registerExplode(bvBallWrap, [0, 0.0, 0.92], {
     stagger: [0.22, 0.9],
     guideMat: rig.guideAccentMat,
   });
 
-  // Twin Union Nuts + PTFE seals
+  // Twin Union Nuts + PTFE seals (clean axial X disassembly)
   const unionNutGeo = c.trackGeom(makeHexCollarGeometry(0.415, 0.258, 0.2, 0.024));
   const unionCollarGeo = c.trackGeom(makeSocketSleeveGeometry(0.28, SOCKET_OUTER_R - 0.015, SOCKET_INNER_R));
   const leftUnion = new THREE.Group();
@@ -337,7 +343,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   luPtfe.position.set(0.11, 0, 0);
   leftUnion.add(luNut, luCollar, luPtfe);
   c.group.add(leftUnion);
-  c.registerExplode(leftUnion, [-0.28, 0.18, 0.62], {
+  c.registerExplode(leftUnion, [-0.26, 0, 0], {
     rotOffset: [-Math.PI * 0.5, 0, 0],
     stagger: [0.08, 0.76],
     guideMat: rig.guideLineMat,
@@ -354,7 +360,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   ruPtfe.position.set(-0.11, 0, 0);
   rightUnion.add(ruNut, ruCollar, ruPtfe);
   c.group.add(rightUnion);
-  c.registerExplode(rightUnion, [0.36, 0.14, 0.44], {
+  c.registerExplode(rightUnion, [0.34, 0, 0], {
     rotOffset: [Math.PI * 0.5, 0, 0],
     stagger: [0.08, 0.76],
     guideMat: rig.guideLineMat,
@@ -378,7 +384,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   leverExplode.add(leverPivot);
   c.valveLevers.push(leverPivot);
   c.group.add(leverExplode);
-  c.registerExplode(leverExplode, [0, 0.68, 0], {
+  c.registerExplode(leverExplode, [0, 0.56, 0], {
     stagger: [0.0, 0.65],
     guideMat: rig.guideLineMat,
   });
@@ -419,7 +425,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   adapterGasket.position.set(-0.42, 0, 0);
   adapterGroup.add(adapterSpool, hexCollar, brassSh, brassThread, adapterBore, adapterGasket);
   c.group.add(adapterGroup);
-  c.registerExplode(adapterGroup, [0.76, 0.0, 0.0], {
+  c.registerExplode(adapterGroup, [0.92, 0.0, 0.0], {
     rotOffset: [Math.PI * 0.65, 0, 0],
     stagger: [0.06, 0.78],
     guideMat: rig.guideAccentMat,
@@ -441,7 +447,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   uvBore.position.set(-2.12, 0, 0);
   uvPipeGroup.add(uvMesh, uvBore);
   c.group.add(uvPipeGroup);
-  c.registerExplode(uvPipeGroup, [0, 0.1, -0.66], {
+  c.registerExplode(uvPipeGroup, [0, 0, -0.56], {
     stagger: [0.04, 0.8],
     guideMat: rig.guideLineMat,
   });
@@ -478,7 +484,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   crownInner.position.set(bendRadius, bendRadius + 0.26, 0);
   elbowGroup.add(elbowMesh, eC1, eC2, brassCrown, crownInner);
   c.group.add(elbowGroup);
-  c.registerExplode(elbowGroup, [0.56, 0.34, -0.5], {
+  c.registerExplode(elbowGroup, [0.68, 0, -0.56], {
     stagger: [0.1, 0.84],
     guideMat: rig.guideLineMat,
   });
@@ -496,7 +502,11 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   };
 }
 
-export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyHandle {
+export function createPipeAssembly(
+  renderer: THREE.WebGLRenderer,
+  options?: { instantTransitions?: boolean }
+): PipeAssemblyHandle {
+  const instantTransitions = Boolean(options?.instantTransitions);
   const root = new THREE.Group();
   root.name = 'greenPipesRootAssembly';
 
@@ -590,29 +600,32 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     chromeMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.chromeHex,
-        metalness: 0.96,
-        roughness: 0.12,
-        clearcoat: 0.45,
-        clearcoatRoughness: 0.12,
-        anisotropy: 0.5,
+        metalness: 0.9,
+        roughness: 0.24,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.16,
+        anisotropy: 0.45,
+        envMapIntensity: 0.95,
       })
     ),
     brassMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.brassHex,
-        metalness: 0.92,
-        roughness: 0.22,
+        metalness: 0.9,
+        roughness: 0.26,
         bumpMap: textures.threadBumpMap,
         bumpScale: 0.052,
         anisotropy: 0.5,
+        envMapIntensity: 0.9,
       })
     ),
     brassSmoothMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.brassHex,
-        metalness: 0.93,
-        roughness: 0.2,
+        metalness: 0.91,
+        roughness: 0.22,
         anisotropy: 0.65,
+        envMapIntensity: 0.9,
       })
     ),
     handwheelMat: trackShared(
@@ -652,12 +665,13 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     clampBoltMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.chromeHex,
-        metalness: 0.96,
-        roughness: 0.12,
-        clearcoat: 0.45,
-        clearcoatRoughness: 0.12,
+        metalness: 0.9,
+        roughness: 0.24,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.16,
         side: THREE.DoubleSide,
         clippingPlanes: [cutPlane],
+        envMapIntensity: 0.95,
       })
     ),
     gasketMat: trackShared(
@@ -669,8 +683,8 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
     ),
     ptfeMat: trackShared(
       new THREE.MeshStandardMaterial({
-        color: 0xeef3f0,
-        roughness: 0.78,
+        color: 0xd9e4e0,
+        roughness: 0.82,
         metalness: 0.0,
       })
     ),
@@ -836,21 +850,29 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
 
   const update = (delta: number): boolean => {
     const dt = Math.min(Math.max(delta, 0.001), 0.1);
-    explodeCurrent = THREE.MathUtils.damp(explodeCurrent, explodeTarget, 7.2, dt);
-    leverAngleCurrent = THREE.MathUtils.damp(leverAngleCurrent, leverAngleTarget, 9.0, dt);
-    handwheelAngleCurrent = THREE.MathUtils.damp(
-      handwheelAngleCurrent,
-      handwheelAngleTarget,
-      6.5,
-      dt
-    );
-    cutawayCurrent = THREE.MathUtils.damp(cutawayCurrent, cutawayTarget, 7.8, dt);
+    if (instantTransitions) {
+      explodeCurrent = explodeTarget;
+      leverAngleCurrent = leverAngleTarget;
+      handwheelAngleCurrent = handwheelAngleTarget;
+      cutawayCurrent = cutawayTarget;
+    } else {
+      explodeCurrent = THREE.MathUtils.damp(explodeCurrent, explodeTarget, 8.2, dt);
+      leverAngleCurrent = THREE.MathUtils.damp(leverAngleCurrent, leverAngleTarget, 9.0, dt);
+      handwheelAngleCurrent = THREE.MathUtils.damp(
+        handwheelAngleCurrent,
+        handwheelAngleTarget,
+        6.5,
+        dt
+      );
+      cutawayCurrent = THREE.MathUtils.damp(cutawayCurrent, cutawayTarget, 8.5, dt);
+    }
 
     const stillMoving =
-      Math.abs(explodeCurrent - explodeTarget) > 0.0015 ||
-      Math.abs(leverAngleCurrent - leverAngleTarget) > 0.002 ||
-      Math.abs(handwheelAngleCurrent - handwheelAngleTarget) > 0.002 ||
-      Math.abs(cutawayCurrent - cutawayTarget) > 0.0015;
+      !instantTransitions &&
+      (Math.abs(explodeCurrent - explodeTarget) > 0.0015 ||
+        Math.abs(leverAngleCurrent - leverAngleTarget) > 0.002 ||
+        Math.abs(handwheelAngleCurrent - handwheelAngleTarget) > 0.002 ||
+        Math.abs(cutawayCurrent - cutawayTarget) > 0.0015);
 
     if (!stillMoving) {
       explodeCurrent = explodeTarget;
@@ -871,7 +893,8 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
         flowState.upstreamOpacity,
         flowState.downstreamOpacity,
         flowState.blockedByValve,
-        cutawayCurrent
+        cutawayCurrent,
+        explodeCurrent
       );
     }
 
@@ -889,7 +912,8 @@ export function createPipeAssembly(renderer: THREE.WebGLRenderer): PipeAssemblyH
       flowState.upstreamOpacity,
       flowState.downstreamOpacity,
       flowState.blockedByValve,
-      cutawayCurrent
+      cutawayCurrent,
+      explodeCurrent
     );
   }
 

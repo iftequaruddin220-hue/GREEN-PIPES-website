@@ -53,24 +53,14 @@ export function ProductDetailPage({ slug, lang, onNavigate }: ProductDetailPageP
 
             <div className="mt-10 pt-8 border-t border-[#101814]/12 flex flex-wrap items-center gap-4">
               <a
-                href={buildHash({
-                  page: 'contact',
-                  inquiryMode: 'quote',
-                  preselectedProduct: product.slug,
-                })}
+                href={buildHash({ page: 'contact' })}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate({
-                    page: 'contact',
-                    inquiryMode: 'quote',
-                    preselectedProduct: product.slug,
-                  });
+                  onNavigate({ page: 'contact' });
                 }}
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#0A5F49] transition-colors whitespace-nowrap"
               >
-                <span>
-                  {isAr ? 'اطلب عرض سعر لهذا النظام' : 'Request a Quote for This System'}
-                </span>
+                <span>{isAr ? 'تواصل معنا للاستفسارات' : 'Contact Us for Enquiries'}</span>
                 <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
               </a>
               <a

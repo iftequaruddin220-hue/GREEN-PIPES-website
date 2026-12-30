@@ -140,6 +140,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.58;
     pmremGenerator.dispose();
 
     const aspect = width / height;
@@ -205,7 +206,9 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     shadowCatcher.receiveShadow = true;
     scene.add(shadowCatcher);
 
-    const assembly: PipeAssemblyHandle = createPipeAssembly(renderer);
+    const assembly: PipeAssemblyHandle = createPipeAssembly(renderer, {
+      instantTransitions: isSoftwareGl,
+    });
     scene.add(assembly.group);
 
     if (isSoftwareGl) {
