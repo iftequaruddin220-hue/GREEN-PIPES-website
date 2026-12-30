@@ -17,6 +17,7 @@ export function BrandLogo({
       alt={alt}
       width={1210}
       height={392}
+      decoding="async"
       draggable={false}
       style={
         tone === 'dark'

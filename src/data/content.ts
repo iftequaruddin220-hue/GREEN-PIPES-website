@@ -7,6 +7,7 @@ import {
   PressureTestStage,
   ProductSystem,
 } from '../types/site';
+import { OPTIMIZED_IMAGES } from './assets';
 
 export function t(text: LocalizedText, lang: Language): string {
   return text[lang];
@@ -106,12 +107,18 @@ export const COMPANY_INFO = {
 export const FACTORY_GALLERY: {
   id: string;
   src: string;
+  srcSet: string;
+  thumbnailSrc: string;
+  lightboxSrc: string;
+  lightboxSrcSet: string;
+  width: number;
+  height: number;
   caption: LocalizedText;
   objectPosition?: string;
 }[] = [
   {
     id: 'factory-signage',
-    src: '/assets/aistudio/________________82b47b11.jpg',
+    ...OPTIMIZED_IMAGES.factoryExterior,
     caption: {
       en: 'Green Pipes Factory — Main Signage Façade, Al-Kharj',
       ar: 'مصنع الأنابيب الخضراء — الواجهة الرئيسية بالخرج',
@@ -123,12 +130,18 @@ export const FACTORY_GALLERY: {
 export const MANUFACTURING_GALLERY: {
   id: string;
   src: string;
+  srcSet: string;
+  thumbnailSrc: string;
+  lightboxSrc: string;
+  lightboxSrcSet: string;
+  width: number;
+  height: number;
   caption: LocalizedText;
   objectPosition?: string;
 }[] = [
   {
     id: 'production-hall-ppr',
-    src: '/assets/aistudio/________________17e259e8.jpg',
+    ...OPTIMIZED_IMAGES.factoryHallPpr,
     caption: {
       en: 'Production Hall — Bundled Green PPR Pipes & Extrusion Lines',
       ar: 'صالة الإنتاج — حزم أنابيب PPR الخضراء وخطوط البثق',
@@ -137,7 +150,7 @@ export const MANUFACTURING_GALLERY: {
   },
   {
     id: 'hdpe-raw-materials',
-    src: '/assets/aistudio/________________3b8c0c40.jpg',
+    ...OPTIMIZED_IMAGES.factoryHdpeMaterials,
     caption: {
       en: 'Factory Interior — Stacked Black HDPE Pipes & Raw Materials',
       ar: 'داخل المصنع — أنابيب HDPE السوداء المكدسة والمواد الخام',
@@ -146,7 +159,7 @@ export const MANUFACTURING_GALLERY: {
   },
   {
     id: 'ppr-bundles-extrusion',
-    src: '/assets/aistudio/________________c1325352.jpg',
+    ...OPTIMIZED_IMAGES.factoryExtrusionBundles,
     caption: {
       en: 'Extrusion Floor — Wrapped Green PPR Pipe Bundles',
       ar: 'أرضية البثق — حزم أنابيب PPR الخضراء المغلفة',

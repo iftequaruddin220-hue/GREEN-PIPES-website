@@ -27,3 +27,71 @@ export const MANIFOLD_IMAGES = {
 export function getCatalogueFamilyImage(familyKey: string): string {
   return `/assets/catalogue/${familyKey}.jpg`;
 }
+
+export interface OptimizedImageSet {
+  src: string;
+  srcSet: string;
+  thumbnailSrc: string;
+  lightboxSrc: string;
+  lightboxSrcSet: string;
+  width: number;
+  height: number;
+}
+
+export const OPTIMIZED_IMAGES = {
+  factoryExterior: {
+    src: '/assets/optimized/factory-exterior-960.webp',
+    srcSet:
+      '/assets/optimized/factory-exterior-480.webp 480w, /assets/optimized/factory-exterior-960.webp 960w, /assets/optimized/factory-exterior-1600.webp 1600w, /assets/optimized/factory-exterior-1920.webp 1920w',
+    thumbnailSrc: '/assets/optimized/factory-exterior-480.webp',
+    lightboxSrc: '/assets/optimized/factory-exterior-1920.webp',
+    lightboxSrcSet:
+      '/assets/optimized/factory-exterior-960.webp 960w, /assets/optimized/factory-exterior-1600.webp 1600w, /assets/optimized/factory-exterior-1920.webp 1920w',
+    width: 1920,
+    height: 1441,
+  },
+  factoryHallPpr: {
+    src: '/assets/optimized/factory-hall-ppr-960.webp',
+    srcSet:
+      '/assets/optimized/factory-hall-ppr-480.webp 480w, /assets/optimized/factory-hall-ppr-960.webp 960w, /assets/optimized/factory-hall-ppr-1600.webp 1600w, /assets/optimized/factory-hall-ppr-1920.webp 1920w',
+    thumbnailSrc: '/assets/optimized/factory-hall-ppr-480.webp',
+    lightboxSrc: '/assets/optimized/factory-hall-ppr-1920.webp',
+    lightboxSrcSet:
+      '/assets/optimized/factory-hall-ppr-960.webp 960w, /assets/optimized/factory-hall-ppr-1600.webp 1600w, /assets/optimized/factory-hall-ppr-1920.webp 1920w',
+    width: 1920,
+    height: 909,
+  },
+  factoryHdpeMaterials: {
+    src: '/assets/optimized/factory-hdpe-materials-960.webp',
+    srcSet:
+      '/assets/optimized/factory-hdpe-materials-480.webp 480w, /assets/optimized/factory-hdpe-materials-960.webp 960w, /assets/optimized/factory-hdpe-materials-1600.webp 1600w, /assets/optimized/factory-hdpe-materials-1920.webp 1920w',
+    thumbnailSrc: '/assets/optimized/factory-hdpe-materials-480.webp',
+    lightboxSrc: '/assets/optimized/factory-hdpe-materials-1920.webp',
+    lightboxSrcSet:
+      '/assets/optimized/factory-hdpe-materials-960.webp 960w, /assets/optimized/factory-hdpe-materials-1600.webp 1600w, /assets/optimized/factory-hdpe-materials-1920.webp 1920w',
+    width: 1920,
+    height: 909,
+  },
+  factoryExtrusionBundles: {
+    src: '/assets/optimized/factory-extrusion-bundles-960.webp',
+    srcSet:
+      '/assets/optimized/factory-extrusion-bundles-480.webp 480w, /assets/optimized/factory-extrusion-bundles-960.webp 960w, /assets/optimized/factory-extrusion-bundles-1600.webp 1600w',
+    thumbnailSrc: '/assets/optimized/factory-extrusion-bundles-480.webp',
+    lightboxSrc: '/assets/optimized/factory-extrusion-bundles-1600.webp',
+    lightboxSrcSet:
+      '/assets/optimized/factory-extrusion-bundles-960.webp 960w, /assets/optimized/factory-extrusion-bundles-1600.webp 1600w',
+    width: 1600,
+    height: 3381,
+  },
+  founderPortrait: {
+    src: '/assets/optimized/founder-portrait-960.webp',
+    srcSet:
+      '/assets/optimized/founder-portrait-480.webp 480w, /assets/optimized/founder-portrait-960.webp 960w, /assets/optimized/founder-portrait-1105.webp 1105w',
+    thumbnailSrc: '/assets/optimized/founder-portrait-480.webp',
+    lightboxSrc: '/assets/optimized/founder-portrait-1105.webp',
+    lightboxSrcSet:
+      '/assets/optimized/founder-portrait-960.webp 960w, /assets/optimized/founder-portrait-1105.webp 1105w',
+    width: 1105,
+    height: 1423,
+  },
+} as const satisfies Record<string, OptimizedImageSet>;

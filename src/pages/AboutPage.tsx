@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY_INFO, FACTORY_GALLERY, VERIFIED_METRICS, t } from '../data/content';
+import { OPTIMIZED_IMAGES } from '../data/assets';
 import { Language } from '../types/site';
 import { buildDirectionsUrl, buildMapsPlaceUrl } from '../components/GreenPipesLocationMap';
 import { Reveal } from '../components/Reveal';
@@ -68,6 +69,10 @@ export function AboutPage({ lang }: AboutPageProps) {
               >
                 <SafeImage
                   src={factoryPhoto.src}
+                  srcSet={factoryPhoto.srcSet}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  width={factoryPhoto.width}
+                  height={factoryPhoto.height}
                   alt={t(factoryPhoto.caption, lang)}
                   priority
                   containerClassName="w-full h-full bg-white"
@@ -227,7 +232,11 @@ export function AboutPage({ lang }: AboutPageProps) {
             <Reveal className="lg:col-span-5">
               <div className="relative overflow-hidden border border-white/15 bg-white aspect-[4/4.6] max-w-[460px] mx-auto lg:mx-0 shadow-[0_28px_64px_-28px_rgba(0,0,0,0.65)]">
                 <SafeImage
-                  src="/assets/aistudio/Formal_Portrait_of_an_Arab_Elder_in_Traditional_Attire_8fa15158.png"
+                  src={OPTIMIZED_IMAGES.founderPortrait.src}
+                  srcSet={OPTIMIZED_IMAGES.founderPortrait.srcSet}
+                  sizes="(min-width: 1024px) 460px, 92vw"
+                  width={OPTIMIZED_IMAGES.founderPortrait.width}
+                  height={OPTIMIZED_IMAGES.founderPortrait.height}
                   alt={t(COMPANY_INFO.founder.name, lang)}
                   containerClassName="w-full h-full bg-white"
                   className="w-full h-full object-cover object-top select-none"
@@ -493,8 +502,13 @@ export function AboutPage({ lang }: AboutPageProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={factoryPhoto.src}
+              src={factoryPhoto.lightboxSrc}
+              srcSet={factoryPhoto.lightboxSrcSet}
+              sizes="95vw"
+              width={factoryPhoto.width}
+              height={factoryPhoto.height}
               alt={t(factoryPhoto.caption, lang)}
+              decoding="async"
               className="w-full h-full max-h-[78vh] object-contain mx-auto"
             />
           </div>

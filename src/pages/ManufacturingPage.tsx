@@ -81,6 +81,10 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
               >
                 <SafeImage
                   src={activePhoto.src}
+                  srcSet={activePhoto.srcSet}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  width={activePhoto.width}
+                  height={activePhoto.height}
                   alt={t(activePhoto.caption, lang)}
                   priority
                   containerClassName="w-full h-full bg-[#0A110E] flex items-center justify-center"
@@ -140,7 +144,9 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
                     }`}
                   >
                     <SafeImage
-                      src={photo.src}
+                      src={photo.thumbnailSrc}
+                      width={480}
+                      height={Math.round((480 * photo.height) / photo.width)}
                       alt={t(photo.caption, lang)}
                       containerClassName="w-full h-full bg-[#0A110E] flex items-center justify-center"
                       className="w-full h-full object-contain"
@@ -175,9 +181,14 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
             className="max-w-[92vw] max-h-[80vh] flex items-center justify-center"
           >
             <img
-              src={activePhoto.src}
+              src={activePhoto.lightboxSrc}
+              srcSet={activePhoto.lightboxSrcSet}
+              sizes="92vw"
+              width={activePhoto.width}
+              height={activePhoto.height}
               alt={t(activePhoto.caption, lang)}
-              className="max-w-full max-h-[80vh] object-contain border border-white/15 bg-[#0A110E]"
+              decoding="async"
+              className="w-auto h-auto max-w-full max-h-[80vh] object-contain border border-white/15 bg-[#0A110E]"
             />
           </div>
           <p className="text-xs sm:text-sm text-white/85 text-center max-w-2xl">

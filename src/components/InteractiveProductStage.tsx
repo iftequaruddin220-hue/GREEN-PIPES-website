@@ -213,7 +213,8 @@ export function InteractiveProductStage({
             src={src}
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
-            decoding={priority ? 'sync' : 'async'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : undefined}
             draggable={false}
             referrerPolicy="no-referrer"
             className="block w-full h-auto select-none pointer-events-none"

@@ -4,19 +4,29 @@ import { SITE_IMAGES, SiteImageKey } from '../data/assets';
 interface SafeImageProps {
   imageKey?: SiteImageKey;
   src?: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
   alt: string;
   className?: string;
   containerClassName?: string;
   priority?: boolean;
+  decoding?: 'async' | 'sync' | 'auto';
 }
 
 export function SafeImage({
   imageKey,
   src,
+  srcSet,
+  sizes,
+  width,
+  height,
   alt,
   className = 'w-full h-full object-contain',
   containerClassName = 'relative overflow-hidden bg-white',
   priority = false,
+  decoding = 'async',
 }: SafeImageProps) {
   const resolvedSrc = src ?? (imageKey ? SITE_IMAGES[imageKey] : '');
   const [failed, setFailed] = useState(false);
@@ -30,9 +40,15 @@ export function SafeImage({
       {resolvedSrc && !failed ? (
         <img
           src={resolvedSrc}
+          srcSet={srcSet}
+          sizes={sizes}
+          width={width}
+          height={height}
           alt={alt}
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
+          decoding={decoding}
+          fetchPriority={priority ? 'high' : undefined}
           onError={() => setFailed(true)}
           className={className}
         />
