@@ -54,16 +54,19 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     goToPreset: (modelId: ModelId, preset: CameraPresetKey) => void;
   } | null>(null);
 
-  // Sync dynamic canvas aria-label with selected model
+  // Sync dynamic localized canvas aria-label with selected model and language
   useEffect(() => {
     const dom = rendererRef.current?.domElement;
     if (!dom) return;
     const option = getModelOption(activeModel);
+    dom.setAttribute('role', 'img');
     dom.setAttribute(
       'aria-label',
-      `Interactive 3D Green Pipes ${option.fullLabelEn} (${option.skuCode})`
+      isAr
+        ? `نموذج تفاعلي ثلاثي الأبعاد — ${option.fullLabelAr} (${option.skuCode})`
+        : `Interactive 3D Green Pipes ${option.fullLabelEn} (${option.skuCode})`
     );
-  }, [activeModel]);
+  }, [activeModel, isAr]);
 
   // Keyboard shortcut H to toggle Cinema Mode (collapse/expand wheel + dock)
   useEffect(() => {
@@ -128,9 +131,13 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.touchAction = 'none';
+    const initialMeta = getModelOption('manifold');
+    renderer.domElement.setAttribute('role', 'img');
     renderer.domElement.setAttribute(
       'aria-label',
-      'Interactive 3D Green Pipes Hybrid Manifold (11800 · 11920)'
+      isAr
+        ? `نموذج تفاعلي ثلاثي الأبعاد — ${initialMeta.fullLabelAr} (${initialMeta.skuCode})`
+        : `Interactive 3D Green Pipes ${initialMeta.fullLabelEn} (${initialMeta.skuCode})`
     );
     container.appendChild(renderer.domElement);
 

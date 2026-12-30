@@ -41,14 +41,26 @@ export function ContactPage({ lang }: ContactPageProps) {
   const [preparedSummary, setPreparedSummary] = useState<string>('');
   const [formErrorBanner, setFormErrorBanner] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<{
+    scope: 'summary' | 'details';
+    message: string;
+  } | null>(null);
 
-  const handleCopy = async (value: string, key: string) => {
+  const handleCopy = async (value: string, key: string, scope: 'summary' | 'details') => {
     try {
       await navigator.clipboard.writeText(value);
+      setCopyError(null);
       setCopiedKey(key);
       window.setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
     } catch {
-      // clipboard unavailable in restricted environments
+      setCopiedKey(null);
+      setCopyError({
+        scope,
+        message: isAr
+          ? 'تعذّر النسخ تلقائياً. يرجى تحديد النص ونسخه يدوياً.'
+          : 'Automatic copy is unavailable in this browser. Please select and copy the text manually.',
+      });
+      window.setTimeout(() => setCopyError(null), 5000);
     }
   };
 
@@ -173,7 +185,7 @@ export function ContactPage({ lang }: ContactPageProps) {
 
                   <button
                     type="button"
-                    onClick={() => handleCopy(preparedSummary, 'inquiry-summary')}
+                    onClick={() => handleCopy(preparedSummary, 'inquiry-summary', 'summary')}
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#101814]/20 bg-[#F7F8F5] text-[#101814] text-sm font-semibold hover:border-[#064E3B] transition-colors"
                   >
                     {copiedKey === 'inquiry-summary' ? (
@@ -199,6 +211,11 @@ export function ContactPage({ lang }: ContactPageProps) {
                     {isAr ? 'رسالة جديدة' : 'Write Another Message'}
                   </button>
                 </div>
+                {copyError?.scope === 'summary' && (
+                  <p role="alert" className="text-xs text-[#B91C1C]">
+                    {copyError.message}
+                  </p>
+                )}
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -388,7 +405,7 @@ export function ContactPage({ lang }: ContactPageProps) {
                         </a>
                         <button
                           type="button"
-                          onClick={() => handleCopy(phone, phone)}
+                          onClick={() => handleCopy(phone, phone, 'details')}
                           aria-label={isAr ? `نسخ الرقم ${phone}` : `Copy ${phone}`}
                           className="inline-flex items-center gap-1 text-xs text-[#5D6A62] hover:text-[#064E3B] transition-colors"
                         >
@@ -423,7 +440,7 @@ export function ContactPage({ lang }: ContactPageProps) {
                     </a>
                     <button
                       type="button"
-                      onClick={() => handleCopy(COMPANY_INFO.email, 'email')}
+                      onClick={() => handleCopy(COMPANY_INFO.email, 'email', 'details')}
                       aria-label={isAr ? 'نسخ البريد الإلكتروني' : 'Copy email address'}
                       className="inline-flex items-center gap-1 text-xs text-[#5D6A62] hover:text-[#064E3B] transition-colors"
                     >
@@ -439,6 +456,11 @@ export function ContactPage({ lang }: ContactPageProps) {
                   </div>
                 </div>
               </div>
+              {copyError?.scope === 'details' && (
+                <p role="alert" className="text-xs text-[#B91C1C]">
+                  {copyError.message}
+                </p>
+              )}
             </div>
 
             <GreenPipesLocationMap lang={lang} />

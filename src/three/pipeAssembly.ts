@@ -52,7 +52,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   const PIPE_OUTER_R = 0.255;
   const PIPE_INNER_R = 0.175;
   const SOCKET_OUTER_R = 0.345;
-  const SOCKET_INNER_R = 0.252;
+  const SOCKET_INNER_R = PIPE_OUTER_R + 0.002;
 
   // Contact shadow grounded beneath assembly
   const shadowGeo = c.trackGeom(new THREE.PlaneGeometry(10.5, 6.4));
@@ -85,7 +85,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   c.group.add(stageRing);
 
   // Grounded saddle cradles flush to y=0
-  const saddleGeo = c.trackGeom(makeSaddleClampGeometry(PIPE_OUTER_R, MAIN_Y, 0.24));
+  const saddleGeo = c.trackGeom(makeSaddleClampGeometry(PIPE_OUTER_R, MAIN_Y, 0.20));
   const boltGeo = c.trackGeom(new THREE.CylinderGeometry(0.032, 0.032, 0.038, 6));
   const addSaddle = (x: number, z: number) => {
     const sg = new THREE.Group();
@@ -100,8 +100,8 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
     sg.add(b1, b2);
     c.group.add(sg);
   };
-  addSaddle(-1.42, FRONT_Z);
-  addSaddle(0.19, FRONT_Z);
+  addSaddle(-2.96, FRONT_Z);
+  addSaddle(0.12, FRONT_Z);
   addSaddle(-1.42, BACK_Z);
   addSaddle(0.88, BACK_Z);
 
@@ -165,7 +165,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
 
   const bridgePipe = c.enableShadows(
     new THREE.Mesh(
-      c.trackGeom(makeHollowPipeGeometry(FRONT_Z - BACK_Z - 0.14, PIPE_OUTER_R - 0.008, PIPE_INNER_R)),
+      c.trackGeom(makeHollowPipeGeometry(FRONT_Z - BACK_Z - 0.14, PIPE_OUTER_R, PIPE_INNER_R)),
       rig.pprPipeMat
     )
   );

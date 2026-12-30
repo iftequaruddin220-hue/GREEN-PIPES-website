@@ -63,7 +63,7 @@ export const STORY_PRODUCT_FAMILIES: StoryProductFamily[] = [
       ar: 'أنابيب ضغط 20 بار ووصلات لحام حراري',
     },
     description: {
-      en: 'Manufactured in Saudi Arabia in 5.8 MT pipe lengths and full diameter ranges from 20MM to 110MM for pressurized hot and cold potable water networks.',
+      en: 'Manufactured in Saudi Arabia in 5.8 m pipe lengths and full diameter ranges from 20MM to 110MM for pressurized hot and cold potable water networks.',
       ar: 'مصنّعة في المملكة بطول 5.8 متر وبمقاسات من 20 إلى 110 ملم لشبكات المياه الساخنة والباردة المضغوطة.',
     },
     imageSrc: '/assets/catalogue/pipes-pn20.jpg',
@@ -75,7 +75,7 @@ export const STORY_PRODUCT_FAMILIES: StoryProductFamily[] = [
     sourcePages: [2],
     relatedSystemSlug: 'pprc',
     highlights: [
-      { en: '5.8 MT PN-20 pipes (20–110MM)', ar: 'أنابيب ضغط 20 بار بطول 5.8 متر (20–110 ملم)' },
+      { en: '5.8 m PN-20 pipes (20–110MM)', ar: 'أنابيب ضغط 20 بار بطول 5.8 متر (20–110 ملم)' },
       { en: 'SASO Quality Mark listed range', ar: 'ضمن النطاق المعتمد بعلامة الجودة SASO' },
       { en: 'Couplers, reducers, elbows, tees & crossovers', ar: 'جلب، نقاصات، أكواع، قسامات وأكواع جمل' },
     ],
@@ -190,7 +190,7 @@ export const STORY_PRODUCT_FAMILIES: StoryProductFamily[] = [
     sourcePages: [6, 7],
     relatedSystemSlug: 'hdpe',
     highlights: [
-      { en: '4MT and 5.8MT UV-resistant pipes', ar: 'أنابيب مقاومة للأشعة بطول 4 متر و5.8 متر' },
+      { en: '4 m and 5.8 m UV-resistant pipes', ar: 'أنابيب مقاومة للأشعة بطول 4 متر و5.8 متر' },
       { en: 'Matching UV elbows, tees, reducers & caps', ar: 'أكواع وقسامات ونقاصات وسدادات مقاومة للأشعة' },
       { en: 'UV stop, ball & union ball valves', ar: 'محابس عادية وسكين وشد وصل مقاومة للأشعة' },
     ],
@@ -308,7 +308,7 @@ export const STAGE_HOTSPOTS: StageHotspot[] = [
     x: 56,
     y: 84,
     skuCode: '10300-B',
-    label: { en: 'UV Pipe 5.8 MT', ar: 'أنبوب أسود مقاوم للأشعة 5.8 متر' },
+    label: { en: 'UV Pipe 5.8 m', ar: 'أنبوب أسود مقاوم للأشعة 5.8 متر' },
     callout: {
       en: 'UV-stabilized black pipe stamped with SASO & ISO quality markings.',
       ar: 'أنبوب أسود مقاوم للأشعة مطبوع عليه علامات الجودة السعودية وISO.',

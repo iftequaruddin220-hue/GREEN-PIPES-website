@@ -165,7 +165,7 @@ export function ProductFamilyCard({
               <span aria-hidden="true" className="text-[#101814]/25">
                 ·
               </span>
-              <span>{isAr ? 'متوفر بالمتر (MT)' : 'Supplied per MT'}</span>
+              <span>{isAr ? 'متوفر بالمتر (م)' : 'Supplied per metre'}</span>
             </>
           )}
           {matchedByVariantFilter && (
@@ -244,7 +244,7 @@ export function ProductFamilyCard({
                   {activeVariant.code}
                 </span>
                 {activeVariant.priceUnit === 'MT' && (
-                  <span className="text-[11px] text-[#5D6A62]">/ MT</span>
+                  <span className="text-[11px] text-[#5D6A62]">/ {isAr ? 'م' : 'm'}</span>
                 )}
               </div>
             </div>

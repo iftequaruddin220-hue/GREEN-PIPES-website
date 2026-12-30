@@ -85,7 +85,7 @@ export function getRouteMetadata(route: RouteState, lang: Language): RouteMetada
             : {
                 title: 'Standard PPR / PPRC Piping Systems | Green Pipes Company',
                 description:
-                  'PN-20 pipes (5.8 MT) and fusion-welded fittings certified for pressurized hot and cold water distribution.',
+                  'PN-20 pipes (5.8 m) and fusion-welded fittings certified for pressurized hot and cold water distribution.',
               };
       }
     }
@@ -151,6 +151,13 @@ function setMetaContent(selector: string, content: string): void {
   }
 }
 
+function setLinkHref(selector: string, href: string): void {
+  const el = document.querySelector<HTMLLinkElement>(selector);
+  if (el) {
+    el.setAttribute('href', href);
+  }
+}
+
 export function applyRouteMetadata(route: RouteState, lang: Language): void {
   const meta = getRouteMetadata(route, lang);
   document.documentElement.lang = lang;
@@ -164,4 +171,13 @@ export function applyRouteMetadata(route: RouteState, lang: Language): void {
   setMetaContent('meta[property="og:locale:alternate"]', lang === 'ar' ? 'en_US' : 'ar_SA');
   setMetaContent('meta[name="twitter:title"]', meta.title);
   setMetaContent('meta[name="twitter:description"]', meta.description);
+
+  if (typeof window !== 'undefined' && window.location.origin) {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const ogImageUrl = `${window.location.origin}/assets/optimized/factory-exterior-og.jpg`;
+    setLinkHref('link[rel="canonical"]', baseUrl);
+    setMetaContent('meta[property="og:url"]', baseUrl);
+    setMetaContent('meta[property="og:image"]', ogImageUrl);
+    setMetaContent('meta[name="twitter:image"]', ogImageUrl);
+  }
 }

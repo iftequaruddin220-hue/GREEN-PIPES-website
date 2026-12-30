@@ -132,7 +132,7 @@ export function CatalogueDetailModal({
                     <div className="py-3 flex items-center justify-between gap-4">
                       <dt className="text-[#5D6A62]">{isAr ? 'وحدة القياس' : 'Unit'}</dt>
                       <dd className="text-[#101814] font-medium">
-                        {isAr ? 'متر (MT)' : 'Meter (MT)'}
+                        {isAr ? 'متر (م)' : 'Metre (m)'}
                       </dd>
                     </div>
                   )}

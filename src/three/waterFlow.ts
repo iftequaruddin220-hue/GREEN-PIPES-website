@@ -365,7 +365,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
       [
         [1.04, y, fz],
         [1.92, y, fz],
-        [2.6, y, fz],
+        [2.71, y, fz],
       ],
       0.128,
       'downstream',
@@ -375,9 +375,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     // Exposed front outlet water jet rushing out of brass adapter (stops immediately when valve closes!)
     addSeg(
       [
-        [2.56, y, fz],
-        [2.78, y - 0.015, fz],
-        [2.98, y - 0.055, fz],
+        [2.68, y, fz],
+        [2.9, y - 0.015, fz],
+        [3.12, y - 0.055, fz],
       ],
       0.118,
       'downstream',
@@ -429,9 +429,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     const y = 0.72;
     addSeg(
       [
-        [-2.14, y, 0],
-        [-1.9, y, 0],
-        [-1.68, y, 0],
+        [-2.06, y, 0],
+        [-1.82, y, 0],
+        [-1.56, y, 0],
       ],
       0.148,
       'upstream',
@@ -441,7 +441,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [-1.72, y, 0],
+        [-1.595, y, 0],
         [-0.95, y, 0],
         [-0.14, y, 0],
       ],
@@ -454,7 +454,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
       [
         [0.14, y, 0],
         [0.95, y, 0],
-        [1.72, y, 0],
+        [1.595, y, 0],
       ],
       0.15,
       'downstream',
@@ -463,9 +463,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [1.68, y, 0],
-        [1.96, y - 0.02, 0],
-        [2.2, y - 0.07, 0],
+        [1.56, y, 0],
+        [1.82, y - 0.02, 0],
+        [2.08, y - 0.07, 0],
       ],
       0.142,
       'downstream',
@@ -478,9 +478,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     const y = 0.72;
     addSeg(
       [
-        [-2.14, y, 0],
-        [-1.9, y, 0],
-        [-1.68, y, 0],
+        [-2.02, y, 0],
+        [-1.77, y, 0],
+        [-1.51, y, 0],
       ],
       0.142,
       'upstream',
@@ -490,7 +490,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [-1.72, y, 0],
+        [-1.54, y, 0],
         [-0.95, y, 0],
         [-0.24, y, 0],
       ],
@@ -503,7 +503,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
       [
         [0.24, y, 0],
         [0.95, y, 0],
-        [1.72, y, 0],
+        [1.54, y, 0],
       ],
       0.146,
       'downstream',
@@ -512,9 +512,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [1.68, y, 0],
-        [1.96, y - 0.02, 0],
-        [2.2, y - 0.07, 0],
+        [1.51, y, 0],
+        [1.77, y - 0.02, 0],
+        [2.02, y - 0.07, 0],
       ],
       0.138,
       'downstream',
@@ -527,9 +527,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     const y = 0.68;
     addSeg(
       [
-        [-2.02, y, 0],
-        [-1.8, y, 0],
-        [-1.58, y, 0],
+        [-1.92, y, 0],
+        [-1.69, y, 0],
+        [-1.45, y, 0],
       ],
       0.136,
       'upstream',
@@ -539,9 +539,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [-1.62, y, 0],
+        [-1.48, y, 0],
         [0, y, 0],
-        [1.68, y, 0],
+        [1.53, y, 0],
       ],
       0.142,
       'upstream',
@@ -550,9 +550,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [1.64, y, 0],
-        [1.9, y - 0.02, 0],
-        [2.12, y - 0.06, 0],
+        [1.50, y, 0],
+        [1.74, y - 0.02, 0],
+        [1.98, y - 0.06, 0],
       ],
       0.132,
       'upstream',
@@ -564,7 +564,7 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
       [
         [0, y, 0],
         [0, y + 0.56, 0],
-        [0, y + 1.24, 0],
+        [0, y + 1.14, 0],
       ],
       0.132,
       'upstream',
@@ -573,9 +573,9 @@ export function buildModelWaterFlow(modelId: ModelId): ModelFlowRig {
     );
     addSeg(
       [
-        [0, y + 1.2, 0],
-        [0, y + 1.48, 0],
-        [0, y + 1.72, 0],
+        [0, y + 1.10, 0],
+        [0, y + 1.34, 0],
+        [0, y + 1.58, 0],
       ],
       0.118,
       'upstream',

@@ -191,7 +191,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
             <Reveal delay={0.08} className="lg:col-span-6 grid grid-cols-1 gap-5">
               <div className="bg-white border border-white/15 overflow-hidden shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] flex flex-col justify-between group">
                 <div className="flex items-center justify-between text-[11.5px] font-medium text-[#435048] bg-[#F7F8F5] border-b border-[#101814]/8 px-6 py-3">
-                  <span>{isAr ? 'أنابيب PN-20 بطول 5.8 متر' : 'Pipes 5.8 MT (PN-20)'}</span>
+                  <span>{isAr ? 'أنابيب PN-20 بطول 5.8 متر' : 'Pipes 5.8 m (PN-20)'}</span>
                   <span className="font-mono font-tabular text-[#064E3B]">20–110MM</span>
                 </div>
                 <div className="p-6 sm:p-7">

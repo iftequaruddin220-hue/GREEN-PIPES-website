@@ -16,7 +16,7 @@ export const CATALOGUE_CATEGORIES: CatalogueCategoryMeta[] = [
     label: { en: 'Standard PPR / PPRC', ar: 'منتجات PPR / PPRC القياسية' },
     shortLabel: { en: 'Standard PPR', ar: 'PPR قياسي' },
     description: {
-      en: 'PN-20 pipes (5.8 MT), couplers, reducers, elbows, tees, and crossovers for pressurized hot and cold water systems.',
+      en: 'PN-20 pipes (5.8 m), couplers, reducers, elbows, tees, and crossovers for pressurized hot and cold water systems.',
       ar: 'أنابيب ضغط 20 بار بطول 5.8 متر، جلب، نقاصات، أكواع، قسامات، وأكواع جمل لشبكات المياه الساخنة والباردة.',
     },
     productRange: 'standard',
@@ -212,7 +212,7 @@ const CATALOGUE_FAMILIES: readonly FamilyDefinition[] = [
     productRange: 'standard',
     sourcePage: 2,
     imageKey: 'pprc',
-    name: { en: 'Pipes 5.8 MT (PN-20)', ar: 'أنابيب 5.8 متر ضغط (20 بار) حار بارد' },
+    name: { en: 'Pipes 5.8 m (PN-20)', ar: 'أنابيب 5.8 متر ضغط (20 بار) حار بارد' },
     rows: [
       ['10300', '20MM'],
       ['10302', '25MM'],
@@ -831,7 +831,7 @@ const CATALOGUE_FAMILIES: readonly FamilyDefinition[] = [
     productRange: 'uv-resistant',
     sourcePage: 6,
     imageKey: 'hdpe',
-    name: { en: 'Black UV Pipes 5.8 MT', ar: 'أنابيب مقاومة للأشعة 5.8 متر' },
+    name: { en: 'Black UV Pipes 5.8 m', ar: 'أنابيب مقاومة للأشعة 5.8 متر' },
     rows: [
       ['10300-B', '20MM'],
       ['10302-B(4MT)', '25MM', null, FOUR_MT_NOTE],

@@ -267,7 +267,7 @@ export function ProductFamilyModal({
                           </div>
                         </td>
                         <td className="py-3 px-4 text-center text-xs text-[#5D6A62]">
-                          {variant.priceUnit === 'MT' ? (isAr ? 'متر (MT)' : 'MT') : '—'}
+                          {variant.priceUnit === 'MT' ? (isAr ? 'متر (م)' : 'm') : '—'}
                         </td>
                       </tr>
                     );

@@ -267,7 +267,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   // Heavy grounded saddle cradle supporting both ends flush to y=0
   const saddleGeo = c.trackGeom(makeSaddleClampGeometry(pipeR, axisY, 0.28));
   const boltGeo = c.trackGeom(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 6));
-  [-0.95, 0.95].forEach((sx) => {
+  [-1.02, 1.02].forEach((sx) => {
     const sg = new THREE.Group();
     sg.position.set(sx, 0, 0);
     const body = c.enableShadows(new THREE.Mesh(saddleGeo, rig.clampMat));
@@ -291,7 +291,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   globe.scale.set(1.14, 0.96, 0.98);
   coreGroup.add(globe);
 
-  const sockGeo = c.trackGeom(makeSocketSleeveGeometry(0.48, sockR, pipeR - 0.005));
+  const sockGeo = c.trackGeom(makeSocketSleeveGeometry(0.48, sockR, pipeR + 0.002));
   const leftSock = c.enableShadows(new THREE.Mesh(sockGeo, rig.pprSocketMat));
   leftSock.rotation.z = Math.PI / 2;
   leftSock.position.set(-0.56, 0, 0);
@@ -565,7 +565,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
   const ptfeSeatGeo = c.trackGeom(makeHollowPipeGeometry(0.085, 0.31, 0.195, 0.01));
   const oRingGeo = c.trackGeom(new THREE.TorusGeometry(0.335, 0.028, 16, 40));
   const unionNutGeo = c.trackGeom(makeHexCollarGeometry(0.51, 0.31, 0.24, 0.028));
-  const weldCollarGeo = c.trackGeom(makeSocketSleeveGeometry(0.42, 0.41, pipeR - 0.005));
+  const weldCollarGeo = c.trackGeom(makeSocketSleeveGeometry(0.42, 0.41, pipeR + 0.002));
 
   [-1, 1].forEach((dir) => {
     // White PTFE Seal Seat
@@ -700,16 +700,22 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
 
   addFloorPedestal(c, rig, [7.6, 6.2], 2.35);
 
-  // Two grounded cradles supporting left/right pipe line
-  const saddleGeo = c.trackGeom(makeSaddleClampGeometry(pipeR, axisY, 0.24));
-  [-1.08, 0.52].forEach((sx) => {
-    const sg = new THREE.Group();
-    sg.position.set(sx, 0, 0);
-    const body = c.enableShadows(new THREE.Mesh(saddleGeo, rig.clampMat));
-    body.rotation.y = Math.PI / 2;
-    sg.add(body);
-    c.group.add(sg);
-  });
+  // Two grounded cradles: left pipe stub cradle + right tee socket shoulder cradle
+  const leftSaddleGeo = c.trackGeom(makeSaddleClampGeometry(pipeR, axisY, 0.24));
+  const leftSaddle = new THREE.Group();
+  leftSaddle.position.set(-1.18, 0, 0);
+  const leftSaddleBody = c.enableShadows(new THREE.Mesh(leftSaddleGeo, rig.clampMat));
+  leftSaddleBody.rotation.y = Math.PI / 2;
+  leftSaddle.add(leftSaddleBody);
+  c.group.add(leftSaddle);
+
+  const rightSaddleGeo = c.trackGeom(makeSaddleClampGeometry(sockR, axisY, 0.13));
+  const rightSaddle = new THREE.Group();
+  rightSaddle.position.set(0.48, 0, 0);
+  const rightSaddleBody = c.enableShadows(new THREE.Mesh(rightSaddleGeo, rig.clampMat));
+  rightSaddleBody.rotation.y = Math.PI / 2;
+  rightSaddle.add(rightSaddleBody);
+  c.group.add(rightSaddle);
 
   // Main Equal Tee Body (anchored center)
   const teeGroup = new THREE.Group();
@@ -738,7 +744,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
   );
   lp.rotation.z = Math.PI / 2;
   const lc = c.enableShadows(
-    new THREE.Mesh(c.trackGeom(makeSocketSleeveGeometry(0.46, sockR - 0.02, pipeR - 0.004)), rig.pprSocketMat)
+    new THREE.Mesh(c.trackGeom(makeSocketSleeveGeometry(0.46, sockR - 0.02, pipeR + 0.002)), rig.pprSocketMat)
   );
   lc.rotation.z = Math.PI / 2;
   lc.position.set(0.32, 0, 0);
@@ -870,8 +876,8 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
   addFloorPedestal(c, rig, [10.4, 5.8], 3.15);
 
   // Heavy twin saddle rack grounded flush to y=0
-  const rackGeo = c.trackGeom(makeSaddleClampGeometry(headerR, axisY, 0.28));
-  [-1.95, 1.95].forEach((sx) => {
+  const rackGeo = c.trackGeom(makeSaddleClampGeometry(headerR, axisY, 0.24));
+  [-2.11, 2.11].forEach((sx) => {
     const sg = new THREE.Group();
     sg.position.set(sx, 0, 0);
     const body = c.enableShadows(new THREE.Mesh(rackGeo, rig.clampMat));
@@ -924,9 +930,10 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
   });
 
   // 5 Symmetrical Branch Tees + Risers + Brass Unions + Mini Stop Valve Handwheels
-  const teeSleeveGeo = c.trackGeom(makeSocketSleeveGeometry(0.56, headerR + 0.085, headerR - 0.01));
+  const teeSleeveGeo = c.trackGeom(makeSocketSleeveGeometry(0.56, headerR + 0.085, headerR + 0.002));
   const branchNeckGeo = c.trackGeom(makeHollowPipeGeometry(0.44, 0.165, 0.11, 0.018, 48, 'solid'));
   const unionHexGeo = c.trackGeom(makeHexCollarGeometry(0.24, 0.11, 0.14, 0.018));
+  const miniStemGeo = c.trackGeom(new THREE.CylinderGeometry(0.055, 0.055, 0.26, 24));
   const miniWheelGeo = c.trackGeom(makeHandwheelGeometry(0.68));
   const outletGeo = c.trackGeom(makeHollowPipeGeometry(0.32, 0.12, 0.075, 0.012, 40, 'thread'));
 
@@ -948,12 +955,14 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
       guideMat: rig.guideLineMat,
     });
 
-    // Brass Mini Union Nut
+    // Brass Mini Union Nut + Connecting Valve Stem
     const bNut = new THREE.Group();
-    bNut.position.set(bx, axisY + 0.72, 0);
+    bNut.position.set(bx, axisY + 0.70, 0);
     const bnMesh = c.enableShadows(new THREE.Mesh(unionHexGeo, rig.brassSmoothMat));
     bnMesh.rotation.x = Math.PI / 2;
-    bNut.add(bnMesh);
+    const stemMesh = c.enableShadows(new THREE.Mesh(miniStemGeo, rig.chromeMat));
+    stemMesh.position.set(0, 0.12, 0);
+    bNut.add(bnMesh, stemMesh);
     c.group.add(bNut);
     c.registerExplode(bNut, [0, 0.62, 0], {
       rotOffset: [0, Math.PI * 0.65, 0],
