@@ -54,14 +54,14 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   const SOCKET_OUTER_R = 0.345;
   const SOCKET_INNER_R = PIPE_OUTER_R + 0.002;
 
-  // Contact shadow grounded beneath assembly
-  const shadowGeo = c.trackGeom(new THREE.PlaneGeometry(10.5, 6.4));
+  // Grounded studio contact shadow beneath assembly
+  const shadowGeo = c.trackGeom(new THREE.PlaneGeometry(10.8, 6.8));
   const shadowMat = c.trackMat(
     new THREE.MeshBasicMaterial({
       map: rig.textures.contactShadowMap,
       transparent: true,
       depthWrite: false,
-      opacity: 0.72,
+      opacity: 0.86,
     })
   );
   const contactShadow = new THREE.Mesh(shadowGeo, shadowMat);
@@ -69,20 +69,20 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   contactShadow.position.set(-0.05, 0.002, -0.05);
   c.group.add(contactShadow);
 
-  // Subtle emerald floor accent ring
-  const ringGeo = c.trackGeom(new THREE.RingGeometry(3.38, 3.405, 96));
-  const ringMat = c.trackMat(
+  // Precision radial CAD engineering turntable disc with degree ticks & emerald pool glow
+  const stageGeo = c.trackGeom(new THREE.PlaneGeometry(6.65, 6.65));
+  const stageMat = c.trackMat(
     new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      map: rig.textures.stageDiscMap,
       transparent: true,
-      opacity: 0.16,
       depthWrite: false,
+      opacity: 0.78,
     })
   );
-  const stageRing = new THREE.Mesh(ringGeo, ringMat);
-  stageRing.rotation.x = -Math.PI / 2;
-  stageRing.position.set(-0.08, 0.004, -0.05);
-  c.group.add(stageRing);
+  const stageDisc = new THREE.Mesh(stageGeo, stageMat);
+  stageDisc.rotation.x = -Math.PI / 2;
+  stageDisc.position.set(-0.08, 0.004, -0.05);
+  c.group.add(stageDisc);
 
   // Grounded saddle cradles flush to y=0
   const saddleGeo = c.trackGeom(makeSaddleClampGeometry(PIPE_OUTER_R, MAIN_Y, 0.20));
@@ -535,11 +535,11 @@ export function createPipeAssembly(
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
         map: textures.pprPipeMap,
-        roughness: 0.42,
+        roughness: 0.39,
         roughnessMap: textures.microGrainRoughnessMap,
-        metalness: 0.03,
-        clearcoat: 0.18,
-        clearcoatRoughness: 0.45,
+        metalness: 0.04,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.38,
         side: THREE.DoubleSide,
         clippingPlanes: [cutPlane],
         clipShadows: true,
@@ -548,11 +548,11 @@ export function createPipeAssembly(
     pprBodyMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.pprBodyHex,
-        roughness: 0.34,
+        roughness: 0.32,
         roughnessMap: textures.microGrainRoughnessMap,
-        metalness: 0.03,
-        clearcoat: 0.24,
-        clearcoatRoughness: 0.38,
+        metalness: 0.04,
+        clearcoat: 0.26,
+        clearcoatRoughness: 0.32,
         side: THREE.DoubleSide,
         clippingPlanes: [cutPlane],
         clipShadows: true,
@@ -562,9 +562,9 @@ export function createPipeAssembly(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.pprSocketHex,
         roughness: 0.38,
-        metalness: 0.04,
+        metalness: 0.05,
         clearcoat: 0.2,
-        clearcoatRoughness: 0.42,
+        clearcoatRoughness: 0.38,
         side: THREE.DoubleSide,
         clippingPlanes: [cutPlane],
         clipShadows: true,
@@ -574,11 +574,11 @@ export function createPipeAssembly(
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
         map: textures.uvPipeMap,
-        roughness: 0.48,
+        roughness: 0.4,
         roughnessMap: textures.microGrainRoughnessMap,
-        metalness: 0.06,
-        clearcoat: 0.14,
-        clearcoatRoughness: 0.52,
+        metalness: 0.09,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.4,
         side: THREE.DoubleSide,
         clippingPlanes: [cutPlane],
         clipShadows: true,
@@ -587,10 +587,10 @@ export function createPipeAssembly(
     uvFittingMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.uvBodyHex,
-        roughness: 0.46,
-        metalness: 0.06,
-        clearcoat: 0.15,
-        clearcoatRoughness: 0.5,
+        roughness: 0.36,
+        metalness: 0.09,
+        clearcoat: 0.28,
+        clearcoatRoughness: 0.36,
         side: THREE.DoubleSide,
         clippingPlanes: [cutPlane],
         clipShadows: true,
@@ -598,8 +598,8 @@ export function createPipeAssembly(
     ),
     innerBoreMat: trackShared(
       new THREE.MeshStandardMaterial({
-        color: 0x06100b,
-        roughness: 0.92,
+        color: 0x040b08,
+        roughness: 0.94,
         metalness: 0.0,
         side: THREE.BackSide,
         clippingPlanes: [cutPlane],
@@ -607,8 +607,8 @@ export function createPipeAssembly(
     ),
     ballBoreMat: trackShared(
       new THREE.MeshStandardMaterial({
-        color: 0x06100b,
-        roughness: 0.92,
+        color: 0x040b08,
+        roughness: 0.94,
         metalness: 0.0,
         side: THREE.BackSide,
       })
@@ -616,49 +616,53 @@ export function createPipeAssembly(
     chromeMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.chromeHex,
-        metalness: 0.9,
-        roughness: 0.24,
-        clearcoat: 0.4,
-        clearcoatRoughness: 0.16,
-        anisotropy: 0.45,
-        envMapIntensity: 0.95,
+        metalness: 0.94,
+        roughness: 0.21,
+        bumpMap: textures.brushedMetalBumpMap,
+        bumpScale: 0.008,
+        clearcoat: 0.38,
+        clearcoatRoughness: 0.14,
+        anisotropy: 0.55,
+        envMapIntensity: 1.05,
       })
     ),
     brassMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.brassHex,
-        metalness: 0.9,
-        roughness: 0.26,
+        metalness: 0.92,
+        roughness: 0.28,
         bumpMap: textures.threadBumpMap,
-        bumpScale: 0.052,
-        anisotropy: 0.5,
-        envMapIntensity: 0.9,
+        bumpScale: 0.075,
+        anisotropy: 0.55,
+        envMapIntensity: 0.92,
       })
     ),
     brassSmoothMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.brassHex,
-        metalness: 0.91,
-        roughness: 0.22,
-        anisotropy: 0.65,
-        envMapIntensity: 0.9,
+        metalness: 0.93,
+        roughness: 0.23,
+        bumpMap: textures.brushedMetalBumpMap,
+        bumpScale: 0.009,
+        anisotropy: 0.7,
+        envMapIntensity: 0.96,
       })
     ),
     handwheelMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.handwheelHex,
-        roughness: 0.19,
-        metalness: 0.05,
-        clearcoat: 0.92,
-        clearcoatRoughness: 0.1,
+        roughness: 0.22,
+        metalness: 0.06,
+        clearcoat: 0.68,
+        clearcoatRoughness: 0.14,
       })
     ),
     leverMat: trackShared(
       new THREE.MeshPhysicalMaterial({
         color: initialPalette.leverHex,
         roughness: 0.3,
-        metalness: 0.12,
-        clearcoat: 0.55,
+        metalness: 0.16,
+        clearcoat: 0.4,
         clearcoatRoughness: 0.26,
       })
     ),
@@ -830,12 +834,12 @@ export function createPipeAssembly(
 
     if (rig.pprPipeMat.map !== frontMap) {
       rig.pprPipeMat.map = frontMap;
-      rig.pprPipeMat.roughness = finish === 'uv' ? 0.48 : 0.42;
+      rig.pprPipeMat.roughness = finish === 'uv' ? 0.4 : 0.39;
       rig.pprPipeMat.needsUpdate = true;
     }
     if (rig.uvPipeMat.map !== backMap) {
       rig.uvPipeMat.map = backMap;
-      rig.uvPipeMat.roughness = finish === 'standard' ? 0.42 : 0.48;
+      rig.uvPipeMat.roughness = finish === 'standard' ? 0.39 : 0.4;
       rig.uvPipeMat.needsUpdate = true;
     }
   };

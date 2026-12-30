@@ -116,7 +116,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     rendererRef.current = renderer;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 0.98;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -143,7 +143,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
 
     const scene = new THREE.Scene();
 
-    // Mandatory procedural studio environment map for realistic chrome & brass reflections
+    // High-contrast procedural studio environment map for liquid chrome & CNC brass reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
@@ -168,12 +168,12 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
     controls.update();
 
-    // Balanced warm/cool studio lighting rig (identical intensities across GPU/software GL)
-    const hemiLight = new THREE.HemisphereLight(0xdff5ec, 0x06100b, 0.7);
+    // Sculpted cinematic studio lighting rig (crisp specular separation on polymer, chrome & brass)
+    const hemiLight = new THREE.HemisphereLight(0xe4f7ef, 0x05120c, 0.54);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff3dd, 2.6);
-    keyLight.position.set(5.5, 8.2, 6.2);
+    const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.2);
+    keyLight.position.set(5.4, 8.6, 6.2);
     keyLight.castShadow = !isSoftwareGl;
     if (!isSoftwareGl) {
       keyLight.shadow.mapSize.set(2048, 2048);
@@ -188,25 +188,37 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x34d399, 1.55);
-    rimLight.position.set(-5.8, 3.6, -5.2);
+    // Emerald silhouette rim light carving crisp dark-background separation
+    const rimLight = new THREE.DirectionalLight(0x2ee59d, 1.7);
+    rimLight.position.set(-5.8, 3.8, -5.0);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xc2e2f2, 0.62);
-    fillLight.position.set(-4.5, 2.2, 4.5);
+    // Warm golden kicker positioned rear-right to rim-sculpt brass crown & elbow crest without blasting the front stub
+    const kickerLight = new THREE.DirectionalLight(0xffdaa3, 0.62);
+    kickerLight.position.set(3.6, 4.2, -6.2);
+    scene.add(kickerLight);
+
+    const fillLight = new THREE.DirectionalLight(0xc2e2f2, 0.52);
+    fillLight.position.set(-4.5, 2.4, 4.5);
     scene.add(fillLight);
 
     let softboxLeft: THREE.RectAreaLight | null = null;
+    let softboxRight: THREE.RectAreaLight | null = null;
     if (!isSoftwareGl) {
       RectAreaLightUniformsLib.init();
-      softboxLeft = new THREE.RectAreaLight(0xffffff, 2.6, 5.5, 2.2);
-      softboxLeft.position.set(2.8, 4.5, 3.8);
-      softboxLeft.lookAt(0, 0.7, 0);
+      softboxLeft = new THREE.RectAreaLight(0xffffff, 2.2, 6.2, 2.0);
+      softboxLeft.position.set(2.4, 4.8, 3.6);
+      softboxLeft.lookAt(0, 0.65, 0);
       scene.add(softboxLeft);
+
+      softboxRight = new THREE.RectAreaLight(0xe6fff5, 1.5, 5.4, 1.8);
+      softboxRight.position.set(-3.4, 4.4, -2.6);
+      softboxRight.lookAt(0, 0.65, 0);
+      scene.add(softboxRight);
     }
 
     const shadowCatcherGeo = new THREE.PlaneGeometry(18, 18);
-    const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.28 });
+    const shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.34 });
     const shadowCatcher = new THREE.Mesh(shadowCatcherGeo, shadowCatcherMat);
     shadowCatcher.rotation.x = -Math.PI / 2;
     shadowCatcher.position.y = 0;
@@ -386,6 +398,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       shadowCatcherMat.dispose();
       envTarget.dispose();
       if (softboxLeft) scene.remove(softboxLeft);
+      if (softboxRight) scene.remove(softboxRight);
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

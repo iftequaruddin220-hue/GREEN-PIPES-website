@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ShieldCheck } from 'lucide-react';
-import { CERTIFICATIONS, PRESSURE_TEST_STAGES, t } from '../data/content';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, ShieldCheck, X, ZoomIn } from 'lucide-react';
+import { OFFICIAL_CERTIFICATES } from '../data/assets';
+import { PRESSURE_TEST_STAGES, t } from '../data/content';
 import { Language } from '../types/site';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
@@ -10,23 +11,38 @@ interface QualityPageProps {
   lang: Language;
 }
 
-type CertFilter = 'all' | 'management' | 'conformity' | 'origin';
-
 export function QualityPage({ lang }: QualityPageProps) {
-  const [filter, setFilter] = useState<CertFilter>('all');
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const isAr = lang === 'ar';
 
-  const filters: { key: CertFilter; label: string }[] = [
-    { key: 'all', label: isAr ? 'جميع الشهادات (6)' : 'All Credentials (6)' },
-    { key: 'management', label: isAr ? 'أنظمة إدارة ISO' : 'ISO Management' },
-    { key: 'conformity', label: isAr ? 'المطابقة والسلامة' : 'Conformity & Water Safety' },
-    { key: 'origin', label: isAr ? 'التصنيع الوطني' : 'National Origin' },
-  ];
+  const items = OFFICIAL_CERTIFICATES;
+  const activeCert = activeIndex !== null ? items[activeIndex] ?? null : null;
 
-  const items =
-    filter === 'all'
-      ? CERTIFICATIONS
-      : CERTIFICATIONS.filter((cert) => cert.category === filter);
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveIndex(null);
+      } else if (event.key === 'ArrowRight') {
+        setActiveIndex((prev) =>
+          prev === null ? null : (prev + (isAr ? -1 : 1) + items.length) % items.length
+        );
+      } else if (event.key === 'ArrowLeft') {
+        setActiveIndex((prev) =>
+          prev === null ? null : (prev + (isAr ? 1 : -1) + items.length) % items.length
+        );
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeIndex, isAr, items.length]);
 
   const warrantyCoverage = [
     {
@@ -69,56 +85,52 @@ export function QualityPage({ lang }: QualityPageProps) {
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-[15.5px] text-[#435048] leading-relaxed">
               {isAr
-                ? 'تُدرج هذه الصفحة الشهادات والاعتمادات الموثقة رسمياً لشركة الأنابيب الخضراء، والتي تغطي أنظمة الجودة والبيئة والسلامة وملاءمة مياه الشرب والتصنيع الوطني.'
-                : 'Only officially verified certifications and conformity marks held by Green Pipes Company are published here, spanning quality, environment, safety, potable water suitability, and Saudi Made origin.'}
+                ? 'استعرض الشهادات والاعتمادات الرسمية لشركة مصنع الأنابيب الخضراء واضغط على أي شهادة لعرضها بدقة كاملة.'
+                : 'Browse the official certificates held by Green Pipes Manufacturing Company and click any document to inspect it at full resolution.'}
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2">
-          {filters.map((f) => {
-            const active = filter === f.key;
-            return (
-              <button
-                key={f.key}
-                type="button"
-                onClick={() => setFilter(f.key)}
-                className={`px-4 py-2.5 text-xs sm:text-[13px] font-semibold border transition-colors whitespace-nowrap ${
-                  active
-                    ? 'bg-[#064E3B] text-white border-[#064E3B]'
-                    : 'bg-transparent text-[#435048] border-[#101814]/15 hover:border-[#064E3B] hover:text-[#101814]'
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-s border-[#101814]/12">
+        {/* Official Certificate Document Gallery (no overlaid lettering or description text) */}
+        <div
+          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"
+          data-testid="official-certificates-grid"
+        >
           {items.map((cert, idx) => (
-            <motion.article
+            <motion.button
               key={cert.id}
+              type="button"
               layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: idx * 0.04 }}
-              className="p-8 border-e border-b border-[#101814]/12 bg-[#F7F8F5] flex flex-col justify-between min-h-[270px]"
+              transition={{ duration: 0.3, delay: idx * 0.04 }}
+              onClick={() => setActiveIndex(idx)}
+              aria-label={isAr ? `عرض ${cert.alt.ar}` : `Inspect ${cert.alt.en}`}
+              data-testid={`certificate-card-${cert.id}`}
+              className="group relative bg-white border border-[#101814]/12 hover:border-[#064E3B]/55 p-3 sm:p-4 transition-all duration-300 shadow-[0_2px_10px_rgba(16,24,20,0.04)] hover:shadow-[0_14px_34px_rgba(6,78,59,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] cursor-zoom-in"
             >
-              <div>
-                <p className="text-2xl font-bold text-[#064E3B] font-tabular">{cert.code}</p>
-                <h2 className="mt-3 text-lg font-bold text-[#101814]">{t(cert.title, lang)}</h2>
-                <p className="mt-3 text-sm text-[#435048] leading-relaxed">
-                  {t(cert.summary, lang)}
-                </p>
-                <p className="mt-4 text-xs text-[#5D6A62] leading-relaxed">
-                  {t(cert.scope, lang)}
-                </p>
+              <div className="relative w-full aspect-[3/4] flex items-center justify-center overflow-hidden bg-white">
+                <img
+                  src={cert.src}
+                  srcSet={cert.srcSet}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  width={cert.width}
+                  height={cert.height}
+                  alt={t(cert.alt, lang)}
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  className="w-full h-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                />
               </div>
-              <p className="mt-6 pt-4 border-t border-[#101814]/10 text-xs font-medium text-[#101814]">
-                {t(cert.issuingBody, lang)}
-              </p>
-            </motion.article>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-4 end-4 inline-flex items-center justify-center w-9 h-9 bg-[#064E3B]/92 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-sm"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </span>
+            </motion.button>
           ))}
         </div>
       </section>
@@ -188,6 +200,77 @@ export function QualityPage({ lang }: QualityPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Full-Resolution Certificate Lightbox */}
+      <AnimatePresence>
+        {activeCert && activeIndex !== null && (
+          <motion.div
+            key="cert-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-[#0A100D]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(activeCert.alt, lang)}
+            onClick={() => setActiveIndex(null)}
+            data-testid="certificate-lightbox"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveIndex(null)}
+              aria-label={isAr ? 'إغلاق المعاينة' : 'Close preview'}
+              className="absolute top-4 end-4 z-10 w-10 h-10 inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIndex((activeIndex - 1 + items.length) % items.length);
+                  }}
+                  aria-label={isAr ? 'الشهادة السابقة' : 'Previous certificate'}
+                  className="absolute start-3 sm:start-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors cursor-pointer"
+                >
+                  {isAr ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIndex((activeIndex + 1) % items.length);
+                  }}
+                  aria-label={isAr ? 'الشهادة التالية' : 'Next certificate'}
+                  className="absolute end-3 sm:end-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors cursor-pointer"
+                >
+                  {isAr ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+                </button>
+              </>
+            )}
+
+            <motion.img
+              key={activeCert.id}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.2 }}
+              src={activeCert.lightboxSrc}
+              srcSet={activeCert.lightboxSrcSet}
+              sizes="92vw"
+              width={activeCert.width}
+              height={activeCert.height}
+              alt={t(activeCert.alt, lang)}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[90vh] max-w-[92vw] w-auto h-auto object-contain bg-white shadow-2xl border border-white/15"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

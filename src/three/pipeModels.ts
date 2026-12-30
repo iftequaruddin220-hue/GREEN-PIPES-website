@@ -231,7 +231,7 @@ function addFloorPedestal(
       map: rig.textures.contactShadowMap,
       transparent: true,
       depthWrite: false,
-      opacity: 0.72,
+      opacity: 0.86,
     })
   );
   const contactShadow = new THREE.Mesh(shadowGeo, shadowMat);
@@ -239,19 +239,20 @@ function addFloorPedestal(
   contactShadow.position.set(0, 0.002, 0);
   c.group.add(contactShadow);
 
-  const ringGeo = c.trackGeom(new THREE.RingGeometry(ringRadius, ringRadius + 0.025, 96));
-  const ringMat = c.trackMat(
+  const stageSize = (ringRadius + 0.12) * 2.04;
+  const stageGeo = c.trackGeom(new THREE.PlaneGeometry(stageSize, stageSize));
+  const stageMat = c.trackMat(
     new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      map: rig.textures.stageDiscMap,
       transparent: true,
-      opacity: 0.18,
       depthWrite: false,
+      opacity: 0.78,
     })
   );
-  const stageRing = new THREE.Mesh(ringGeo, ringMat);
-  stageRing.rotation.x = -Math.PI / 2;
-  stageRing.position.set(0, 0.004, 0);
-  c.group.add(stageRing);
+  const stageDisc = new THREE.Mesh(stageGeo, stageMat);
+  stageDisc.rotation.x = -Math.PI / 2;
+  stageDisc.position.set(0, 0.004, 0);
+  c.group.add(stageDisc);
 }
 
 /** 2. Hero Cutaway / Exploded PPR Stop Valve (SKU 11800) */
