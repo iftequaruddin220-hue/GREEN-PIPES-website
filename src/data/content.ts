@@ -111,39 +111,47 @@ export const FACTORY_GALLERY: {
 }[] = [
   {
     id: 'factory-signage',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.10_PM_bd48673e.jpeg',
+    src: '/assets/aistudio/________________82b47b11.jpg',
     caption: {
       en: 'Green Pipes Factory — Main Signage Façade, Al-Kharj',
       ar: 'مصنع الأنابيب الخضراء — الواجهة الرئيسية بالخرج',
     },
     objectPosition: 'object-center',
   },
+];
+
+export const MANUFACTURING_GALLERY: {
+  id: string;
+  src: string;
+  caption: LocalizedText;
+  objectPosition?: string;
+}[] = [
   {
-    id: 'factory-front',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.11_PM__1__7cffe121.jpeg',
+    id: 'production-hall-ppr',
+    src: '/assets/aistudio/________________17e259e8.jpg',
     caption: {
-      en: 'Main Elevation & Administration Entrance Canopy',
-      ar: 'الواجهة الأمامية ومدخل الإدارة',
+      en: 'Production Hall — Bundled Green PPR Pipes & Extrusion Lines',
+      ar: 'صالة الإنتاج — حزم أنابيب PPR الخضراء وخطوط البثق',
     },
     objectPosition: 'object-center',
   },
   {
-    id: 'factory-corner',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.11_PM_4778efb0.jpeg',
+    id: 'hdpe-raw-materials',
+    src: '/assets/aistudio/________________3b8c0c40.jpg',
     caption: {
-      en: 'Industrial Complex Wing & Production Hall',
-      ar: 'جناح المجمع الصناعي وصالة الإنتاج',
+      en: 'Factory Interior — Stacked Black HDPE Pipes & Raw Materials',
+      ar: 'داخل المصنع — أنابيب HDPE السوداء المكدسة والمواد الخام',
     },
     objectPosition: 'object-center',
   },
   {
-    id: 'factory-gate',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-29_at_3.02.10_PM__1__49b5114a.jpeg',
+    id: 'ppr-bundles-extrusion',
+    src: '/assets/aistudio/________________c1325352.jpg',
     caption: {
-      en: 'Secured Facility Gate & Perimeter Access',
-      ar: 'بوابة المنشأة والمدخل الخارجي بالخرج',
+      en: 'Extrusion Floor — Wrapped Green PPR Pipe Bundles',
+      ar: 'أرضية البثق — حزم أنابيب PPR الخضراء المغلفة',
     },
-    objectPosition: 'object-[38%_46%]',
+    objectPosition: 'object-center',
   },
 ];
 

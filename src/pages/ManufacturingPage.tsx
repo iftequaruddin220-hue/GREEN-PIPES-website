@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin, Maximize2, ShieldCheck, X } from 'lucide-react';
 import {
   COMPANY_INFO,
-  FACTORY_GALLERY,
+  MANUFACTURING_GALLERY,
   MANUFACTURING_STEPS,
   PRESSURE_TEST_STAGES,
   t,
@@ -21,66 +21,109 @@ interface ManufacturingPageProps {
 export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) {
   const [activeStage, setActiveStage] = useState(1);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const isAr = lang === 'ar';
   const selectedStage =
     PRESSURE_TEST_STAGES.find((s) => s.stage === activeStage) ?? PRESSURE_TEST_STAGES[0];
-  const activePhoto = FACTORY_GALLERY[activePhotoIndex] ?? FACTORY_GALLERY[0];
+  const activePhoto = MANUFACTURING_GALLERY[activePhotoIndex] ?? MANUFACTURING_GALLERY[0];
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (event.key === 'ArrowRight') {
+        setActivePhotoIndex((prev) => (prev + 1) % MANUFACTURING_GALLERY.length);
+      } else if (event.key === 'ArrowLeft') {
+        setActivePhotoIndex(
+          (prev) => (prev - 1 + MANUFACTURING_GALLERY.length) % MANUFACTURING_GALLERY.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
 
   return (
     <div className="bg-[#101814] text-white">
       {/* Dark Hero */}
       <section className="relative min-h-[68vh] lg:min-h-[72vh] flex flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.2),_transparent_60%),linear-gradient(135deg,#0B110E_0%,#064E3B_65%,#101814_100%)]">
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-12 lg:pt-36 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <Reveal className="lg:col-span-7 max-w-2xl">
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-12 lg:pt-32 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <Reveal className="lg:col-span-5 max-w-xl">
             <p className="text-xs font-semibold tracking-wider text-[#34D399] mb-3 sm:mb-4">
               {t(COMPANY_INFO.factory.label, lang)} ·{' '}
               <span dir="ltr" className="inline-block font-tabular">
                 20,000 m²
               </span>
             </p>
-            <h1 className="text-[clamp(2.3rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-white">
+            <h1 className="text-[clamp(2.15rem,3.6vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-white">
               {isAr
                 ? 'دقة التصنيع في الخرج. جودة موثّقة في كل متر.'
                 : 'Precision Extrusion & Integrated Quality Control.'}
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base sm:text-[17px] text-white/80 leading-relaxed max-w-xl">
               {isAr
                 ? 'منشأة صناعية متكاملة بمساحة 20,000 متر مربع تضم خطوط إنتاج حديثة ومختبرات اختبار فيزيائية وميكانيكية بإشراف مهندسين وفنيين متخصصين.'
                 : 'Inside our 20,000 m² Al-Kharj Industrial Area plant, modern extrusion lines operate alongside dedicated physical and mechanical testing laboratories.'}
             </p>
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-5 space-y-2.5">
-            <div className="relative overflow-hidden border border-white/15 bg-[#0C1410] shadow-2xl aspect-[4/3]">
-              <SafeImage
-                src={activePhoto.src}
-                alt={t(activePhoto.caption, lang)}
-                priority
-                containerClassName="w-full h-full bg-[#0C1410]"
-                className={`w-full h-full object-cover ${activePhoto.objectPosition ?? 'object-center'} transition-transform duration-500`}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A110E]/92 via-[#0A110E]/50 to-transparent"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
-                <div>
+          <Reveal delay={0.08} className="lg:col-span-7 space-y-2.5">
+            <div className="border border-white/15 bg-[#0A110E] shadow-2xl">
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={
+                  isAr
+                    ? `تكبير صورة: ${t(activePhoto.caption, lang)}`
+                    : `Expand image: ${t(activePhoto.caption, lang)}`
+                }
+                className="relative block w-full overflow-hidden bg-[#0A110E] aspect-[16/9] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+              >
+                <SafeImage
+                  src={activePhoto.src}
+                  alt={t(activePhoto.caption, lang)}
+                  priority
+                  containerClassName="w-full h-full bg-[#0A110E] flex items-center justify-center"
+                  className="w-full h-full object-contain"
+                />
+              </button>
+              <div className="px-4 py-3 border-t border-white/10 bg-[#0A110E] flex items-center justify-between gap-4">
+                <div className="min-w-0">
                   <p className="text-[11px] font-semibold text-[#6EE7B7] flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
                     <span>{isAr ? 'المنطقة الصناعية بالخرج' : 'Al-Kharj Industrial Area'}</span>
                   </p>
-                  <p className="mt-0.5 text-xs sm:text-[13px] font-medium text-white">
+                  <p className="mt-0.5 text-xs sm:text-[13px] font-medium text-white leading-snug">
                     {t(activePhoto.caption, lang)}
                   </p>
                 </div>
-                <span className="text-[11px] font-tabular text-white/70 shrink-0" dir="ltr">
-                  {String(activePhotoIndex + 1).padStart(2, '0')} /{' '}
-                  {String(FACTORY_GALLERY.length).padStart(2, '0')}
-                </span>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="text-[11px] font-tabular text-white/70" dir="ltr">
+                    {String(activePhotoIndex + 1).padStart(2, '0')} /{' '}
+                    {String(MANUFACTURING_GALLERY.length).padStart(2, '0')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    aria-label={
+                      isAr
+                        ? `تكبير صورة: ${t(activePhoto.caption, lang)}`
+                        : `Expand image: ${t(activePhoto.caption, lang)}`
+                    }
+                    className="inline-flex items-center justify-center w-8 h-8 border border-white/20 text-white/80 hover:text-[#34D399] hover:border-[#34D399]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2" role="tablist" aria-label={isAr ? 'صور مصنع الخرج' : 'Al-Kharj factory views'}>
-              {FACTORY_GALLERY.map((photo, idx) => {
+            <div
+              className="grid grid-cols-3 gap-2.5"
+              role="tablist"
+              aria-label={isAr ? 'صور داخل مصنع الخرج' : 'Al-Kharj factory interior views'}
+            >
+              {MANUFACTURING_GALLERY.map((photo, idx) => {
                 const selected = idx === activePhotoIndex;
                 return (
                   <button
@@ -90,17 +133,17 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
                     aria-selected={selected}
                     aria-label={t(photo.caption, lang)}
                     onClick={() => setActivePhotoIndex(idx)}
-                    className={`relative overflow-hidden aspect-[4/3] border transition-all ${
+                    className={`relative overflow-hidden aspect-[16/9] border bg-[#0A110E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] ${
                       selected
                         ? 'border-[#34D399] opacity-100'
-                        : 'border-white/15 opacity-55 hover:opacity-90 hover:border-white/40'
+                        : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/45'
                     }`}
                   >
                     <SafeImage
                       src={photo.src}
                       alt={t(photo.caption, lang)}
-                      containerClassName="w-full h-full bg-[#0C1410]"
-                      className={`w-full h-full object-cover ${photo.objectPosition ?? 'object-center'}`}
+                      containerClassName="w-full h-full bg-[#0A110E] flex items-center justify-center"
+                      className="w-full h-full object-contain"
                     />
                   </button>
                 );
@@ -109,6 +152,39 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
           </Reveal>
         </div>
       </section>
+
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(activePhoto.caption, lang)}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 bg-[#050907]/92 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center gap-4"
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            aria-label={isAr ? 'إغلاق العرض المكبّر' : 'Close enlarged view'}
+            className="self-end inline-flex items-center gap-2 px-3 py-2 border border-white/20 bg-[#0A110E] text-white/90 hover:border-[#34D399] hover:text-[#34D399] text-xs font-semibold transition-colors"
+          >
+            <X className="w-4 h-4" />
+            <span>{isAr ? 'إغلاق' : 'Close'}</span>
+          </button>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-[92vw] max-h-[80vh] flex items-center justify-center"
+          >
+            <img
+              src={activePhoto.src}
+              alt={t(activePhoto.caption, lang)}
+              className="max-w-full max-h-[80vh] object-contain border border-white/15 bg-[#0A110E]"
+            />
+          </div>
+          <p className="text-xs sm:text-sm text-white/85 text-center max-w-2xl">
+            {t(activePhoto.caption, lang)}
+          </p>
+        </div>
+      )}
 
       {/* 4-Step Production Process */}
       <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-28 border-b border-white/10">
