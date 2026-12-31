@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import {
   CERTIFICATIONS,
-  COMPANY_INFO,
   VERIFIED_METRICS,
   t,
 } from '../data/content';
@@ -145,34 +144,15 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
           {/* Editorial Manifesto Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <Reveal className="lg:col-span-5 flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-medium text-[#34D399] mb-4 font-tabular">
-                  {isAr ? '01. الهندسة والتصنيع' : '01. The Engineering'}
-                </p>
-                <h2 className="text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.08] rtl:leading-[1.28] tracking-tight text-white [text-wrap:balance]">
-                  {isAr
-                    ? 'ننقل المياه بثقة، ونبني للمستقبل'
-                    : 'Built to Move Water. Engineered to Last.'}
-                </h2>
-              </div>
-
-              <div className="mt-10 pt-6 border-t border-white/12 flex flex-wrap items-center justify-between gap-6">
-                <div className="text-xs text-white/60 space-y-1.5">
-                  <p className="font-semibold text-white">
-                    {t(COMPANY_INFO.headOffice.label, lang)}
-                  </p>
-                  <p>{t(COMPANY_INFO.factory.label, lang)}</p>
-                </div>
-                <a
-                  href={buildHash({ page: 'manufacturing' })}
-                  onClick={(e) => go(e, { page: 'manufacturing' })}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#34D399]/40 text-sm font-semibold text-[#34D399] hover:bg-[#34D399] hover:text-[#0B110E] transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>{isAr ? 'اكتشف المصنع' : 'Discover Manufacturing'}</span>
-                  <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-                </a>
-              </div>
+            <Reveal className="lg:col-span-5">
+              <p className="text-xs font-medium text-[#34D399] mb-4 font-tabular">
+                {isAr ? '01. الهندسة والتصنيع' : '01. The Engineering'}
+              </p>
+              <h2 className="text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.08] rtl:leading-[1.28] tracking-tight text-white [text-wrap:balance]">
+                {isAr
+                  ? 'ننقل المياه بثقة، ونبني للمستقبل'
+                  : 'Built to Move Water. Engineered to Last.'}
+              </h2>
             </Reveal>
 
             <Reveal
