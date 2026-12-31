@@ -12,6 +12,7 @@ import { buildHash } from '../utils/router';
 import { CatalogueDetailModal } from '../components/CatalogueDetailModal';
 import { ChapterNav } from '../components/ChapterNav';
 import { DetailGallerySection } from '../components/DetailGallerySection';
+import { PprFeaturesSection } from '../components/PprFeaturesSection';
 import { ProductFamilyShowcase } from '../components/ProductFamilyShowcase';
 import { Reveal } from '../components/Reveal';
 import { StandardsComplianceSection } from '../components/StandardsComplianceSection';
@@ -226,12 +227,15 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* SECTION 02 — THE PRODUCT (6 INTERACTIVE FAMILIES) */}
+      {/* SECTION 02 — THE PRODUCT (5 INTERACTIVE FAMILIES) */}
       <ProductFamilyShowcase
         lang={lang}
         onNavigate={onNavigate}
         onInspectItem={setInspectedItem}
       />
+
+      {/* 10 FEATURES & BENEFITS OF PPR PIPES (Submittal pp. 05–06) */}
+      <PprFeaturesSection lang={lang} />
 
       {/* SECTION 03 — TECHNICAL DETAILS (INTERACTIVE HOTSPOTS & SIZE INSPECTOR) */}
       <TechnicalHotspotsSection

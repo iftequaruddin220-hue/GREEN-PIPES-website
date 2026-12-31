@@ -10,6 +10,7 @@ import {
 } from '../data/content';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
+import { MaterialScienceSection } from '../components/MaterialScienceSection';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -222,6 +223,9 @@ export function ManufacturingPage({ lang, onNavigate }: ManufacturingPageProps) 
           ))}
         </div>
       </section>
+
+      {/* Basic Materials & Polypropylene (PP-R) Science (Submittal pp. 03–04) */}
+      <MaterialScienceSection lang={lang} />
 
       {/* Interactive 3-Stage Pressure Testing Explorer */}
       <section className="bg-[#F7F8F5] text-[#101814] py-20 lg:py-28">

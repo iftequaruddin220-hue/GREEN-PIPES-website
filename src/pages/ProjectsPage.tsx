@@ -4,6 +4,7 @@ import { ArrowRight, Info } from 'lucide-react';
 import { APPLICATION_SECTORS, t } from '../data/content';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
+import { ApplicationsInfographicSection } from '../components/ApplicationsInfographicSection';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -162,6 +163,9 @@ export function ProjectsPage({ lang, onNavigate }: ProjectsPageProps) {
           </div>
         </div>
       </section>
+
+      {/* 8 Fields of Application, Why/When/Where & Flat Distribution Example (Submittal pp. 11, 13) */}
+      <ApplicationsInfographicSection lang={lang} />
     </div>
   );
 }

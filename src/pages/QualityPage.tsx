@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ShieldCheck, X, ZoomIn } from 'lucide-react'
 import { OFFICIAL_CERTIFICATES } from '../data/assets';
 import { PRESSURE_TEST_STAGES, t } from '../data/content';
 import { Language } from '../types/site';
+import { QualityControlSection } from '../components/QualityControlSection';
 import { Reveal } from '../components/Reveal';
 import { SafeImage } from '../components/SafeImage';
 
@@ -134,6 +135,9 @@ export function QualityPage({ lang }: QualityPageProps) {
           ))}
         </div>
       </section>
+
+      {/* Quality Control, Manufacturing Controls & Laboratory Suite (Submittal pp. 02, 07–08) */}
+      <QualityControlSection lang={lang} />
 
       {/* 15-Year Comprehensive Warranty Section */}
       <section className="bg-[#101814] text-white py-20 lg:py-28 dark-grid-bg">
