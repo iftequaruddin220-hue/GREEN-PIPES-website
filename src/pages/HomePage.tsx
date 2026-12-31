@@ -7,7 +7,6 @@ import {
   VERIFIED_METRICS,
   t,
 } from '../data/content';
-import { CATALOGUE_ITEMS } from '../data/productCatalogue';
 import { CatalogueItem } from '../types/catalogue';
 import { Language, RouteState } from '../types/site';
 import { buildHash } from '../utils/router';
@@ -153,19 +152,19 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 </p>
                 <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.06] tracking-tight text-white">
                   {isAr
-                    ? 'مصممة لنقل المياه. وهندست لتدوم.'
+                    ? 'ننقل المياه بثقة، ونبني للمستقبل'
                     : 'Built to Move Water. Engineered to Last.'}
                 </h2>
                 <div className="mt-6 space-y-4 text-[15.5px] text-white/75 leading-[1.7] max-w-xl">
                   <p>
                     {isAr
-                      ? 'تأسست شركة الأنابيب الخضراء على يد محمد بن عبدالله الحسين، وتجمع بين خبرة تمتد لأكثر من 30 عاماً ومنشأة تصنيع متكاملة في المنطقة الصناعية بالخرج على مساحة 20,000 متر مربع.'
-                      : 'Founded by Mohammed bin Abdullah Al-Hussain, Green Pipes combines over 30 years of industry experience with a 20,000 m² manufacturing facility in Al-Kharj Industrial Area.'}
+                      ? 'تأسست شركة الأنابيب الخضراء لتقود مسيرة رائدة في صناعة أنظمة الأنابيب والحلول الحرارية المتطورة، مستندةً إلى خبرة تتجاوز 30 عاماً، ومنشأة تصنيع متكاملة في الخرج تمتد على مساحة 20,000 متر مربع. نقدّم مجموعة متكاملة تضم 313 صنفاً معتمداً، وفق معايير الجودة العالمية، مدعومة بخدمات فحص متقدمة وضمان شامل لمدة 15 عاماً.'
+                      : 'Green Pipes Company was established to lead a pioneering journey in the manufacturing of advanced piping systems and thermal solutions, drawing on more than 30 years of experience and a fully integrated manufacturing facility in Al Kharj spanning 20,000 square meters. We offer a comprehensive range of 313 certified products manufactured in accordance with international quality standards, supported by advanced testing services and a comprehensive 15-year warranty.'}
                   </p>
                   <p>
                     {isAr
-                      ? `نقدّم مجموعة متكاملة تضم ${CATALOGUE_ITEMS.length} صنفاً معتمداً من أنابيب ووصلات PPR القياسية والمقاومة للأشعة فوق البنفسجية والصمامات وأدوات اللحام، مدعومة بفحص ضغط مجاني من ثلاث مراحل وضمان شامل لمدة 15 عاماً.`
-                      : `Our range spans ${CATALOGUE_ITEMS.length} verified products across PN-20 PPR piping, brass-threaded fittings, valves, welding tools, and UV-resistant black outdoor systems — backed by three complimentary site pressure tests and a 15-year comprehensive warranty.`}
+                      ? 'وبفضل التزامنا بالجودة والابتكار، حظينا بثقة عملائنا، وتمكّنا من تعزيز حضورنا محلياً وإقليمياً، والمساهمة في كبرى المشاريع الوطنية والحكومية والعالمية. وانسجاماً مع رؤية المملكة 2030، نواصل التزامنا بتطوير قطاع التصنيع المحلي، ودعم مشاريع البنية التحتية، وتطبيق أعلى معايير الشفافية والحوكمة المؤسسية، بما يمهّد الطريق نحو مستقبل صناعي مستدام.'
+                      : 'Through our commitment to quality and innovation, we have earned the trust of our customers, expanded our presence locally and regionally, and contributed to major national, government, and international projects. In alignment with Saudi Vision 2030, we remain committed to advancing the local manufacturing sector, supporting infrastructure development, and adhering to the highest standards of transparency and corporate governance, paving the way for a sustainable industrial future.'}
                   </p>
                 </div>
               </div>
@@ -182,7 +181,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                   onClick={(e) => go(e, { page: 'manufacturing' })}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] hover:text-white transition-colors whitespace-nowrap"
                 >
-                  <span>{isAr ? 'اكتشف قدرات التصنيع' : 'Discover Manufacturing'}</span>
+                  <span>{isAr ? 'اكتشف المصنع' : 'Discover Manufacturing'}</span>
                   <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
                 </a>
               </div>
