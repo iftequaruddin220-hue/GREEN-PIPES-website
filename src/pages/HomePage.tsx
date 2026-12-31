@@ -65,12 +65,12 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
           >
             <p className="text-xs sm:text-[13px] font-medium text-[#34D399] mb-2.5 rtl:mb-4">
               {isAr
-                ? 'الأنابيب الخضراء · مصنع الخرج والرياض'
+                ? 'الأنابيب الخضراء . المركز الرئيسي : الرياض | المصنع : الخرج'
                 : 'Green Pipes · Riyadh HQ & Al-Kharj Plant'}
             </p>
             <h1 className="text-[clamp(2rem,4.1vw,3.65rem)] font-bold leading-[1.06] rtl:leading-[1.3] tracking-tight text-white">
               {isAr
-                ? 'نهندس تدفّق المستقبل.'
+                ? 'نصنع تدفّق المستقبل'
                 : 'Engineering the Flow of Tomorrow.'}
             </h1>
             <p className="mt-2.5 text-[15px] sm:text-base text-white/80 leading-relaxed max-w-xl mx-auto">
