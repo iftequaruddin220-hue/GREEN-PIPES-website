@@ -12,7 +12,7 @@ export type SiteImageKey = keyof typeof SITE_IMAGES;
 export const CATALOGUE_BADGES = {
   saso: '/assets/catalogue/badge-saso.png',
   warranty15: '/assets/catalogue/badge-warranty-15.png',
-  wras: '/assets/catalogue/badge-wras.png',
+  wras: '/assets/catalogue/badge-wras.webp',
   iso: '/assets/catalogue/badge-iso.png',
   saudiMade: '/assets/catalogue/badge-saudi-made.png',
 } as const;

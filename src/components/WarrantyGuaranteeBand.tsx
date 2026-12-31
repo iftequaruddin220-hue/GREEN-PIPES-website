@@ -134,7 +134,7 @@ export function WarrantyGuaranteeBand({ lang, onNavigate }: WarrantyGuaranteeBan
                   />
                   <SafeImage
                     src={CATALOGUE_BADGES.wras}
-                    alt={isAr ? 'اعتماد WRAS للمنتج' : 'WRAS Approved Product'}
+                    alt={isAr ? 'مادة معتمدة من WRAS' : 'WRAS Approved Material'}
                     containerClassName="w-[28%] max-w-[132px] h-[48px] sm:h-[68px] bg-white flex items-center justify-center shrink-0"
                     className="w-full h-full object-contain"
                   />
