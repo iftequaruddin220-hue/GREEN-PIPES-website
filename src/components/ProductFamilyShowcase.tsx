@@ -58,7 +58,7 @@ export function ProductFamilyShowcase({
             </p>
             <h2 className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-tight text-[#101814]">
               {isAr
-                ? 'خمس عائلات هندسية. منظومة أنابيب متكاملة.'
+                ? 'خمس مجموعات هندسية. نظام واحد متكامل.'
                 : 'Five Engineered Families. One Unified System.'}
             </h2>
           </Reveal>

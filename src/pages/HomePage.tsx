@@ -14,6 +14,7 @@ import { ChapterNav } from '../components/ChapterNav';
 import { DetailGallerySection } from '../components/DetailGallerySection';
 import { ProductFamilyShowcase } from '../components/ProductFamilyShowcase';
 import { Reveal } from '../components/Reveal';
+import { StandardsComplianceSection } from '../components/StandardsComplianceSection';
 import { TechnicalHotspotsSection } from '../components/TechnicalHotspotsSection';
 import { TestingSupervisionSection } from '../components/TestingSupervisionSection';
 import { WarrantyGuaranteeBand } from '../components/WarrantyGuaranteeBand';
@@ -246,6 +247,9 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
 
       {/* 3-STAGE COMPLIMENTARY SUPERVISION & PRESSURE TESTING */}
       <TestingSupervisionSection lang={lang} />
+
+      {/* GERMAN, SAUDI & INTERNATIONAL PPR STANDARDS (DIN / SASO ISO / DVS) */}
+      <StandardsComplianceSection lang={lang} onNavigate={onNavigate} />
 
       {/* 15-YEAR COMPREHENSIVE WARRANTY & OFFICIAL PDF CREDENTIALS SHOWCASE */}
       <WarrantyGuaranteeBand lang={lang} onNavigate={onNavigate} />
