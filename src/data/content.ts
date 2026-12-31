@@ -190,7 +190,7 @@ export const VERIFIED_METRICS: {
     label: { en: 'Industry Experience', ar: 'خبرة صناعية وتجارية' },
     detail: {
       en: 'Over three decades in piping systems, technical supply, and Saudi industrial excellence.',
-      ar: 'أكثر من ثلاثة عقود من الخبرة في أنظمة الأنابيب والتوريد الفني والصناعة الوطنية.',
+      ar: 'أكثر من ثلاثين عاما  من الخبرة في تصنيع وتوريد أنظمة الأنابيب',
     },
   },
   {
