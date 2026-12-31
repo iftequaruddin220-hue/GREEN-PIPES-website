@@ -15,7 +15,6 @@ import { ChapterNav } from '../components/ChapterNav';
 import { DetailGallerySection } from '../components/DetailGallerySection';
 import { ProductFamilyShowcase } from '../components/ProductFamilyShowcase';
 import { Reveal } from '../components/Reveal';
-import { SafeImage } from '../components/SafeImage';
 import { TechnicalHotspotsSection } from '../components/TechnicalHotspotsSection';
 import { TestingSupervisionSection } from '../components/TestingSupervisionSection';
 import { WarrantyGuaranteeBand } from '../components/WarrantyGuaranteeBand';
@@ -144,33 +143,22 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
         className="bg-[#101814] text-white py-20 lg:py-28 scroll-mt-[72px] dark-grid-bg border-t border-white/10"
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-            <Reveal className="lg:col-span-6 flex flex-col justify-between">
+          {/* Editorial Manifesto Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <Reveal className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-medium text-[#34D399] mb-4 font-tabular">
                   {isAr ? '01. الهندسة والتصنيع' : '01. The Engineering'}
                 </p>
-                <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.06] tracking-tight text-white">
+                <h2 className="text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.08] rtl:leading-[1.28] tracking-tight text-white [text-wrap:balance]">
                   {isAr
                     ? 'ننقل المياه بثقة، ونبني للمستقبل'
                     : 'Built to Move Water. Engineered to Last.'}
                 </h2>
-                <div className="mt-6 space-y-4 text-[15.5px] text-white/75 leading-[1.7] max-w-xl">
-                  <p>
-                    {isAr
-                      ? 'تأسست شركة الأنابيب الخضراء لتقود مسيرة رائدة في صناعة أنظمة الأنابيب والحلول الحرارية المتطورة، مستندةً إلى خبرة تتجاوز 30 عاماً، ومنشأة تصنيع متكاملة في الخرج تمتد على مساحة 20,000 متر مربع. نقدّم مجموعة متكاملة تضم 313 صنفاً معتمداً، وفق معايير الجودة العالمية، مدعومة بخدمات فحص متقدمة وضمان شامل لمدة 15 عاماً.'
-                      : 'Green Pipes Company was established to lead a pioneering journey in the manufacturing of advanced piping systems and thermal solutions, drawing on more than 30 years of experience and a fully integrated manufacturing facility in Al Kharj spanning 20,000 square meters. We offer a comprehensive range of 313 certified products manufactured in accordance with international quality standards, supported by advanced testing services and a comprehensive 15-year warranty.'}
-                  </p>
-                  <p>
-                    {isAr
-                      ? 'وبفضل التزامنا بالجودة والابتكار، حظينا بثقة عملائنا، وتمكّنا من تعزيز حضورنا محلياً وإقليمياً، والمساهمة في كبرى المشاريع الوطنية والحكومية والعالمية. وانسجاماً مع رؤية المملكة 2030، نواصل التزامنا بتطوير قطاع التصنيع المحلي، ودعم مشاريع البنية التحتية، وتطبيق أعلى معايير الشفافية والحوكمة المؤسسية، بما يمهّد الطريق نحو مستقبل صناعي مستدام.'
-                      : 'Through our commitment to quality and innovation, we have earned the trust of our customers, expanded our presence locally and regionally, and contributed to major national, government, and international projects. In alignment with Saudi Vision 2030, we remain committed to advancing the local manufacturing sector, supporting infrastructure development, and adhering to the highest standards of transparency and corporate governance, paving the way for a sustainable industrial future.'}
-                  </p>
-                </div>
               </div>
 
-              <div className="mt-10 pt-8 border-t border-white/12 flex flex-wrap items-center justify-between gap-6">
-                <div className="text-xs text-white/60 space-y-1">
+              <div className="mt-10 pt-6 border-t border-white/12 flex flex-wrap items-center justify-between gap-6">
+                <div className="text-xs text-white/60 space-y-1.5">
                   <p className="font-semibold text-white">
                     {t(COMPANY_INFO.headOffice.label, lang)}
                   </p>
@@ -179,7 +167,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
                 <a
                   href={buildHash({ page: 'manufacturing' })}
                   onClick={(e) => go(e, { page: 'manufacturing' })}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#34D399] hover:text-white transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#34D399]/40 text-sm font-semibold text-[#34D399] hover:bg-[#34D399] hover:text-[#0B110E] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>{isAr ? 'اكتشف المصنع' : 'Discover Manufacturing'}</span>
                   <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
@@ -187,85 +175,63 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-6 grid grid-cols-1 gap-5">
-              <div className="bg-white border border-white/15 overflow-hidden shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] flex flex-col justify-between group">
-                <div className="flex items-center justify-between text-[11.5px] font-medium text-[#435048] bg-[#F7F8F5] border-b border-[#101814]/8 px-6 py-3">
-                  <span>{isAr ? 'أنابيب PN-20 بطول 5.8 متر' : 'Pipes 5.8 m (PN-20)'}</span>
-                  <span className="font-mono font-tabular text-[#064E3B]">20–110MM</span>
-                </div>
-                <div className="p-6 sm:p-7">
-                  <SafeImage
-                    src="/assets/catalogue/pipes-pn20.jpg"
-                    alt={
-                      isAr
-                        ? 'أنابيب بولي بروبلين الخضراء ضغط 20 بار'
-                        : 'Green Pipes PN-20 green PPR pipes'
-                    }
-                    containerClassName="w-full h-[175px] sm:h-[205px] bg-white flex items-center justify-center overflow-hidden"
-                    className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-              </div>
-
-              <div className="bg-white border border-white/15 overflow-hidden shadow-[0_24px_60px_-28px_rgba(0,0,0,0.55)] flex flex-col justify-between group">
-                <div className="flex items-center justify-between text-[11.5px] font-medium text-[#435048] bg-[#F7F8F5] border-b border-[#101814]/8 px-6 py-3">
-                  <span>
-                    {isAr
-                      ? 'تجميعات شبكات التوزيع'
-                      : 'Distribution Header Assemblies'}
-                  </span>
-                  <span className="font-mono font-tabular text-[#064E3B]">
-                    {isAr ? 'PPR & UV' : 'PPR & UV'}
-                  </span>
-                </div>
-                <div className="p-6 sm:p-7">
-                  <SafeImage
-                    src="/assets/catalogue/manifolds-banner.jpg"
-                    alt={
-                      isAr
-                        ? 'تشكيلة بطاريات وشبكات التوزيع من الأنابيب الخضراء'
-                        : 'Green Pipes welded manifold header assemblies'
-                    }
-                    containerClassName="w-full h-[125px] sm:h-[150px] bg-white flex items-center justify-center overflow-hidden"
-                    className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-              </div>
+            <Reveal
+              delay={0.06}
+              className="lg:col-span-7 lg:pt-8 space-y-5 text-[16px] sm:text-[17px] text-white/78 leading-[1.82] rtl:leading-[1.9] max-w-[65ch]"
+            >
+              <p>
+                {isAr
+                  ? 'تأسست شركة الأنابيب الخضراء لتقود مسيرة رائدة في صناعة أنظمة الأنابيب والحلول الحرارية المتطورة، مستندةً إلى خبرة تتجاوز 30 عاماً، ومنشأة تصنيع متكاملة في الخرج تمتد على مساحة 20,000 متر مربع. نقدّم مجموعة متكاملة تضم 313 صنفاً معتمداً، وفق معايير الجودة العالمية، مدعومة بخدمات فحص متقدمة وضمان شامل لمدة 15 عاماً.'
+                  : 'Green Pipes Company was established to lead a pioneering journey in the manufacturing of advanced piping systems and thermal solutions, drawing on more than 30 years of experience and a fully integrated manufacturing facility in Al Kharj spanning 20,000 square meters. We offer a comprehensive range of 313 certified products manufactured in accordance with international quality standards, supported by advanced testing services and a comprehensive 15-year warranty.'}
+              </p>
+              <p>
+                {isAr
+                  ? 'وبفضل التزامنا بالجودة والابتكار، حظينا بثقة عملائنا، وتمكّنا من تعزيز حضورنا محلياً وإقليمياً، والمساهمة في كبرى المشاريع الوطنية والحكومية والعالمية. وانسجاماً مع رؤية المملكة 2030، نواصل التزامنا بتطوير قطاع التصنيع المحلي، ودعم مشاريع البنية التحتية، وتطبيق أعلى معايير الشفافية والحوكمة المؤسسية، بما يمهّد الطريق نحو مستقبل صناعي مستدام.'
+                  : 'Through our commitment to quality and innovation, we have earned the trust of our customers, expanded our presence locally and regionally, and contributed to major national, government, and international projects. In alignment with Saudi Vision 2030, we remain committed to advancing the local manufacturing sector, supporting infrastructure development, and adhering to the highest standards of transparency and corporate governance, paving the way for a sustainable industrial future.'}
+              </p>
             </Reveal>
           </div>
 
-          {/* Verified Key Facts Bar */}
-          <div className="mt-14 pt-10 border-t border-white/12 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Hairline-Ruled Key Facts Ledger */}
+          <div className="mt-16 lg:mt-20 border-y border-white/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x lg:divide-white/10 rtl:lg:divide-x-reverse">
             {VERIFIED_METRICS.map((metric) => (
-              <div key={metric.label.en}>
-                <div className="flex items-baseline gap-2">
-                  <span
-                    dir="ltr"
-                    className="text-2xl sm:text-4xl font-bold text-white font-tabular inline-block"
-                  >
-                    {metric.value}
-                  </span>
-                  {metric.unit && (
-                    <span className="text-xs font-medium text-[#34D399]">
-                      {t(metric.unit, lang)}
+              <div
+                key={metric.label.en}
+                className="py-7 sm:py-8 lg:px-7 first:lg:ps-0 last:lg:pe-0 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-baseline gap-2.5">
+                    <span
+                      dir="ltr"
+                      className="text-3xl sm:text-[2.75rem] font-bold tracking-tight text-white font-tabular leading-none inline-block"
+                    >
+                      {metric.value}
                     </span>
-                  )}
+                    {metric.unit && (
+                      <span className="text-xs sm:text-[13px] font-medium text-[#34D399]">
+                        {t(metric.unit, lang)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-white/95">
+                    {t(metric.label, lang)}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-xs sm:text-[13px] text-white/65">
-                  {t(metric.label, lang)}
+                <p className="mt-2 text-xs sm:text-[13px] text-white/55 leading-relaxed">
+                  {t(metric.detail, lang)}
                 </p>
               </div>
             ))}
           </div>
 
           {/* Verified Standards Strip */}
-          <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-4">
             {CERTIFICATIONS.map((cert) => (
               <a
                 key={cert.id}
                 href={buildHash({ page: 'quality' })}
                 onClick={(e) => go(e, { page: 'quality' })}
-                className="group py-2.5 text-start lg:text-center hover:text-[#34D399] transition-colors"
+                className="group py-2 text-start lg:text-center hover:text-[#34D399] transition-colors"
               >
                 <span className="block text-xs sm:text-[13px] font-bold tracking-wider text-white/90 group-hover:text-[#34D399] font-tabular">
                   {cert.code}
