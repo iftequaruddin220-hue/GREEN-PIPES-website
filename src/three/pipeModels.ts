@@ -22,6 +22,7 @@ export interface ExplodeEntry {
   staggerStart: number;
   staggerEnd: number;
   guideLine?: THREE.Line;
+  labelKey?: string;
 }
 
 export interface SharedMaterialRig {
@@ -79,6 +80,7 @@ export function createModelContainer(name: string): {
       stagger?: [number, number];
       guideMat?: THREE.LineDashedMaterial;
       guideStartOffset?: [number, number, number];
+      labelKey?: string;
     }
   ) => void;
 } {
@@ -114,6 +116,7 @@ export function createModelContainer(name: string): {
       stagger?: [number, number];
       guideMat?: THREE.LineDashedMaterial;
       guideStartOffset?: [number, number, number];
+      labelKey?: string;
     }
   ) => {
     const base: [number, number, number] = [
@@ -153,6 +156,7 @@ export function createModelContainer(name: string): {
       staggerStart,
       staggerEnd,
       guideLine,
+      labelKey: opts?.labelKey,
     });
   };
 
@@ -339,6 +343,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(leftStub, [-0.62, 0, 0], {
     stagger: [0.05, 0.8],
     guideMat: rig.guideLineMat,
+    labelKey: 'leftStub',
   });
 
   const rightStub = new THREE.Group();
@@ -389,6 +394,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(discGroup, [0, 0.36, 0], {
     stagger: [0.18, 0.82],
     guideMat: rig.guideAccentMat,
+    labelKey: 'disc',
   });
 
   // Matte White PTFE Packing Ring
@@ -426,6 +432,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [0, Math.PI * 0.75, 0],
     stagger: [0.08, 0.74],
     guideMat: rig.guideLineMat,
+    labelKey: 'bonnet',
   });
 
   // Gland Hex Nut
@@ -460,6 +467,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [0, Math.PI * 0.55, 0],
     stagger: [0.0, 0.62],
     guideMat: rig.guideLineMat,
+    labelKey: 'handwheel',
   });
 
   // Top Chrome Center Cap & Brass Fastening Screw
@@ -478,6 +486,7 @@ export function buildStopValveModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [0, -Math.PI, 0],
     stagger: [0.0, 0.52],
     guideMat: rig.guideAccentMat,
+    labelKey: 'cap',
   });
 
   return {
@@ -560,6 +569,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(ballExplodeWrap, [0, 0.22, 1.05], {
     stagger: [0.22, 0.9],
     guideMat: rig.guideAccentMat,
+    labelKey: 'ball',
   });
 
   // Symmetrical left/right union disassembly stacks
@@ -604,6 +614,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
       rotOffset: [dir * Math.PI * 0.75, 0, 0],
       stagger: [0.06, 0.7],
       guideMat: rig.guideLineMat,
+      labelKey: dir === 1 ? 'rightNut' : undefined,
     });
 
     // Green PPR Socket Weld Collar + Pipe Stub
@@ -622,6 +633,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
     c.registerExplode(collar, [dir * 1.48, 0, 0], {
       stagger: [0.0, 0.64],
       guideMat: rig.guideLineMat,
+      labelKey: dir === -1 ? 'leftCollar' : undefined,
     });
   });
 
@@ -643,6 +655,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(stemGroup, [0, 0.44, 0], {
     stagger: [0.15, 0.78],
     guideMat: rig.guideLineMat,
+    labelKey: 'stem',
   });
 
   // Ergonomic Blue Quarter-Turn Paddle Lever
@@ -662,6 +675,7 @@ export function buildBallValveModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(leverExplode, [0, 0.78, 0], {
     stagger: [0.04, 0.66],
     guideMat: rig.guideLineMat,
+    labelKey: 'lever',
   });
 
   // Chrome Locking Bolt
@@ -754,6 +768,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(leftAssembly, [-0.82, 0, 0], {
     stagger: [0.05, 0.78],
     guideMat: rig.guideLineMat,
+    labelKey: 'leftStub',
   });
 
   // +X: Internal EPDM Gasket -> Hex Brass Shoulder -> 20-Tooth Brass Male Adapter
@@ -806,6 +821,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [Math.PI * 1.1, 0, 0],
     stagger: [0.0, 0.62],
     guideMat: rig.guideAccentMat,
+    labelKey: 'brassMale',
   });
 
   // +Y: Female Brass Threaded Crown + PTFE Seal Ring
@@ -819,6 +835,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(topPtfe, [0, 0.52, 0], {
     stagger: [0.22, 0.86],
     guideMat: rig.guideLineMat,
+    labelKey: 'topPtfe',
   });
 
   const femaleCrown = new THREE.Group();
@@ -837,6 +854,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [0, -Math.PI * 0.8, 0],
     stagger: [0.04, 0.68],
     guideMat: rig.guideAccentMat,
+    labelKey: 'crown',
   });
 
   // +Z: Domed End Cap / Red Test Plug on Front Branch
@@ -852,6 +870,7 @@ export function buildTeeAdapterModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [0, 0, Math.PI * 0.8],
     stagger: [0.0, 0.66],
     guideMat: rig.guideLineMat,
+    labelKey: 'endPlug',
   });
 
   return {
@@ -914,6 +933,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [-Math.PI * 0.6, 0, 0],
     stagger: [0.0, 0.72],
     guideMat: rig.guideAccentMat,
+    labelKey: 'inlet',
   });
 
   // +X: Domed Weld End Cap
@@ -928,6 +948,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(capGroup, [0.76, 0, 0], {
     stagger: [0.05, 0.74],
     guideMat: rig.guideLineMat,
+    labelKey: 'endCap',
   });
 
   // 5 Symmetrical Branch Tees + Risers + Brass Unions + Mini Stop Valve Handwheels
@@ -988,6 +1009,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
       rotOffset: [0, -Math.PI * 0.5, 0],
       stagger: [0.0, 0.62 + idx * 0.04],
       guideMat: rig.guideLineMat,
+      labelKey: idx === 2 ? 'midWheel' : undefined,
     });
 
     // Forward-pointing brass outlet nipple
@@ -1000,6 +1022,7 @@ export function buildHeaderModel(rig: SharedMaterialRig): BuiltModel {
     c.registerExplode(nozzle, [0, 0, 0.58], {
       stagger: [0.1, 0.85],
       guideMat: rig.guideAccentMat,
+      labelKey: idx === 2 ? 'midNozzle' : undefined,
     });
   });
 

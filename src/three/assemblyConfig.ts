@@ -76,10 +76,10 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 11,
     hasValveAction: true,
     presets: {
-      hero: { position: [5.65, 3.55, 6.95], target: [-0.14, 0.54, -0.06] },
-      valve: { position: [2.85, 3.15, 5.45], target: [-0.45, 1.15, 0.35] },
-      detail: { position: [4.35, 1.95, 4.35], target: [1.65, 0.58, 0.45] },
-      top: { position: [-0.12, 7.6, 2.2], target: [-0.15, 0.38, -0.08] },
+      hero: { position: [5.95, 3.85, 7.55], target: [-0.05, 0.88, 0.02] },
+      valve: { position: [2.85, 3.05, 5.85], target: [0.05, 1.18, 0.48] },
+      detail: { position: [5.35, 2.55, 5.55], target: [1.55, 0.88, 0.08] },
+      top: { position: [0.05, 8.6, 2.55], target: [0.05, 0.48, 0.0] },
     },
   },
   {
@@ -92,10 +92,10 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 10,
     hasValveAction: true,
     presets: {
-      hero: { position: [6.2, 4.05, 7.25], target: [-0.08, 1.48, 0.0] },
-      valve: { position: [2.95, 3.85, 4.65], target: [0.0, 1.9, 0.0] },
-      detail: { position: [4.25, 2.15, 4.85], target: [0.0, 1.25, 0.0] },
-      top: { position: [0.0, 6.8, 2.0], target: [0.0, 1.05, 0.0] },
+      hero: { position: [6.4, 4.2, 8.15], target: [0.0, 1.72, 0.0] },
+      valve: { position: [3.25, 3.65, 5.45], target: [0.0, 2.05, 0.0] },
+      detail: { position: [4.65, 2.35, 5.35], target: [0.0, 1.38, 0.0] },
+      top: { position: [0.0, 7.6, 2.35], target: [0.0, 1.25, 0.0] },
     },
   },
   {
@@ -108,10 +108,10 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 12,
     hasValveAction: true,
     presets: {
-      hero: { position: [5.85, 3.45, 6.65], target: [-0.1, 1.08, 0.0] },
-      valve: { position: [2.95, 2.95, 4.45], target: [0.0, 1.2, 0.0] },
-      detail: { position: [4.45, 1.95, 5.15], target: [0.15, 0.85, 0.0] },
-      top: { position: [0.0, 6.9, 2.0], target: [0.0, 0.72, 0.0] },
+      hero: { position: [5.95, 3.65, 7.45], target: [0.0, 1.18, 0.08] },
+      valve: { position: [2.85, 3.0, 4.85], target: [0.0, 1.32, 0.25] },
+      detail: { position: [4.65, 2.1, 5.65], target: [0.18, 0.88, 0.15] },
+      top: { position: [0.0, 7.8, 2.25], target: [0.0, 0.78, 0.08] },
     },
   },
   {
@@ -124,10 +124,10 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 9,
     hasValveAction: false,
     presets: {
-      hero: { position: [5.5, 3.35, 6.15], target: [-0.08, 1.02, 0.0] },
-      valve: { position: [2.75, 2.95, 4.45], target: [0.0, 1.25, 0.0] },
-      detail: { position: [4.45, 2.05, 4.45], target: [0.85, 0.82, 0.0] },
-      top: { position: [0.0, 6.6, 1.95], target: [0.0, 0.65, 0.0] },
+      hero: { position: [5.85, 3.55, 7.15], target: [0.05, 1.12, 0.1] },
+      valve: { position: [2.95, 3.15, 5.15], target: [0.0, 1.42, 0.08] },
+      detail: { position: [4.75, 2.15, 4.95], target: [1.22, 0.86, 0.05] },
+      top: { position: [0.0, 7.4, 2.25], target: [0.05, 0.72, 0.1] },
     },
   },
   {
@@ -140,10 +140,10 @@ export const MODEL_OPTIONS: ModelOption[] = [
     partCount: 14,
     hasValveAction: true,
     presets: {
-      hero: { position: [6.15, 3.55, 7.05], target: [-0.14, 0.82, 0.0] },
-      valve: { position: [3.2, 2.55, 4.55], target: [0.15, 1.15, 0.0] },
-      detail: { position: [-3.4, 1.9, 3.95], target: [-1.85, 0.72, 0.0] },
-      top: { position: [-0.1, 8.2, 2.45], target: [-0.1, 0.45, 0.0] },
+      hero: { position: [6.45, 3.85, 8.25], target: [0.0, 1.12, 0.08] },
+      valve: { position: [3.35, 2.85, 5.15], target: [0.0, 1.32, 0.12] },
+      detail: { position: [-4.15, 2.1, 4.65], target: [-2.1, 0.88, 0.1] },
+      top: { position: [0.0, 9.2, 2.75], target: [0.0, 0.55, 0.08] },
     },
   },
 ];

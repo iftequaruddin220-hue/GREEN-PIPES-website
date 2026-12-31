@@ -39,6 +39,8 @@ export interface PipeAssemblyHandle {
   setValveOpen: (open: boolean) => void;
   setCutaway: (active: boolean) => void;
   setFlowEnabled: (enabled: boolean) => void;
+  getExplodeAmount: () => number;
+  getLabelAnchors: (out: Map<string, THREE.Vector3>) => void;
   update: (delta: number) => boolean;
   dispose: () => void;
 }
@@ -147,6 +149,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(couplerGroup, [0, 0.72, 0], {
     stagger: [0.06, 0.8],
     guideMat: rig.guideLineMat,
+    labelKey: 'coupler',
   });
 
   // Equal Tee Bridge
@@ -288,6 +291,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [0, -Math.PI * 0.45, 0],
     stagger: [0.0, 0.6],
     guideMat: rig.guideLineMat,
+    labelKey: 'handwheel',
   });
 
   // Connecting spool cleanly spanning between svR (-0.02) and ball valve body (0.50)
@@ -337,6 +341,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(bvBallWrap, [0, 0.0, 0.92], {
     stagger: [0.22, 0.9],
     guideMat: rig.guideAccentMat,
+    labelKey: 'ball',
   });
 
   // Twin Union Nuts + PTFE seals (clean axial X disassembly)
@@ -442,6 +447,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
     rotOffset: [Math.PI * 0.65, 0, 0],
     stagger: [0.06, 0.78],
     guideMat: rig.guideAccentMat,
+    labelKey: 'adapter',
   });
 
   // Back UV pipe run anchored firmly on both rear saddle clamps
@@ -495,6 +501,7 @@ function buildManifoldModel(rig: SharedMaterialRig): BuiltModel {
   c.registerExplode(elbowGroup, [0.72, 0, 0], {
     stagger: [0.1, 0.84],
     guideMat: rig.guideLineMat,
+    labelKey: 'elbow',
   });
 
   return {
@@ -952,6 +959,21 @@ export function createPipeAssembly(
     textures.dispose();
   };
 
+  const getExplodeAmount = () => explodeCurrent;
+
+  const getLabelAnchors = (out: Map<string, THREE.Vector3>) => {
+    out.clear();
+    activeModel.group.updateWorldMatrix(true, false);
+    for (let i = 0; i < activeModel.explodeEntries.length; i++) {
+      const entry = activeModel.explodeEntries[i];
+      if (!entry.labelKey) continue;
+      const vec = new THREE.Vector3();
+      entry.object.updateWorldMatrix(true, false);
+      entry.object.getWorldPosition(vec);
+      out.set(entry.labelKey, vec);
+    }
+  };
+
   return {
     group: root,
     setModel,
@@ -961,6 +983,8 @@ export function createPipeAssembly(
     setValveOpen,
     setCutaway,
     setFlowEnabled,
+    getExplodeAmount,
+    getLabelAnchors,
     update,
     dispose,
   };

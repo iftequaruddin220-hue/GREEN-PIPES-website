@@ -109,61 +109,55 @@ export function WarrantyGuaranteeBand({ lang, onNavigate }: WarrantyGuaranteeBan
                 />
               </div>
 
-              {/* Right: SASO + Iconic 15-YEAR Lockup + WRAS / ISO / Saudi Made + Origin Statements */}
+              {/* Right: Official Badges Lockup (SASO · 15-YEAR · WRAS, ISO · Saudi Made) */}
               <div
                 dir="ltr"
-                className="lg:col-span-6 px-6 sm:px-10 lg:px-14 pb-10 pt-2 lg:py-12 flex flex-col items-center justify-center gap-8 border-t lg:border-t-0 lg:border-s border-[#101814]/8"
+                className="lg:col-span-6 px-6 sm:px-10 lg:px-14 pb-10 pt-2 lg:py-12 flex flex-col items-center justify-center gap-7 border-t lg:border-t-0 lg:border-s border-[#101814]/8"
               >
-                {/* Top Row: SASO Quality Mark & 15-Year Comprehensive Warranty */}
-                <div className="w-full max-w-[520px] grid grid-cols-12 gap-5 sm:gap-8 items-center justify-items-center">
-                  <div className="col-span-5 flex items-center justify-center">
-                    <SafeImage
-                      src={CATALOGUE_BADGES.saso}
-                      alt="SASO Quality Mark"
-                      containerClassName="w-full max-w-[165px] h-[190px] sm:h-[225px] bg-white flex items-center justify-center"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="col-span-7 flex items-center justify-center">
-                    <SafeImage
-                      src={CATALOGUE_BADGES.warranty15}
-                      alt={
-                        isAr
-                          ? 'ضمان شامل لمدة 15 عاماً من الأنابيب الخضراء'
-                          : '15-Year Comprehensive Warranty Mark — Green Pipes'
-                      }
-                      containerClassName="w-full max-w-[260px] h-[190px] sm:h-[225px] bg-white flex items-center justify-center"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
+                {/* Top Row: SASO · 15-YEAR · WRAS */}
+                <div className="w-full max-w-[540px] flex items-center justify-center gap-3 sm:gap-8">
+                  <SafeImage
+                    src={CATALOGUE_BADGES.saso}
+                    alt={isAr ? 'علامة الجودة السعودية SASO' : 'SASO Quality Mark'}
+                    containerClassName="w-[22%] max-w-[92px] h-[112px] sm:h-[168px] bg-white flex items-center justify-center shrink-0"
+                    className="w-full h-full object-contain"
+                  />
+                  <SafeImage
+                    src={CATALOGUE_BADGES.warranty15}
+                    alt={
+                      isAr
+                        ? 'ضمان شامل لمدة 15 عاماً من الأنابيب الخضراء'
+                        : '15-Year Comprehensive Warranty Mark — Green Pipes'
+                    }
+                    containerClassName="w-[42%] max-w-[190px] h-[120px] sm:h-[188px] bg-white flex items-center justify-center shrink-0"
+                    className="w-full h-full object-contain"
+                  />
+                  <SafeImage
+                    src={CATALOGUE_BADGES.wras}
+                    alt={isAr ? 'اعتماد WRAS للمنتج' : 'WRAS Approved Product'}
+                    containerClassName="w-[28%] max-w-[132px] h-[48px] sm:h-[68px] bg-white flex items-center justify-center shrink-0"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
 
-                {/* Middle Row: WRAS · ISO 9001/14001/45001 · Saudi Made */}
-                <div className="w-full max-w-[540px] grid grid-cols-3 gap-4 sm:gap-6 items-center pt-5 border-t border-[#101814]/8">
-                  <div className="flex items-center justify-center">
-                    <SafeImage
-                      src={CATALOGUE_BADGES.wras}
-                      alt="WRAS Approved Product"
-                      containerClassName="w-full h-14 sm:h-16 bg-white flex items-center justify-center"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="flex items-center justify-center">
-                    <SafeImage
-                      src={CATALOGUE_BADGES.iso}
-                      alt="ISO 9001, 14001, 45001 Certified"
-                      containerClassName="w-full h-14 sm:h-16 bg-white flex items-center justify-center"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="flex items-center justify-center">
-                    <SafeImage
-                      src={CATALOGUE_BADGES.saudiMade}
-                      alt="Saudi Made"
-                      containerClassName="w-full h-14 sm:h-16 bg-white flex items-center justify-center"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
+                {/* Middle Row: ISO 9001/14001/45001 · Saudi Made */}
+                <div className="w-full max-w-[460px] flex items-center justify-center gap-4 sm:gap-10 pt-5 border-t border-[#101814]/8">
+                  <SafeImage
+                    src={CATALOGUE_BADGES.iso}
+                    alt={
+                      isAr
+                        ? 'شهادات ISO 9001 و ISO 14001 و ISO 45001'
+                        : 'ISO 9001, 14001, 45001 Certifications'
+                    }
+                    containerClassName="w-[46%] max-w-[178px] h-[60px] sm:h-[82px] bg-white flex items-center justify-center"
+                    className="w-full h-full object-contain"
+                  />
+                  <SafeImage
+                    src={CATALOGUE_BADGES.saudiMade}
+                    alt={isAr ? 'صناعة سعودية — برنامج صُنع في السعودية' : 'Saudi Made Mark'}
+                    containerClassName="w-[44%] max-w-[170px] h-[44px] sm:h-[60px] bg-white flex items-center justify-center"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
 
                 {/* Bottom Statements: Saudi Made · German Technology + Government Projects Approved */}

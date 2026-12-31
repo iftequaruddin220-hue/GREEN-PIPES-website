@@ -1,9 +1,8 @@
 import { Award } from 'lucide-react';
-import { CATALOGUE_BADGES } from '../data/assets';
+import { OFFICIAL_CERTIFICATES } from '../data/assets';
 import { CATALOGUE_CREDENTIALS } from '../data/productCatalogue';
 import { Language } from '../types/site';
 import { Reveal } from './Reveal';
-import { SafeImage } from './SafeImage';
 
 interface CatalogueCredentialsStripProps {
   lang: Language;
@@ -11,14 +10,6 @@ interface CatalogueCredentialsStripProps {
 
 export function CatalogueCredentialsStrip({ lang }: CatalogueCredentialsStripProps) {
   const isAr = lang === 'ar';
-
-  const officialMarks = [
-    { src: CATALOGUE_BADGES.saso, alt: 'SASO Quality Mark' },
-    { src: CATALOGUE_BADGES.warranty15, alt: '15-Year Comprehensive Warranty' },
-    { src: CATALOGUE_BADGES.wras, alt: 'WRAS Approved Product' },
-    { src: CATALOGUE_BADGES.iso, alt: 'ISO 9001 / 14001 / 45001' },
-    { src: CATALOGUE_BADGES.saudiMade, alt: 'Saudi Made' },
-  ];
 
   return (
     <section className="bg-[#F7F8F5] border-t border-[#101814]/10 py-14 lg:py-20">
@@ -37,20 +28,29 @@ export function CatalogueCredentialsStrip({ lang }: CatalogueCredentialsStripPro
           </div>
           <p className="text-xs text-[#5D6A62] max-w-sm">
             {isAr
-              ? 'اعتمادات الجودة والسلامة والصناعة الوطنية الداعمة للمشاريع السكنية والتجارية والحكومية.'
-              : 'Recognized quality, safety, and origin certifications supporting residential, commercial, and government projects.'}
+              ? 'الشهادات الرسمية الموثقة لأنظمة الإدارة والمطابقة والترميز الداعمة لمشاريع المياه والبنية التحتية.'
+              : 'Official Bureau Veritas ISO, FM Approvals, NWC, and GS1 certificates supporting residential, commercial, and infrastructure projects.'}
           </p>
         </Reveal>
 
-        <Reveal className="mb-10 bg-white border border-[#101814]/10 px-6 py-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
-          {officialMarks.map((mark) => (
-            <SafeImage
-              key={mark.alt}
-              src={mark.src}
-              alt={mark.alt}
-              containerClassName="w-full h-18 sm:h-22 bg-transparent flex items-center justify-center p-1"
-              className="w-full h-full object-contain mix-blend-multiply"
-            />
+        <Reveal className="mb-10 bg-white border border-[#101814]/10 p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-stretch">
+          {OFFICIAL_CERTIFICATES.map((cert) => (
+            <a
+              key={cert.id}
+              href="#/quality"
+              aria-label={cert.alt[lang]}
+              className="group bg-[#F7F8F5] border border-[#101814]/10 hover:border-[#064E3B] p-2 flex items-center justify-center aspect-[3/4] transition-colors"
+            >
+              <img
+                src={cert.srcSet.split(',')[0].trim().split(' ')[0]}
+                alt={cert.alt[lang]}
+                width={cert.width}
+                height={cert.height}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+            </a>
           ))}
         </Reveal>
 

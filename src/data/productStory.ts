@@ -76,7 +76,7 @@ export const STORY_PRODUCT_FAMILIES: StoryProductFamily[] = [
     relatedSystemSlug: 'pprc',
     highlights: [
       { en: '5.8 m PN-20 pipes (20–110MM)', ar: 'أنابيب ضغط 20 بار بطول 5.8 متر (20–110 ملم)' },
-      { en: 'SASO Quality Mark listed range', ar: 'ضمن النطاق المعتمد بعلامة الجودة SASO' },
+      { en: 'ISO 9001:2015 certified manufacturing', ar: 'تصنيع معتمد وفق ISO 9001:2015' },
       { en: 'Couplers, reducers, elbows, tees & crossovers', ar: 'جلب، نقاصات، أكواع، قسامات وأكواع جمل' },
     ],
   },
@@ -310,8 +310,8 @@ export const STAGE_HOTSPOTS: StageHotspot[] = [
     skuCode: '10300-B',
     label: { en: 'UV Pipe 5.8 m', ar: 'أنبوب أسود مقاوم للأشعة 5.8 متر' },
     callout: {
-      en: 'UV-stabilized black pipe stamped with SASO & ISO quality markings.',
-      ar: 'أنبوب أسود مقاوم للأشعة مطبوع عليه علامات الجودة السعودية وISO.',
+      en: 'UV-stabilized black pipe produced under ISO 9001, 14001 & 45001 quality systems.',
+      ar: 'أنبوب أسود مقاوم للأشعة مصنّع ضمن أنظمة الجودة والبيئة والسلامة ISO 9001 و14001 و45001.',
     },
     placement: 'top',
   },

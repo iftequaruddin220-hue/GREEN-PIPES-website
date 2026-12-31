@@ -79,57 +79,57 @@ export const CATALOGUE_CATEGORIES: CatalogueCategoryMeta[] = [
 
 export const CATALOGUE_CREDENTIALS: CatalogueCredentialItem[] = [
   {
-    id: 'saudi-made',
-    code: 'SAUDI MADE',
-    label: { en: 'Saudi Made', ar: 'صناعة سعودية' },
-    description: {
-      en: 'Manufactured in the Kingdom of Saudi Arabia.',
-      ar: 'مصنّعة في المملكة العربية السعودية.',
-    },
-  },
-  {
-    id: 'saso',
-    code: 'SASO',
-    label: { en: 'SASO Quality Mark', ar: 'علامة الجودة السعودية SASO' },
-    description: {
-      en: 'Saudi Standards, Metrology and Quality Organization.',
-      ar: 'الهيئة السعودية للمواصفات والمقاييس والجودة.',
-    },
-  },
-  {
-    id: 'wras',
-    code: 'WRAS',
-    label: { en: 'WRAS Approved Product', ar: 'منتج معتمد WRAS' },
-    description: {
-      en: 'Water Regulations Advisory Scheme approved product.',
-      ar: 'منتج معتمد من هيئة WRAS لمطابقة معايير أنظمة المياه.',
-    },
-  },
-  {
     id: 'iso-9001',
-    code: 'ISO 9001',
-    label: { en: 'ISO 9001', ar: 'ISO 9001' },
+    code: 'ISO 9001:2015',
+    label: { en: 'Quality Management', ar: 'نظام إدارة الجودة' },
     description: {
-      en: 'Quality management system.',
-      ar: 'نظام إدارة الجودة.',
+      en: 'Bureau Veritas certified (SA004627).',
+      ar: 'معتمد من Bureau Veritas (SA004627).',
     },
   },
   {
     id: 'iso-14001',
-    code: 'ISO 14001',
-    label: { en: 'ISO 14001', ar: 'ISO 14001' },
+    code: 'ISO 14001:2015',
+    label: { en: 'Environmental Management', ar: 'نظام الإدارة البيئية' },
     description: {
-      en: 'Environmental management system.',
-      ar: 'نظام الإدارة البيئية.',
+      en: 'Bureau Veritas certified (SA004673).',
+      ar: 'معتمد من Bureau Veritas (SA004673).',
     },
   },
   {
     id: 'iso-45001',
-    code: 'ISO 45001',
-    label: { en: 'ISO 45001', ar: 'ISO 45001' },
+    code: 'ISO 45001:2018',
+    label: { en: 'Health & Safety', ar: 'الصحة والسلامة المهنية' },
     description: {
-      en: 'Occupational health and safety management.',
-      ar: 'نظام إدارة الصحة والسلامة المهنية.',
+      en: 'Bureau Veritas certified (SA004626).',
+      ar: 'معتمد من Bureau Veritas (SA004626).',
+    },
+  },
+  {
+    id: 'fm-approvals',
+    code: 'FM 1613',
+    label: { en: 'FM Approvals', ar: 'اعتماد FM Approvals' },
+    description: {
+      en: 'Underground fire protection PE pipe (3059014).',
+      ar: 'أنابيب ووصلات PE للإطفاء المدفونة (3059014).',
+    },
+  },
+  {
+    id: 'nwc-approval',
+    code: 'NWC',
+    label: { en: 'NWC Material Approval', ar: 'اعتماد شركة المياه الوطنية' },
+    description: {
+      en: 'HDPE pipe & fittings 32–630 mm (2026-22341-02).',
+      ar: 'أنابيب ووصلات HDPE بمقاس 32–630 ملم (2026-22341-02).',
+    },
+  },
+  {
+    id: 'gs1-saudi',
+    code: 'GS1',
+    label: { en: 'GS1 Saudi Arabia', ar: 'مركز الترقيم السعودي GS1' },
+    description: {
+      en: 'Company Prefix 628704318 · Member 2474.',
+      ar: 'بادئة الشركة 628704318 · عضوية 2474.',
     },
   },
   {

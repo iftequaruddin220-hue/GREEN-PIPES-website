@@ -275,7 +275,7 @@ export function createPipeTextures(renderer: THREE.WebGLRenderer): ProceduralTex
     'rgba(0, 0, 0, 0.024)',
     'rgba(236, 255, 242, 0.88)',
     'rgba(4, 34, 19, 0.48)',
-    'GREEN PIPES · PN-20 · SASO · KSA',
+    'GREEN PIPES · PN-20 · ISO 9001 · KSA',
     maxAnisotropy
   );
 
@@ -285,7 +285,7 @@ export function createPipeTextures(renderer: THREE.WebGLRenderer): ProceduralTex
     'rgba(0, 0, 0, 0.032)',
     'rgba(234, 244, 240, 0.78)',
     'rgba(148, 163, 158, 0.30)',
-    'GREEN PIPES · UV-RESISTANT · SASO',
+    'GREEN PIPES · UV-RESISTANT · ISO 9001',
     maxAnisotropy
   );
 

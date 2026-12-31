@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { ChevronDown, ChevronUp, Crosshair, Droplets, RotateCcw, Scissors } from 'lucide-react';
+import { ChevronDown, ChevronUp, Crosshair, Droplets, RotateCcw, Scissors, Tag } from 'lucide-react';
 import { Language } from '../types/site';
 import {
   AssemblyFinish,
@@ -14,6 +14,12 @@ import {
   getModelCameraPreset,
   getModelOption,
 } from '../three/assemblyConfig';
+import {
+  CalloutAccent,
+  MODEL_EXPLODE_CALLOUTS,
+  computeCalloutOpacity,
+  projectNdcToOverlayPx,
+} from '../three/explodeLabels';
 import { createPipeAssembly, PipeAssemblyHandle } from '../three/pipeAssembly';
 import { ModelSelectorWheel } from './ModelSelectorWheel';
 
@@ -23,6 +29,28 @@ interface LivePipeHero3DProps {
 
 const _targetPos = new THREE.Vector3();
 const _targetLook = new THREE.Vector3();
+const _projVec = new THREE.Vector3();
+
+const ACCENT_STYLES: Record<CalloutAccent, { stroke: string; dot: string; border: string; text: string }> = {
+  emerald: {
+    stroke: 'rgba(52, 211, 153, 0.72)',
+    dot: '#34D399',
+    border: 'border-[#34D399]/50',
+    text: 'text-[#6EE7B7]',
+  },
+  amber: {
+    stroke: 'rgba(229, 185, 92, 0.78)',
+    dot: '#E5B95C',
+    border: 'border-[#E5B95C]/55',
+    text: 'text-[#F3D283]',
+  },
+  cyan: {
+    stroke: 'rgba(34, 211, 238, 0.75)',
+    dot: '#22D3EE',
+    border: 'border-[#22D3EE]/50',
+    text: 'text-[#67E8F9]',
+  },
+};
 
 const PRESET_ORDER: CameraPresetKey[] = ['hero', 'valve', 'detail', 'top'];
 const EXPLODE_STEPS = [0, 0.5, 1];
@@ -31,11 +59,19 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
   const isAr = lang === 'ar';
   const mountRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const overlayLayerRef = useRef<HTMLDivElement | null>(null);
+  const labelChipRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const labelLineRefs = useRef<Map<string, SVGLineElement>>(new Map());
+  const labelDotRefs = useRef<Map<string, SVGCircleElement>>(new Map());
+  const activeModelRef = useRef<ModelId>('manifold');
+  const showLabelsRef = useRef<boolean>(true);
+  const anchorMapRef = useRef<Map<string, THREE.Vector3>>(new Map());
 
   const [activeModel, setActiveModel] = useState<ModelId>('manifold');
   const [finish, setFinish] = useState<AssemblyFinish>('mixed');
   const [explode, setExplode] = useState<number>(0);
   const [showGuides, setShowGuides] = useState<boolean>(true);
+  const [showLabels, setShowLabels] = useState<boolean>(true);
   const [valveOpen, setValveOpen] = useState<boolean>(true);
   const [cutaway, setCutaway] = useState<boolean>(false);
   const [flowEnabled, setFlowEnabled] = useState<boolean>(true);
@@ -52,6 +88,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     setCutaway: (active: boolean) => void;
     setFlowEnabled: (enabled: boolean) => void;
     goToPreset: (modelId: ModelId, preset: CameraPresetKey) => void;
+    refreshLabels: () => void;
   } | null>(null);
 
   // Sync dynamic localized canvas aria-label with selected model and language
@@ -67,6 +104,16 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
         : `Interactive 3D Green Pipes ${option.fullLabelEn} (${option.skuCode})`
     );
   }, [activeModel, isAr]);
+
+  useEffect(() => {
+    activeModelRef.current = activeModel;
+    sceneApiRef.current?.refreshLabels();
+  }, [activeModel]);
+
+  useEffect(() => {
+    showLabelsRef.current = showLabels;
+    sceneApiRef.current?.refreshLabels();
+  }, [showLabels]);
 
   // Keyboard shortcut H to toggle Cinema Mode (collapse/expand wheel + dock)
   useEffect(() => {
@@ -304,6 +351,79 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
         const controlsMoving = controls.update();
         renderer.render(scene, camera);
 
+        // Project 3D callout anchors directly onto overlay DOM refs (zero React re-renders per frame)
+        const overlayEl = overlayLayerRef.current;
+        if (overlayEl) {
+          const opacity = computeCalloutOpacity(assembly.getExplodeAmount(), showLabelsRef.current);
+          overlayEl.style.opacity = opacity.toFixed(3);
+          overlayEl.setAttribute('data-labels-visible', opacity > 0.05 ? 'true' : 'false');
+          if (opacity > 0.01) {
+            const w = overlayEl.clientWidth || width;
+            const h = overlayEl.clientHeight || height;
+            const isNarrow = w < 640;
+            const specs = MODEL_EXPLODE_CALLOUTS[activeModelRef.current];
+            assembly.getLabelAnchors(anchorMapRef.current);
+            for (let i = 0; i < specs.length; i++) {
+              const spec = specs[i];
+              const chip = labelChipRefs.current.get(spec.id);
+              const line = labelLineRefs.current.get(spec.id);
+              const dot = labelDotRefs.current.get(spec.id);
+              const worldPos = anchorMapRef.current.get(spec.labelKey);
+              if (!worldPos || (isNarrow && !spec.showOnMobile)) {
+                if (chip) chip.style.visibility = 'hidden';
+                if (line) line.style.visibility = 'hidden';
+                if (dot) dot.style.visibility = 'hidden';
+                continue;
+              }
+              _projVec.copy(worldPos).project(camera);
+              const pt = projectNdcToOverlayPx(
+                _projVec.x,
+                _projVec.y,
+                _projVec.z,
+                w,
+                h,
+                isNarrow ? 22 : 96,
+                isNarrow ? 28 : 40,
+                isNarrow ? 24 : 74
+              );
+              if (!pt.visible) {
+                if (chip) chip.style.visibility = 'hidden';
+                if (line) line.style.visibility = 'hidden';
+                if (dot) dot.style.visibility = 'hidden';
+                continue;
+              }
+              const scale = isNarrow ? 0.68 : 1;
+              const chipX = Math.max(
+                isNarrow ? 12 : 96,
+                Math.min(w - (isNarrow ? 12 : 96), pt.x + spec.dx * scale)
+              );
+              const chipY = Math.max(
+                isNarrow ? 20 : 32,
+                Math.min(h - (isNarrow ? 20 : 72), pt.y + spec.dy * scale)
+              );
+              if (dot) {
+                dot.style.visibility = 'visible';
+                dot.setAttribute('cx', pt.x.toFixed(1));
+                dot.setAttribute('cy', pt.y.toFixed(1));
+              }
+              if (line) {
+                line.style.visibility = 'visible';
+                line.setAttribute('x1', pt.x.toFixed(1));
+                line.setAttribute('y1', pt.y.toFixed(1));
+                line.setAttribute('x2', chipX.toFixed(1));
+                line.setAttribute('y2', chipY.toFixed(1));
+              }
+              if (chip) {
+                chip.style.visibility = 'visible';
+                const translateX =
+                  spec.dx < 0 ? 'calc(-100% + 4px)' : spec.dx > 0 ? '-4px' : '-50%';
+                const translateY = spec.dy < 0 ? '-100%' : '0%';
+                chip.style.transform = `translate3d(${chipX.toFixed(1)}px, ${chipY.toFixed(1)}px, 0) translate(${translateX}, ${translateY})`;
+              }
+            }
+          }
+        }
+
         const done = () => {
           renderBusy = false;
           if (disposed) return;
@@ -365,6 +485,9 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
         } else {
           transitionActive = true;
         }
+        requestRender();
+      },
+      refreshLabels: () => {
         requestRender();
       },
     };
@@ -430,6 +553,10 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     sceneApiRef.current?.setShowGuides(next);
   };
 
+  const handleLabelsToggle = () => {
+    setShowLabels((prev) => !prev);
+  };
+
   const handleValveToggle = () => {
     const next = !valveOpen;
     setValveOpen(next);
@@ -457,6 +584,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
     setFinish('mixed');
     setExplode(0);
     setShowGuides(true);
+    setShowLabels(true);
     setValveOpen(true);
     setCutaway(false);
     setFlowEnabled(true);
@@ -485,6 +613,7 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
       data-active-model={activeModel}
       data-explode={Math.round(explode * 100)}
       data-guides={showGuides ? 'on' : 'off'}
+      data-labels={showLabels ? 'on' : 'off'}
       data-valve-open={valveOpen ? 'open' : 'closed'}
       data-cutaway={cutaway ? 'on' : 'off'}
       data-flow={flowEnabled ? 'on' : 'off'}
@@ -502,6 +631,74 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
             {isAr
               ? 'تعذّر تشغيل العرض ثلاثي الأبعاد على هذا المتصفح.'
               : 'Interactive 3D view is unavailable in this browser environment.'}
+          </div>
+        )}
+
+        {/* Live-projected bilingual 3D explode callout overlay (hidden at rest, zero React re-renders/frame) */}
+        {!webglError && (
+          <div
+            ref={overlayLayerRef}
+            data-testid="explode-labels-overlay"
+            data-labels-visible="false"
+            className="pointer-events-none absolute inset-0 overflow-hidden z-10 transition-opacity duration-200"
+            style={{ opacity: 0 }}
+            aria-hidden={explode <= 0.25 || !showLabels}
+          >
+            <svg className="absolute inset-0 w-full h-full overflow-visible">
+              {MODEL_EXPLODE_CALLOUTS[activeModel].map((spec) => {
+                const accent = ACCENT_STYLES[spec.accent];
+                return (
+                  <g key={spec.id}>
+                    <line
+                      ref={(el) => {
+                        if (el) labelLineRefs.current.set(spec.id, el);
+                        else labelLineRefs.current.delete(spec.id);
+                      }}
+                      stroke={accent.stroke}
+                      strokeWidth="1.15"
+                      strokeDasharray="3 2.5"
+                      style={{ visibility: 'hidden' }}
+                    />
+                    <circle
+                      ref={(el) => {
+                        if (el) labelDotRefs.current.set(spec.id, el);
+                        else labelDotRefs.current.delete(spec.id);
+                      }}
+                      r="3"
+                      fill={accent.dot}
+                      stroke="#07130E"
+                      strokeWidth="1.2"
+                      style={{ visibility: 'hidden' }}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+            {MODEL_EXPLODE_CALLOUTS[activeModel].map((spec) => {
+              const accent = ACCENT_STYLES[spec.accent];
+              return (
+                <div
+                  key={spec.id}
+                  ref={(el) => {
+                    if (el) labelChipRefs.current.set(spec.id, el);
+                    else labelChipRefs.current.delete(spec.id);
+                  }}
+                  data-testid={`explode-label-${spec.labelKey}`}
+                  dir={isAr ? 'rtl' : 'ltr'}
+                  className={`absolute top-0 left-0 will-change-transform bg-[#06120D]/88 backdrop-blur-sm border ${accent.border} px-2 py-0.5 sm:px-2.5 sm:py-1 shadow-[0_6px_18px_rgba(0,0,0,0.45)] flex items-center gap-1.5 whitespace-nowrap`}
+                  style={{ visibility: 'hidden' }}
+                >
+                  <span className="text-[9.5px] sm:text-[10.5px] font-semibold text-white/95 leading-none">
+                    {isAr ? spec.labelAr : spec.labelEn}
+                  </span>
+                  {spec.skuCode && (
+                    <span className={`hidden sm:inline font-mono text-[9px] font-medium leading-none ${accent.text}`}>
+                      {spec.skuCode}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 
@@ -659,6 +856,21 @@ export function LivePipeHero3D({ lang }: LivePipeHero3DProps) {
                 >
                   <Crosshair className="w-3 h-3" />
                   <span>{isAr ? 'خطوط' : 'Axes'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLabelsToggle}
+                  data-testid="labels-toggle"
+                  aria-pressed={showLabels}
+                  title={isAr ? 'تسميات القطع عند التفكيك' : 'Toggle exploded part labels'}
+                  className={`inline-flex items-center gap-1 px-2 py-1 text-[10.5px] font-medium border transition-colors cursor-pointer ${
+                    showLabels
+                      ? 'border-[#34D399]/70 text-[#6EE7B7] bg-[#10B981]/12'
+                      : 'border-white/12 text-white/50 hover:text-white hover:border-white/30'
+                  }`}
+                >
+                  <Tag className="w-3 h-3" />
+                  <span>{isAr ? 'تسميات' : 'Labels'}</span>
                 </button>
               </div>
 

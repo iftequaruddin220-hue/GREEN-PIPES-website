@@ -10,7 +10,7 @@
     "clean": "node -e \"import('fs').then(f=>f.rmSync('dist',{recursive:true,force:true}))\"",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/utils/catalogue.test.ts src/utils/productStory.test.ts src/utils/router.test.ts src/utils/systemFinder.test.ts src/utils/validation.test.ts src/three/assemblyConfig.test.ts"
+    "test": "tsx --test src/utils/catalogue.test.ts src/utils/productStory.test.ts src/utils/router.test.ts src/utils/systemFinder.test.ts src/utils/validation.test.ts src/three/assemblyConfig.test.ts src/three/explodeLabels.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

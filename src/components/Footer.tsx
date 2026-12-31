@@ -95,19 +95,22 @@ export function Footer({ lang, onNavigate, onToggleLang }: FooterProps) {
               <p className="text-xs text-white/50 mb-1">
                 {isAr ? 'الاعتمادات الموثقة' : 'Verified Standards'}
               </p>
-              <p className="text-xs text-white/70 font-tabular flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="whitespace-nowrap">ISO 9001</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="whitespace-nowrap">ISO 14001</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="whitespace-nowrap">ISO 45001</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="whitespace-nowrap">SASO</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="whitespace-nowrap">WRAS</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="whitespace-nowrap">Saudi Made</span>
-              </p>
+              <div className="text-xs text-white/70 font-tabular space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="whitespace-nowrap">ISO 9001</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="whitespace-nowrap">ISO 14001</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="whitespace-nowrap">ISO 45001</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="whitespace-nowrap">FM 1613</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="whitespace-nowrap">NWC</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="whitespace-nowrap">GS1</span>
+                </div>
+              </div>
             </div>
           </div>
 

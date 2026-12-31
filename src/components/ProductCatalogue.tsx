@@ -146,8 +146,8 @@ export function ProductCatalogue({ lang }: ProductCatalogueProps) {
               </h1>
               <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#435048] leading-relaxed max-w-2xl">
                 {isAr
-                  ? 'مصنّعة في منشأة الخرج وفق معايير SASO وWRAS وISO، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف والمواصفات الفنية.'
-                  : 'Manufactured at our Al-Kharj facility to SASO, WRAS, and European standards — organized by product family for rapid specification review and product code lookup.'}
+                  ? 'مصنّعة في منشأة الخرج وفق أنظمة ISO وFM 1613 واعتماد NWC وGS1، ومُنظّمة حسب مجموعات المنتجات لتسهيل مراجعة المقاسات ورموز الأصناف والمواصفات الفنية.'
+                  : 'Manufactured at our Al-Kharj facility under certified ISO, FM Approvals (FM 1613), NWC, and GS1 credentials — organized by product family for rapid specification review and product code lookup.'}
               </p>
             </div>
 

@@ -122,10 +122,11 @@ export function AboutPage({ lang }: AboutPageProps) {
                       <bdi dir="ltr">PPR / PPRC</bdi> و<bdi dir="ltr">HDPE</bdi> إلى جانب مختبرات
                       متخصصة للاختبارات الفيزيائية والميكانيكية وقياسات الأبعاد وفق معايير{' '}
                       <bdi dir="ltr">ISO 9001</bdi> و<bdi dir="ltr">14001</bdi> و
-                      <bdi dir="ltr">45001</bdi> والمواصفات السعودية (<bdi dir="ltr">SASO</bdi>).
+                      <bdi dir="ltr">45001</bdi> واعتماد <bdi dir="ltr">FM 1613</bdi> وشركة المياه الوطنية{' '}
+                      <bdi dir="ltr">NWC</bdi> و<bdi dir="ltr">GS1</bdi>.
                     </>
                   ) : (
-                    'Located in the Al-Kharj Industrial Area in the Riyadh Region, our 20,000 m² manufacturing facility houses modern PPR/PPRC and HDPE extrusion lines alongside dedicated physical, mechanical, and dimensional testing laboratories operating under ISO 9001, 14001, 45001, and SASO standards.'
+                    'Located in the Al-Kharj Industrial Area in the Riyadh Region, our 20,000 m² manufacturing facility houses modern PPR/PPRC and HDPE extrusion lines alongside dedicated physical, mechanical, and dimensional testing laboratories operating under Bureau Veritas ISO 9001, 14001, 45001, FM Approvals (FM 1613), NWC, and GS1.'
                   )}
                 </p>
               </div>
@@ -151,7 +152,7 @@ export function AboutPage({ lang }: AboutPageProps) {
                 </div>
                 <div className="col-span-2 pt-4 border-t border-[#101814]/8">
                   <p className="text-sm font-bold text-[#101814]">
-                    {isAr ? 'صناعة سعودية · ISO · SASO' : 'Saudi Made · ISO · SASO'}
+                    {isAr ? 'ISO · FM 1613 · NWC · GS1' : 'ISO · FM 1613 · NWC · GS1'}
                   </p>
                   <p className="text-[11.5px] text-[#5D6A62] mt-0.5">
                     {isAr ? 'الجودة والاعتمادات' : 'Standards & Origin'}

@@ -40,8 +40,8 @@ export const COMPANY_INFO = {
     },
     role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
     bio: {
-      en: 'Leading Green Pipes Company’s operational execution and industrial growth across its Riyadh headquarters and 20,000 m² Al-Kharj manufacturing facility — advancing thermoplastic piping production, SASO and WRAS compliance, and dependable supply for residential, commercial, and infrastructure projects throughout the Kingdom.',
-      ar: 'يقود المسيرة التشغيلية والنمو الصناعي لشركة الأنابيب الخضراء انطلاقاً من المقر الرئيسي بالرياض والمنشأة الصناعية بالخرج بمساحة 20,000 م² — مع التركيز على تطوير إنتاج أنظمة الأنابيب الحرارية، والالتزام باعتمادات SASO وWRAS، وضمان الإمداد الموثوق للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة.',
+      en: 'Leading Green Pipes Company’s operational execution and industrial growth across its Riyadh headquarters and 20,000 m² Al-Kharj manufacturing facility — advancing thermoplastic piping production, ISO, FM Approvals, and NWC compliance, and dependable supply for residential, commercial, and infrastructure projects throughout the Kingdom.',
+      ar: 'يقود المسيرة التشغيلية والنمو الصناعي لشركة الأنابيب الخضراء انطلاقاً من المقر الرئيسي بالرياض والمنشأة الصناعية بالخرج بمساحة 20,000 م² — مع التركيز على تطوير إنتاج أنظمة الأنابيب الحرارية، والالتزام بشهادات ISO وFM Approvals واعتماد شركة المياه الوطنية NWC، وضمان الإمداد الموثوق للمشاريع السكنية والتجارية ومشاريع البنية التحتية في المملكة.',
     },
   },
   boardOfDirectors: [
@@ -246,13 +246,13 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
         ar: 'تُصنّع أنابيب ووصلات البولي بروبلين (PPR / PPRC) في مصنع الأنابيب الخضراء بالمنطقة الصناعية بالخرج لتلبية متطلبات شبكات المياه الباردة والساخنة في المشاريع السكنية والتجارية والمؤسسية.',
       },
       {
-        en: 'Produced under ISO 9001 quality management protocols and verified against Saudi (SASO) and relevant European standards, every system pairs with complimentary three-stage on-site pressure testing to qualify for our 15-year comprehensive warranty.',
-        ar: 'تخضع كافة خطوط الإنتاج لنظام إدارة الجودة ISO 9001 ومعايير الهيئة السعودية للمواصفات والمقاييس والجودة (SASO) والمعايير الأوروبية ذات الصلة، مع أهلية النظام للضمان الشامل لمدة 15 عاماً بعد اجتياز مراحل اختبار الضغط الثلاث المجانية.',
+        en: 'Produced under Bureau Veritas certified ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 management systems, every system pairs with complimentary three-stage on-site pressure testing to qualify for our 15-year comprehensive warranty.',
+        ar: 'تخضع كافة خطوط الإنتاج لأنظمة الإدارة المعتمدة من Bureau Veritas (ISO 9001:2015 وISO 14001:2015 وISO 45001:2018)، مع أهلية النظام للضمان الشامل لمدة 15 عاماً بعد اجتياز مراحل اختبار الضغط الثلاث المجانية.',
       },
     ],
     imageKey: 'pprc',
     pressureSummary: { en: 'PN16 / PN20 Pressure Classes', ar: 'فئات ضغط PN16 / PN20' },
-    standards: ['SASO', 'WRAS', 'DIN', 'ISO 9001'],
+    standards: ['ISO 9001:2015', 'ISO 14001:2015', 'ISO 45001:2018', 'GS1'],
     applications: [
       { en: 'Hot & cold potable water plumbing', ar: 'سباكة المياه الصالحة للشرب الباردة والساخنة' },
       { en: 'Residential & commercial building networks', ar: 'شبكات المياه للمباني السكنية والتجارية' },
@@ -261,12 +261,12 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
     ],
     features: [
       {
-        en: 'Compliant with recognized Saudi (SASO) and European piping standards',
-        ar: 'متوافقة مع المواصفات القياسية السعودية (SASO) والمعايير الأوروبية المعتمدة',
+        en: 'Manufactured under Bureau Veritas certified ISO 9001, 14001 & 45001 systems',
+        ar: 'تُصنّع ضمن منظومة ISO 9001 و14001 و45001 المعتمدة من Bureau Veritas',
       },
       {
-        en: 'WRAS-aligned material suitability for potable water applications',
-        ar: 'مواد متوافقة مع اشتراطات WRAS لتطبيقات المياه الصالحة للشرب',
+        en: 'GS1 Saudi Arabia prefix registered for full product traceability',
+        ar: 'مسجلة لدى مركز الترقيم السعودي GS1 لتعزيز تتبع المنتجات',
       },
       {
         en: 'Backed by 3-stage complimentary field pressure verification',
@@ -287,12 +287,12 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
         value: { en: 'PN16, PN20 (project-specific schedule on submittal)', ar: 'PN16 وPN20 (جداول المشروع عند الاعتماد)' },
       },
       {
-        label: { en: 'Applicable Standards', ar: 'المعايير المطبقة' },
-        value: { en: 'SASO, WRAS compliance, relevant DIN standards', ar: 'SASO، توافق WRAS، ومعايير DIN ذات الصلة' },
+        label: { en: 'Verified Certifications', ar: 'الشهادات الموثقة' },
+        value: { en: 'ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, GS1', ar: 'ISO 9001:2015 وISO 14001:2015 وISO 45001:2018 وGS1' },
       },
       {
         label: { en: 'Manufacturing Origin', ar: 'بلد وموقع التصنيع' },
-        value: { en: 'Al-Kharj Industrial Area, Saudi Arabia (Saudi Made)', ar: 'المنطقة الصناعية بالخرج، المملكة العربية السعودية (صناعة سعودية)' },
+        value: { en: 'Al-Kharj Industrial Area, Saudi Arabia', ar: 'المنطقة الصناعية بالخرج، المملكة العربية السعودية' },
       },
       {
         label: { en: 'Diameter & Wall-Thickness Matrix', ar: 'جدول الأقطار وسماكة الجدار' },
@@ -343,7 +343,7 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
     ],
     imageKey: 'hdpe',
     pressureSummary: { en: 'Infrastructure & Industrial Grades', ar: 'فئات للبنية التحتية والصناعة' },
-    standards: ['SASO', 'ISO 9001', 'ISO 14001', 'ISO 45001'],
+    standards: ['FM 1613', 'NWC', 'ISO 9001:2015', 'ISO 14001:2015'],
     applications: [
       { en: 'Underground water supply networks', ar: 'شبكات إمدادات المياه المدفونة' },
       { en: 'Municipal sewerage & drainage systems', ar: 'أنظمة الصرف الصحي وتصريف المياه' },
@@ -378,12 +378,12 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
         value: { en: 'Underground water, sewerage, drainage, gas & industrial', ar: 'المياه المدفونة، الصرف الصحي، التصريف، الغاز والصناعة' },
       },
       {
-        label: { en: 'Quality & Safety Systems', ar: 'أنظمة الجودة والسلامة' },
-        value: { en: 'ISO 9001:2015, ISO 14001, ISO 45001, SASO', ar: 'ISO 9001:2015 وISO 14001 وISO 45001 وSASO' },
+        label: { en: 'Verified Approvals', ar: 'الاعتمادات الموثقة' },
+        value: { en: 'FM Approvals (FM 1613), NWC, ISO 9001 / 14001 / 45001', ar: 'FM Approvals (FM 1613)، شركة المياه الوطنية NWC، ISO 9001 / 14001 / 45001' },
       },
       {
         label: { en: 'Manufacturing Origin', ar: 'بلد وموقع التصنيع' },
-        value: { en: 'Al-Kharj Industrial Area, Saudi Arabia (Saudi Made)', ar: 'المنطقة الصناعية بالخرج، المملكة العربية السعودية (صناعة سعودية)' },
+        value: { en: 'Al-Kharj Industrial Area, Saudi Arabia', ar: 'المنطقة الصناعية بالخرج، المملكة العربية السعودية' },
       },
       {
         label: { en: 'SDR / OD / Coil Schedule', ar: 'جداول الأقطار و SDR واللفات' },
@@ -427,7 +427,7 @@ export const PRODUCT_SYSTEMS: ProductSystem[] = [
     ],
     imageKey: 'infrastructure',
     pressureSummary: { en: 'Project-Matched Assemblies', ar: 'تجميعات مخصصة حسب المشروع' },
-    standards: ['SASO', 'ISO 9001', 'Saudi Made'],
+    standards: ['ISO 9001:2015', 'ISO 45001:2018', 'GS1'],
     applications: [
       { en: 'Mechanical room isolation & manifold assemblies', ar: 'غرف الميكانيك وشبكات التجميع والعزل' },
       { en: 'Commercial & institutional plumbing risers', ar: 'الصواعد الميكانيكية في المباني التجارية والمؤسسية' },
@@ -481,92 +481,89 @@ export const CERTIFICATIONS: CertificationItem[] = [
     category: 'management',
     code: 'ISO 9001:2015',
     title: { en: 'Quality Management System', ar: 'نظام إدارة الجودة' },
-    issuingBody: { en: 'International Organization for Standardization', ar: 'المنظمة الدولية للمعايير' },
+    issuingBody: { en: 'Bureau Veritas · SA004627', ar: 'Bureau Veritas · SA004627' },
     summary: {
       en: 'Certifies consistent manufacturing controls, documented process discipline, and continuous quality improvement across operations.',
       ar: 'يؤكد تطبيق ضوابط تصنيع ثابتة وإجراءات موثقة والتحسين المستمر للجودة في جميع العمليات.',
     },
     scope: {
-      en: 'Applies across production planning, raw material verification, extrusion, testing, and customer delivery.',
-      ar: 'يشمل تخطيط الإنتاج، فحص المواد الخام، عمليات البثق، الاختبارات، والتسليم.',
+      en: 'Manufacturing of PPRC and HDPE pipe and fittings at Al-Kharj New Industrial City.',
+      ar: 'تصنيع أنابيب ووصلات PPRC وHDPE في المدينة الصناعية الجديدة بالخرج.',
     },
   },
   {
     id: 'iso-14001',
     category: 'management',
-    code: 'ISO 14001',
+    code: 'ISO 14001:2015',
     title: { en: 'Environmental Management System', ar: 'نظام الإدارة البيئية' },
-    issuingBody: { en: 'International Organization for Standardization', ar: 'المنظمة الدولية للمعايير' },
+    issuingBody: { en: 'Bureau Veritas · SA004673', ar: 'Bureau Veritas · SA004673' },
     summary: {
       en: 'Demonstrates structured environmental stewardship, resource responsibility, and compliance inside our Al-Kharj manufacturing plant.',
       ar: 'يعكس التزام المصنع في الخرج بحماية البيئة والاستخدام المسؤول للموارد والامتثال للاشتراطات البيئية.',
     },
     scope: {
-      en: 'Covers responsible waste management, energy discipline, and sustainable industrial manufacturing practices.',
-      ar: 'يغطي إدارة المخلفات الصناعية، وكفاءة الطاقة، وممارسات التصنيع المستدام.',
+      en: 'Manufacturing of PPRC and HDPE pipe and fittings at Al-Kharj New Industrial City.',
+      ar: 'تصنيع أنابيب ووصلات PPRC وHDPE في المدينة الصناعية الجديدة بالخرج.',
     },
   },
   {
     id: 'iso-45001',
     category: 'management',
-    code: 'ISO 45001',
+    code: 'ISO 45001:2018',
     title: { en: 'Occupational Health & Safety', ar: 'الصحة والسلامة المهنية' },
-    issuingBody: { en: 'International Organization for Standardization', ar: 'المنظمة الدولية للمعايير' },
+    issuingBody: { en: 'Bureau Veritas · SA004626', ar: 'Bureau Veritas · SA004626' },
     summary: {
       en: 'Safeguards engineers, technicians, and production teams through preventive workplace risk management protocols.',
       ar: 'يضمن حماية المهندسين والفنيين وفرق الإنتاج عبر إجراءات وقائية لإدارة مخاطر بيئة العمل.',
     },
     scope: {
-      en: 'Governs factory-floor safety, equipment handling, laboratory testing environments, and incident prevention.',
-      ar: 'ينظم سلامة خطوط الإنتاج والتعامل مع المعدات ومختبرات الفحص والوقاية من الحوادث.',
+      en: 'Manufacturing of PPRC and HDPE pipe and fittings at Al-Kharj New Industrial City.',
+      ar: 'تصنيع أنابيب ووصلات PPRC وHDPE في المدينة الصناعية الجديدة بالخرج.',
     },
   },
   {
-    id: 'saso',
+    id: 'fm-approvals',
     category: 'conformity',
-    code: 'SASO',
-    title: { en: 'Saudi Quality & Conformity', ar: 'شهادة الجودة والمطابقة السعودية' },
-    issuingBody: {
-      en: 'Saudi Standards, Metrology and Quality Organization',
-      ar: 'الهيئة السعودية للمواصفات والمقاييس والجودة',
-    },
+    code: 'FM 1613',
+    title: { en: 'FM Approvals Compliance', ar: 'شهادة المطابقة FM Approvals' },
+    issuingBody: { en: 'FM Approvals · 3059014', ar: 'FM Approvals · 3059014' },
     summary: {
-      en: 'Confirms product conformity with the Kingdom of Saudi Arabia’s mandatory technical regulations for thermoplastic piping systems.',
-      ar: 'تثبت مطابقة المنتجات للوائح الفنية الإلزامية في المملكة العربية السعودية لأنظمة الأنابيب الحرارية.',
+      en: 'Certifies Polyethylene (PE) pipe and fittings for underground fire protection service under Approval Standard FM 1613.',
+      ar: 'تعتمد أنابيب ووصلات البولي إيثيلين لأنظمة إطفاء الحريق المدفونة وفق معيار FM 1613.',
     },
     scope: {
-      en: 'Validates dimensional integrity, mechanical strength, and safe deployment in Saudi construction projects.',
-      ar: 'تتحقق من دقة الأبعاد والمتانة الميكانيكية وسلامة الاستخدام في مشاريع البناء السعودية.',
+      en: 'SDR9 and SDR11 PE pipe and fittings, sizes 110 mm to 250 mm.',
+      ar: 'أنابيب ووصلات PE بفئتي SDR9 وSDR11 بمقاسات من 110 إلى 250 ملم.',
     },
   },
   {
-    id: 'wras',
+    id: 'nwc-approval',
     category: 'conformity',
-    code: 'WRAS',
-    title: { en: 'Water Regulations Advisory Scheme', ar: 'الامتثال لمعايير مياه الشرب WRAS' },
-    issuingBody: { en: 'WRAS Compliance Standard', ar: 'معيار الامتثال لأنظمة المياه' },
+    code: 'NWC',
+    title: { en: 'NWC Material Approval', ar: 'اعتماد شركة المياه الوطنية' },
+    issuingBody: { en: 'National Water Company · 2026-22341-02', ar: 'شركة المياه الوطنية · 2026-22341-02' },
     summary: {
-      en: 'Supports potable water hygiene suitability, confirming that materials are engineered not to compromise drinking water quality.',
-      ar: 'يدعم ملاءمة المواد للاستخدام مع المياه الصالحة للشرب دون التأثير على جودتها أو نقائها.',
+      en: 'Official renewal material approval qualifying Green Pipes HDPE systems for National Water Company water and sewage projects.',
+      ar: 'تجديد رسمي لاعتماد المواد يؤهل أنظمة HDPE لمشاريع المياه والصرف الصحي لدى شركة المياه الوطنية.',
     },
     scope: {
-      en: 'Relevant to pressurized domestic and commercial drinking water distribution networks.',
-      ar: 'مرتبط بشبكات توزيع مياه الشرب المضغوطة في المباني السكنية والتجارية.',
+      en: 'HDPE pipe and fittings SDR 11 & 17 (PN 10, 16), sizes 32 mm to 630 mm. Valid Feb 2026 – Feb 2030.',
+      ar: 'أنابيب ووصلات HDPE فئة SDR 11 و17 (ضغط 10 و16 بار) بمقاسات 32–630 ملم. سارية حتى فبراير 2030.',
     },
   },
   {
-    id: 'saudi-made',
+    id: 'gs1-saudi',
     category: 'origin',
-    code: 'SAUDI MADE',
-    title: { en: 'Saudi Made National Program', ar: 'علامة صناعة سعودية' },
-    issuingBody: { en: 'Saudi Industrial Development Program', ar: 'برنامج صناعة سعودية الوطني' },
+    code: 'GS1',
+    title: { en: 'GS1 Saudi Arabia Prefix', ar: 'مركز الترقيم السعودي GS1' },
+    issuingBody: { en: 'GS1 Saudi Arabia · 628704318', ar: 'GS1 السعودية · 628704318' },
     summary: {
-      en: 'Recognizes domestic industrial manufacturing inside the Kingdom, reinforcing local supply reliability and national capability.',
-      ar: 'تعكس التصنيع الوطني داخل المملكة، مما يعزز موثوقية سلاسل الإمداد المحلية والقدرات الصناعية الوطنية.',
+      en: 'Official GS1 Company Prefix license enabling globally standardized product, shipment, and location identification.',
+      ar: 'ترخيص رسمي لبادئة الشركة من GS1 لترميز وتتبع المنتجات والشحنات وفق المعايير العالمية.',
     },
     scope: {
-      en: 'Manufactured at the 20,000 m² Green Pipes facility in the Al-Kharj Industrial Area.',
-      ar: 'مصنّعة بالكامل في منشأة الأنابيب الخضراء البالغة مساحتها 20,000 م² بالمنطقة الصناعية بالخرج.',
+      en: 'GS1 GLN 6287043180003 · Member ID 2474 · Valid until 2027-12-31.',
+      ar: 'رقم الموقع العالمي 6287043180003 · رقم العضوية 2474 · سارية حتى 31-12-2027.',
     },
   },
 ];
@@ -645,7 +642,7 @@ export const APPLICATION_SECTORS: ApplicationSector[] = [
     imageKey: 'infrastructure',
     highlights: [
       { en: 'Potable hot & cold water distribution', ar: 'توزيع المياه الباردة والساخنة الصالحة للشرب' },
-      { en: 'WRAS-aligned hygiene characteristics', ar: 'خصائص صحية متوافقة مع اشتراطات WRAS' },
+      { en: 'Produced under ISO 9001:2015 quality controls', ar: 'مصنّعة تحت ضوابط الجودة ISO 9001:2015' },
       { en: '15-year comprehensive warranty eligibility', ar: 'أهلية الضمان الشامل لمدة 15 عاماً' },
     ],
   },
@@ -692,7 +689,7 @@ export const APPLICATION_SECTORS: ApplicationSector[] = [
     highlights: [
       { en: 'Strong chemical & soil corrosion resistance', ar: 'مقاومة عالية للتآكل الكيميائي وتربة الموقع' },
       { en: 'Structural durability under buried loads', ar: 'متانة عالية لتحمل أحمال الدفان تحت الأرض' },
-      { en: 'Saudi Made supply from Al-Kharj', ar: 'تصنيع وطني وتوريد مباشر من الخرج' },
+      { en: 'NWC approved HDPE supply from Al-Kharj', ar: 'أنظمة HDPE معتمدة من شركة المياه الوطنية' },
     ],
   },
   {
@@ -750,18 +747,18 @@ export const VALUE_PROPOSITIONS: {
 }[] = [
   {
     code: '01',
-    title: { en: 'Saudi Manufacturing Strength', ar: 'تصنيع وطني في قلب المملكة' },
+    title: { en: 'Al-Kharj Manufacturing Strength', ar: 'تصنيع وطني في قلب المملكة' },
     description: {
-      en: 'Produced inside our 20,000 m² Al-Kharj Industrial Area facility under the Saudi Made designation, ensuring dependable local supply and project responsiveness.',
-      ar: 'تُصنّع منتجاتنا داخل مصنعنا الممتد على مساحة 20,000 م² في المنطقة الصناعية بالخرج تحت شعار صناعة سعودية لضمان سرعة التوريد وموثوقية الإمداد.',
+      en: 'Produced inside our 20,000 m² Al-Kharj Industrial Area facility with GS1 prefix traceability, ensuring dependable local supply and project responsiveness.',
+      ar: 'تُصنّع منتجاتنا داخل مصنعنا الممتد على مساحة 20,000 م² في المنطقة الصناعية بالخرج مع ترميز GS1 لتعزيز سرعة التوريد وموثوقية الإمداد.',
     },
   },
   {
     code: '02',
-    title: { en: 'Saudi & European Standards', ar: 'مطابقة للمعايير السعودية والأوروبية' },
+    title: { en: 'Verified Official Certifications', ar: 'اعتمادات وشهادات موثقة' },
     description: {
-      en: 'Manufacturing processes and materials are aligned with SASO, WRAS, DIN references, and integrated ISO 9001, 14001, and 45001 management systems.',
-      ar: 'تخضع عملياتنا وموادنا لمواصفات SASO وWRAS ومعايير DIN ذات الصلة ومنظومة الإدارة المتكاملة ISO 9001 و14001 و45001.',
+      en: 'Backed by Bureau Veritas ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, FM Approvals (FM 1613), NWC Material Approval, and GS1 Saudi Arabia.',
+      ar: 'مدعومة بشهادات Bureau Veritas (ISO 9001:2015 و14001:2015 و45001:2018) واعتماد FM 1613 وشركة المياه الوطنية NWC ومركز الترقيم السعودي GS1.',
     },
   },
   {

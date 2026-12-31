@@ -108,12 +108,12 @@ export function getRouteMetadata(route: RouteState, lang: Language): RouteMetada
         ? {
             title: 'الجودة والشهادات المعتمدة | الأنابيب الخضراء',
             description:
-              'شهادات ISO 9001 وISO 14001 وISO 45001 وعلامة الجودة السعودية SASO واعتماد WRAS وصناعة سعودية وفحص ضغط من ثلاث مراحل.',
+              'شهادات ISO 9001:2015 وISO 14001:2015 وISO 45001:2018 واعتماد FM Approvals (FM 1613) وشركة المياه الوطنية NWC ومركز الترقيم السعودي GS1 وفحص ضغط من ثلاث مراحل.',
           }
         : {
             title: 'Quality & Certifications | Green Pipes Company',
             description:
-              'ISO 9001, ISO 14001, ISO 45001, SASO Quality Mark, WRAS approval, Saudi Made credentials, and 3-stage complimentary pressure testing.',
+              'Official Bureau Veritas ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, FM Approvals (FM 1613), NWC Material Approval, GS1 Saudi Arabia certificates, and 3-stage pressure testing.',
           };
 
     case 'projects':
